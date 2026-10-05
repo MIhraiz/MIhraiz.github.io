@@ -93,10 +93,11 @@ components.dispose(); // Caller-supplied palette materials remain owned by the c
 | `databaseStack` | `position`, `levels`, `radius`, `parent` | Storage drums with a grounded base |
 | `monitor` | `position`, `width`, `height`, `product`, `parent` | Desktop display with a physical stand and caller-supplied product mark |
 | `draftBoard` | `position`, `rotationY`, `title`, `statusText`, `lines`, `detailId`, `width`, `height`, `parent` | Framed illustrative project plan |
-| `stairFlight` | `position` (top start), `rotationY`, `width`, `run`, `drop`, `steps`, `supportDrop`, `parent` | Supported descending treads and rails; local +Z follows travel |
+| `stairFlight` | `position` (top start), `rotationY`, `width`, `run`, `drop`, `steps`, `supportDrop`, optional `undersideThickness`, `parent` | Supported descending treads and rails; local +Z follows travel |
 | `curvedStaircase` | `curve` (THREE.Curve), clear `width`, `steps`, `parent` | `{root, walkingCurve, deckWidth, entry, exit}`; fitted curved treads, continuous stringers and railings. Width excludes the handrail radius; deckWidth includes rail support. Geometry and camera must share the same curve. |
 | `workstation` | `position`, `rotationY`, `parent` | Dual-screen desk, keyboard, mouse and PC; screen content represents learning exercises. |
 | `gamingChair` | `position`, `rotationY`, `parent` | Five-caster chair with upholstered seat/back and armrests |
+| `chimney` | `points` (connected world/local XYZ route), `width`, `smokeCount`, `parent` | `{root, outlet, update(time)}`; continuous masonry flue, cap and sparse depth-tested smoke; pass time 0 for reduced motion |
 | `fireplace` | `position`, `width`, `parent` | `{root, update(time)}`; stone surround, logs, procedural flame plane and warm light; pass time 0 for reduced motion |
 | `documentBoard` | `position`, `rotationY`, `width`, `height`, `content`, `detailId`, `parent` | Framed printed document with caller-supplied title lines, sections, colour samples and footer |
 | `projectFolio` | `position`, `width`, `depth`, `pages` (two document-content objects), `detailId`, `parent` | Open tabletop folio; ground it with `placeOnSurface` |
@@ -137,3 +138,9 @@ Use embedded-buffer glTF packages where download-manager compatibility matters. 
 It also ray-checks a transformed wall's aperture and solid area. `npm run test:geometry` checks unbatched procedural geometry for unreviewed coplanar face overlaps. Its explicit hidden-cap exemptions are specific to the study's floor, ceiling and bounded camera, not permissions for overlaps in other rooms. Static plaque stability is not proof against moving-camera z-fighting.
 
 The room renderer also multisamples its offscreen colour buffers. `antialias: true` on `WebGLRenderer` alone does not smooth a scene rendered through single-sample post-processing buffers. All passes use identical integer drawing-buffer dimensions, including at fractional display scaling. This rendering setup is separate from the component materials and geometry.
+
+## Stacked stairs and chimney placement
+
+A stairFlight normally has solid fill down to supportDrop. For stacked flights, pass undersideThickness (for example .26 m) so the upper flight does not fill the lower flight's headroom. This builds a stepped slab with connected risers. Rail posts sample the configured step count, including the final tread. Enclosure walls and landings belong to the caller; an opaque structural bearing must bridge the full height between adjacent room/stair floors and ceilings.
+
+Chimney points define a continuous connected route from behind a fireplace to the outlet. Keep flue solids behind the firebox/back wall, clear of artwork. Clear exterior foliage around the short plume, and check the actual initial camera view for visibility. Smoke owns its canvas texture and sprite materials; depth testing stays enabled, depth writes are disabled, and update(0) freezes ambient movement. A chimney root remains transformable and its smoke remains dynamic after batching.

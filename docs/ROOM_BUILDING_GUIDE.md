@@ -4,7 +4,9 @@ Updated 2026-10-05. This file governs the independent Canopy v2 copy. The origin
 
 ## Approved direction
 
-Preserve the cozy inhabited-tree identity and generalist story, with released products early. The complete new journey is ground-floor introduction/collection/mobile, hobby gallery, sheltered right-side exterior staircase, upstairs workshop, separate gaming room, and hearth/contact. The user approved rearrangement only in an independent copy; never change the original project.
+Preserve the cozy inhabited-tree identity and generalist story. Corrected journey: front-right outdoor stairs first, upper-floor entrance/welcome/products/Taking shape, internal descent to ground-floor mobile and shared systems/full-stack workshop, then internal descent to basement gaming and hearth/contact. The user explicitly selected this floor distribution. Never change the original project.
+
+The basement fireplace must connect to a modeled chimney visible outside, with a little smoke. The left exterior side is the current implementation choice to keep the front-right stair clear.
 
 Original ports: 5173/4173. V2 ports: 5174/4174. No shared writable source/assets, no deployment. The baseline hash manifest and initial commit preserve the starting state. Door-sign resizing remains deferred.
 
@@ -21,13 +23,13 @@ Original ports: 5173/4173. V2 ports: 5174/4174. No shared writable source/assets
 - The principles frame is generic working philosophy. Gaming screens illustrate study work; no shipped game is implied.
 - Components accept placement, dimensions, content and palette. Room content stays out of generic factories. Preserve supported-group hierarchy through batching.
 - Keep buffers embedded and helpers hidden. Browser QA monitors downloads, .bin requests and errors with GPU enabled.
-- Shared-topic rooms need agreement; workshop pairing and hobby collections are approved, while gaming/hearth remain separate.
+- Shared-topic rooms need agreement; workshop pairing and hobby collections are approved, gaming and hearth are now explicitly approved together in the basement.
 
 ## Current state and verification
 
-The independent source/assets copy and baseline browser match are verified. The original hashes remain unchanged. Upper rooms and the exterior ascent are implemented. Initial browser tour, details, reverse travel and portrait framing pass. QA found and repaired a discontinuous raw trunk-derived curve, canopy/door clearance, foliage crossing the ascent, heading trim and a gaming window sill crossing monitors. Final layout/isolation/geometry/enclosure/review-regression/browser checks pass. A fresh reviewer checked the new door sweeps and inspection limits. Contact plaque occlusion, visible encoding and clear rail width were corrected. The source copy remains independent and all 240 original hashes match. Visual approval by the user remains pending.
+The corrected upper-first route is implemented in the independent copy. Products are upstairs; mobile and the shared workshop are at ground level; gaming and hearth are in the basement. The front-left chimney connects continuously to the fireplace and uses a sparse, low-opacity plume. Initial desktop captures and sampled camera/floor checks pass after repairing stacked-stair headroom, moving hardware clear of the cellar entrance, and extending the stairwell south bearing across the underground corner. Final regression checks pass; user visual approval is pending.
 
-Current checks: npm run build; npm test (canopy layout/isolation/geometry/browser); npm run test:legacy; npm run test:room; npm run test:components. Captures and reports stay in test-results. Tests are bounded evidence, not a guarantee about all angles or all GPUs.
+Current acceptance commands: npm run build; npm test (layout/isolation/geometry/enclosure/smoke/browser); npm run test:room; npm run test:components. Results for this revision are recorded below when complete. Captures and reports stay in test-results. Tests are bounded evidence, not a guarantee about all angles or all GPUs.
 
 ## Decision log
 
@@ -38,3 +40,24 @@ Current checks: npm run build; npm test (canopy layout/isolation/geometry/browse
 Update this guide and the appropriate room/component README in the same change as a decision, reusable lesson or verified repair. Record limitations honestly and verify original hashes before every handoff.
 
 - 2026-10-05: Final review repairs verified: the contact invitation now stands on the mantel clear of windows; text encoding is corrected; measured inner rail clearance is approximately 1.153 m. There are 1,800 successful upper-room seam probes and no sampled camera/floor conflicts. The climb remains open between covered landings, following the chosen option.
+
+- 2026-10-05: User corrected the journey to enter upstairs via front-right outdoor stairs, then descend through ground and basement. User selected mobile/shared full-stack on ground and gaming/hearth below, with a visible chimney and very light smoke. Revised implementation in progress.
+
+- 2026-10-05: Implemented corrected floor distribution and front-right entrance ascent. Four internal stair flights preserve halfway turns; optional thin stair undersides prevent upper supports occupying lower headroom. Hardware moves to the gaming side wall to clear the basement doorway.
+- 2026-10-05: Visual tour exposed a sky opening between the basement room edge and the wider stairwell. Extend structural backing through the entire floor/ceiling bearing, including the extra stairwell width. A fresh review confirmed closure and measured at least 1.258 m above the eye across its stair samples.
+- 2026-10-05: Chimney route runs behind the firebox and underground to the front-left exterior stack. Small smoke plume, no thick clouds; reduced motion freezes it. Left/front placement and seven sprites are implementation choices, not separate user approvals.
+
+## Current status (2026-10-05)
+
+| Area | Implemented state | Evidence / remaining review |
+| --- | --- | --- |
+| Preservation | Original files unchanged; separate v2 directory and ports | 240 baseline hashes match |
+| Entrance | Front-right curved outdoor ascent enters upper welcome door | Shared curve; forward-gaze and route checks; desktop/narrow tour |
+| Upper floor | Collection, six shipped products, Taking shape | Existing exhibit geometry elevated as a group; dedicated stops |
+| Ground floor | Mobile and shared systems/full-stack workshop | Correct floor-height checks and clear camera path |
+| Basement | Gaming, hobby collection and hearth/contact | Hardware moved away from entrance; all sampled floor/eye checks clear |
+| Enclosure | Continuous underground stair/room bearings | 2,400 seam probes; repaired corner visually rechecked |
+| Chimney | Connected left/front exterior flue; short sparse plume | Seven sprites; reduced-motion check; 3,698 visible smoke pixels differ from hidden-smoke capture |
+| Overall | Implemented locally; not deployed | User visual approval pending; door-sign redesign still deferred |
+
+- 2026-10-05 verification: build, active canopy suite, component regressions and original room-study suite passed. The built-preview tour also passed. No observed browser errors, downloads or .bin requests. Final portrait framing includes all five systems modules. Existing large-bundle warning remains.

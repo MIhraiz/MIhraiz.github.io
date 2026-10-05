@@ -1,3 +1,4 @@
+import {createChimney} from './chimney.js';
 import * as THREE from 'three';
 import {createGeometry} from './geometry.js';
 import {createNameplate} from './nameplate.js';
@@ -39,6 +40,7 @@ export function createSceneComponents({root=new THREE.Group(),materials,manager=
   root,geometry:context.geometry,random:context.random,components:context.components,boundsInParent,placeOnSurface,
   ...Object.fromEntries(Object.entries({...devices,...props,...architecture,...entrance,...landscape,...treeHome,...workshop,...systems,...editorial,...collectibles,...studio,...leisure}).map(([name,factory])=>[name,(options={})=>factory(options)])),
   curvedStaircase:(options={})=>createCurvedStaircase(context,options),
+  chimney:(options={})=>createChimney(context,options),
   stairFlight:(options={})=>createStairFlight(context,options),
   stream:(options={})=>createStream(context,options),
   stoneWalk:(options={})=>createStoneWalk(context,landscape,options),

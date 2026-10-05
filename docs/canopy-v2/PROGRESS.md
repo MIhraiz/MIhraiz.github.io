@@ -22,3 +22,10 @@ Task 6: complete - npm test (layout, isolation, geometry/floor, 1800 enclosure p
 No deployment or original-project mutation. Keep this standalone branch and source copy in place, as explicitly requested by the user.
 
 Final visual repair: writing-desk/left-chair overlap reproduced by bounding-box check (RED), moved the desk to the rear wall and narrowed chair angles (GREEN). Updated final suite includes this regression. No deferred minor findings remain; covered-landing interpretation is recorded above.
+
+
+## 2026-10-05: corrected entry and floor allocation
+
+The earlier completed implementation was rejected for reversing the intended journey. User confirmed front-right exterior stairs FIRST, entry upstairs, then ground and basement. User chose ground mobile/full-stack and basement gaming/hearth, with a chimney and very little smoke. PLAN.md supersedes the earlier floor plan; commit 179593b preserves the earlier v2 implementation.
+
+Implemented the elevated collection/welcome, new front-right curve and direct forward gaze, stacked internal switchbacks, ground workshop, basement lounge and chimney. Initial visual audit found and repaired solid staircase supports intruding into the lower flight, hardware occupying the entrance, and a south/right cellar sky gap. Read-only review reported no remaining blocking findings. Final build and active regression suite passed. Desktop/narrow tours, details, reverse travel, 2,400 enclosure probes, 297 sampled route poses, smoke/reduced-motion checks and original 240 hashes passed. Component and baseline room-study checks also passed; built-preview tour passed. User visual approval remains pending.
