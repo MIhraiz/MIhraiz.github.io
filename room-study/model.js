@@ -4,7 +4,7 @@ import {products} from '../3d/products.js';
 import {createSceneComponents} from '../scene-components/index.js';
 import {FLOOR_Y,seating,windowSideTable} from './layout.js';
 
-export function buildRoom(scene,manager,{includeForest=true,enclosed=false,includeNook=true}={}){
+export function buildRoom(scene,manager,{includeForest=true,enclosed=false,includeNook=true,rightDoor=null}={}){
  const m=makeMaterials(manager),objects=new Map();
  const kit=createSceneComponents({root:scene,materials:m,manager,seed:422});
  const {group,mesh,box,cylinder,rod,tube}=kit.geometry,random=kit.random;
@@ -30,7 +30,7 @@ export function buildRoom(scene,manager,{includeForest=true,enclosed=false,inclu
  // Left wall's real window opening.
  kit.wall({width:6.7,height:3.85,depth:.20,position:[-3.55,0,2.55],rotationY:Math.PI/2,openings:[{x:1.01,y:2.1,width:1.48,height:2.04}],parent:room});
  windowFrame([-3.43,2.1,1.54],1.48,2.04,room,Math.PI/2);
- box([.2,3.85,6.8],m.plaster,[4.14,1.925,2.55],room);box([7.7,.14,6.9],m.darkWood,[.30,3.86,2.55],room);
+ if(rightDoor){const wall=kit.portalWall({position:[4.14,0,2.55],width:6.8,height:3.85,depth:.2,openingX:2.55-rightDoor.z,openingWidth:rightDoor.width,springHeight:rightDoor.springHeight,parent:room});wall.rotation.y=Math.PI/2;}else box([.2,3.85,6.8],m.plaster,[4.14,1.925,2.55],room);box([7.7,.14,6.9],m.darkWood,[.30,3.86,2.55],room);
  for(const z of [.9,3.0,5.25])box([7.6,.18,.19],m.beam,[.3,3.74,z],room,.014);
  for(let i=0;i<24;i++){const z=-3.8+i*.419;for(let j=0;j<5;j++){const x=-3.35+j*1.62+(i%2)*.12;let width=1.614,depth=.415,px=x,pz=z;if(enclosed){const back=z+depth/2<-.55,left=Math.max(x-width/2,back?-3.32:-3.45),right=Math.min(x+width/2,back?-1.06:4.04),near=Math.max(z-depth/2,includeNook?-3.495:-.55),far=Math.min(z+depth/2,5.90);width=right-left;depth=far-near;if(width<=.006||depth<=.006)continue;px=(left+right)/2;pz=(near+far)/2;}const plank=box([width,.065,depth],m.oak,[px,.003,pz],room,.003);if(!enclosed)plank.rotation.y=(random()-.5)*.001;}}
  // Adjoining space is geometry, visible through the arch as the camera moves.

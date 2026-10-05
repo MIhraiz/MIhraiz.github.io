@@ -4,7 +4,7 @@ Updated 2026-10-05. This file governs the independent Canopy v2 copy. The origin
 
 ## Approved direction
 
-Preserve the cozy inhabited-tree identity and generalist story. Corrected journey: front-right outdoor stairs first, upper-floor entrance/welcome/products/Taking shape, internal descent to ground-floor mobile and shared systems/full-stack workshop, then internal descent to basement gaming and hearth/contact. The user explicitly selected this floor distribution. Never change the original project.
+Preserve the cozy inhabited-tree identity and generalist story. Corrected journey: outdoor stairs beginning right of the original main door and curving around the tree, a separate upper entrance on the right wall, then welcome/products/Taking shape, internal descent to ground-floor mobile and shared systems/full-stack workshop, then internal descent to basement gaming and hearth/contact. The user explicitly selected this floor distribution. Never change the original project.
 
 The basement fireplace must connect to a modeled chimney visible outside, with a little smoke. The left exterior side is the current implementation choice to keep the front-right stair clear.
 
@@ -27,7 +27,7 @@ Original ports: 5173/4173. V2 ports: 5174/4174. No shared writable source/assets
 
 ## Current state and verification
 
-The corrected upper-first route is implemented in the independent copy. Products are upstairs; mobile and the shared workshop are at ground level; gaming and hearth are in the basement. The front-left chimney connects continuously to the fireplace and uses a sparse, low-opacity plume. Initial desktop captures and sampled camera/floor checks pass after repairing stacked-stair headroom, moving hardware clear of the cellar entrance, and extending the stairwell south bearing across the underground corner. Final regression checks pass; user visual approval is pending.
+The upper-first route is implemented in the independent copy. Latest correction restores the original main front door at ground height and moves the separate upper entrance onto the right wall. Products are upstairs; mobile and the shared workshop are at ground level; gaming and hearth are in the basement. The front-left chimney connects continuously to the fireplace and uses a sparse, low-opacity plume. Initial desktop captures and sampled camera/floor checks pass after repairing stacked-stair headroom, moving hardware clear of the cellar entrance, and extending the stairwell south bearing across the underground corner. The entrance-placement revision passes fresh route, geometry, enclosure and browser checks; user visual approval is pending.
 
 Current acceptance commands: npm run build; npm test (layout/isolation/geometry/enclosure/smoke/browser); npm run test:room; npm run test:components. Results for this revision are recorded below when complete. Captures and reports stay in test-results. Tests are bounded evidence, not a guarantee about all angles or all GPUs.
 
@@ -52,7 +52,7 @@ Update this guide and the appropriate room/component README in the same change a
 | Area | Implemented state | Evidence / remaining review |
 | --- | --- | --- |
 | Preservation | Original files unchanged; separate v2 directory and ports | 240 baseline hashes match |
-| Entrance | Front-right curved outdoor ascent enters upper welcome door | Shared curve; forward-gaze and route checks; desktop/narrow tour |
+| Entrances | Original ground front door retained; external stairs wrap right to a separate upper side door | Modeled door positions, shared stair curve, floor/eye checks and desktop/narrow tour pass |
 | Upper floor | Collection, six shipped products, Taking shape | Existing exhibit geometry elevated as a group; dedicated stops |
 | Ground floor | Mobile and shared systems/full-stack workshop | Correct floor-height checks and clear camera path |
 | Basement | Gaming, hobby collection and hearth/contact | Hardware moved away from entrance; all sampled floor/eye checks clear |
@@ -61,3 +61,9 @@ Update this guide and the appropriate room/component README in the same change a
 | Overall | Implemented locally; not deployed | User visual approval pending; door-sign redesign still deferred |
 
 - 2026-10-05 verification: build, active canopy suite, component regressions and original room-study suite passed. The built-preview tour also passed. No observed browser errors, downloads or .bin requests. Final portrait framing includes all five systems modules. Existing large-bundle warning remains.
+
+- 2026-10-05 user correction: keep the main door at its original ground location. Start outdoor stairs a little farther right and curve around the tree to a separate upper door on the right side. Do not lift the main doorway upstairs or end the exterior stair at the front facade.
+- 2026-10-05 implementation: restored the ground vestibule and approach stones; added a true upper-right wall aperture/hinged door and supported side landing; enclosed the superseded upstairs front doorway. Moved the systems bench and its mounted heading/library to the ground workshop east wall to leave the restored entrance clear. Content and floor allocation are preserved. Fresh visual/geometry checks pass.
+
+- 2026-10-05 verified join lesson: a rectangular landing can cover the final ascending treads even when eye clearance passes. Fit the landing polygon to the stair endpoint's two actual deck-edge vertices; check walking height, not only the camera near plane. The right porch now uses this construction. Outdoor foliage is excluded from room interior volumes while indoor plants are retained.
+- 2026-10-05 final checks for side-entry revision: build, active canopy suite and baseline room-study suite passed. Desktop/narrow captures confirm the restored ground front door and the upper side entry. No observed browser errors/downloads/.bin requests; 240 original hashes unchanged. Door-sign redesign and user visual approval remain open.
