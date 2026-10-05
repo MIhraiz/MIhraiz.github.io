@@ -4,7 +4,7 @@ import {mkdir} from 'node:fs/promises';
 import {journeyPose} from '../cinematic/film.js';
 await mkdir('test-results/cinematic',{recursive:true});
 const browser=await chromium.launch({headless:true});
-const origin=(process.env.PREVIEW_URL||'http://127.0.0.1:4173')+'/cinematic/arrival.html';
+const origin=(process.env.PREVIEW_URL||'http://127.0.0.1:4174')+'/cinematic/arrival.html';
 try{
  const page=await browser.newPage({viewport:{width:1440,height:960}});page.setDefaultTimeout(20000);
  const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});

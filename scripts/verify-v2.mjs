@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {mkdir,writeFile} from 'node:fs/promises';
 const dir='test-results/cinematic-v2';await mkdir(dir,{recursive:true});
 const browser=await chromium.launch({headless:true,args:['--enable-gpu']});
-const origin=process.env.PREVIEW_URL||'http://127.0.0.1:4173';
+const origin=process.env.PREVIEW_URL||'http://127.0.0.1:4174';
 try{
  const page=await browser.newPage({viewport:{width:1280,height:800},reducedMotion:'reduce',acceptDownloads:false});page.setDefaultTimeout(60000);
  const downloads=[],binaryRequests=[];page.on('download',d=>downloads.push(d.suggestedFilename()));

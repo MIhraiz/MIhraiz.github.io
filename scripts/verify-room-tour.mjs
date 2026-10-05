@@ -1,7 +1,7 @@
 import {chromium} from '@playwright/test';
 import assert from 'node:assert/strict';
 import {mkdir,writeFile} from 'node:fs/promises';
-const origin=process.env.PREVIEW_URL||'http://127.0.0.1:4173';
+const origin=process.env.PREVIEW_URL||'http://127.0.0.1:4174';
 const ids=['exterior','welcome','products','mobile','freelance','stairs','backend','games','hearth'];
 const folder='test-results/room-tour';
 await mkdir(folder,{recursive:true});

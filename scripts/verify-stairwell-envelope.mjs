@@ -6,7 +6,7 @@ const browser=await chromium.launch({headless:true,args:['--enable-gpu']});
 try{
  const page=await browser.newPage({viewport:{width:1440,height:900},acceptDownloads:false,reducedMotion:'reduce'}),errors=[];
  page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});page.on('download',d=>errors.push(d.suggestedFilename()));page.on('request',r=>{if(/^https?:/.test(r.url())&&/\.bin(?:\?|$)/.test(r.url()))errors.push(r.url());});
- await page.goto('http://127.0.0.1:5173/house-study/?audit=1');await page.waitForSelector('body[data-ready=true]',{timeout:90000});
+ await page.goto('http://127.0.0.1:5174/house-study/?audit=1');await page.waitForSelector('body[data-ready=true]',{timeout:90000});
  const report=await page.evaluate(async()=>{
   const T=await import('/node_modules/three/build/three.module.js'),w=__roomStudy,S=w.plan.basement.stair,B=w.plan.basement.floorY,F=w.plan.floorY,meshes=[];w.scene.updateMatrixWorld(true);for(const name of ['shared-basement-workshop','mobile-workshop'])w.scene.getObjectByName(name).traverse(o=>{if(o.isMesh)meshes.push(o);});
   const leaks=[];let probes=0;

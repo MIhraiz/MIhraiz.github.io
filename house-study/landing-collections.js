@@ -1,7 +1,7 @@
 import {landingPosters} from './landing-artwork.js';
 
 /** Personal collections sit on the upper landings, outside the stair corridor. */
-export function buildLandingCollections(kit,parent,materials,floorY){
+export function buildLandingCollections(kit,parent,materials,floorY,{includeHardware=true}={}){
  const {group,box}=kit.geometry,m=materials,F=floorY;
  const root=group('stair-landing-collections',[0,0,0],parent);
  const tag=(o,id)=>o.traverse(n=>{if(n.isMesh)n.userData.detail=id;});
@@ -25,6 +25,7 @@ export function buildLandingCollections(kit,parent,materials,floorY){
  for(const [y,text] of [[.445,'AK-47 | Redline'],[-.04,'AWP | Asiimov']])kit.nameplate({text,width:1.02,height:.060,position:[0,y,.044],parent:rack,detailId:'gaming'});
  const blades=group('cs-knife-collection',[2.23,2.96,-.965],root);blades.rotation.y=Math.PI;box([1.54,.72,.07],m.darkWood,[0,0,0],blades,.009);
  for(const [x,kind,label] of [[-.38,'butterfly','Butterfly'],[.38,'karambit','Karambit']]){kit.knifeDisplay({position:[x,-.04,.08],kind,scale:.95,parent:blades});kit.nameplate({text:label,width:.58,height:.060,position:[x,-.28,.044],parent:blades,detailId:'gaming'});}tag(blades,'gaming');
+ if(includeHardware){
  const hardware=kit.wallShelf({position:[4.27,2.08,-2.73],width:2.62,depth:.34,levels:[0,.78],thickness:.09,parent:root});hardware.root.rotation.y=-Math.PI/2;hardware.root.name='computer-peripherals-shelves';
  for(const [i,color] of ['#667a61','#b57743','#778f9b'].entries()){const headphones=kit.headset({position:[(i-1)*.82,0,0],color,scale:1.10,parent:hardware.root});kit.placeOnSurface(headphones,{surfaceY:hardware.shelves[0].topY});}
  for(const [i,color] of ['#667a61','#c3b798','#778f9b'].entries()){const x=(i-1)*.82;box([.45,.015,.24],m.linen,[x,hardware.shelves[1].topY+.0075,.035],hardware.root,.007);const mouse=kit.computerMouse({position:[x,0,.045],color,scale:1.35,displayAngle:.95,parent:hardware.root});kit.placeOnSurface(mouse,{surfaceY:hardware.shelves[1].topY+.015});}
@@ -32,6 +33,7 @@ export function buildLandingCollections(kit,parent,materials,floorY){
  const computerShelf=kit.wallShelf({position:[4.18,3.33,-2.73],width:.65,depth:.48,levels:[0],thickness:.08,parent:root});computerShelf.root.rotation.y=-Math.PI/2;
  const computer=kit.desktopMini({position:[0,0,-.018],scale:1.05,parent:computerShelf.root});kit.placeOnSurface(computer,{surfaceY:computerShelf.shelves[0].topY});
  for(const [i,text] of [[0,'Headsets'],[1,'Mice']])kit.nameplate({text,width:.62,height:.075,position:[0,hardware.shelves[i].centerY,hardware.shelves[i].frontZ],parent:hardware.root,detailId:'gaming'});tag(hardware.root,'gaming');tag(computerShelf.root,'gaming');
+ }
  root.userData.collections={cars:3,skins:['AK-47 | Redline','AWP | Asiimov'],figures:3,posters:3,headsets:3,mice:3,knives:['Butterfly','Karambit'],computers:1};
  return {root,objects:new Map([['f1',cars.root],['gaming',rack]])};
 }
