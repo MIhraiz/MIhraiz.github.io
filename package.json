@@ -18,7 +18,7 @@
     "test:house": "npm run test:canopy",
     "local": "node scripts/start-local.mjs",
     "test:legacy": "node scripts/verify.mjs",
-    "test:canopy": "node scripts/verify-canopy-layout.mjs && node scripts/verify-canopy-isolation.mjs && node scripts/verify-canopy-geometry.mjs && node scripts/verify-canopy-scene.mjs"
+    "test:canopy": "node scripts/verify-canopy-layout.mjs && node scripts/verify-canopy-isolation.mjs && node scripts/verify-canopy-geometry.mjs && node scripts/verify-canopy-envelope.mjs && node scripts/verify-canopy-review.mjs && node scripts/verify-canopy-scene.mjs"
   },
   "dependencies": {
     "@fontsource/dm-sans": "^5.3.0",

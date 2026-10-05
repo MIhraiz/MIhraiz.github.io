@@ -5,7 +5,7 @@ const dir='test-results/canopy';await mkdir(dir,{recursive:true});const b=await 
 try{
  const page=await b.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce',acceptDownloads:false}),errors=[];
  page.on('pageerror',e=>errors.push(e.message));page.on('download',d=>errors.push('Download: '+d.suggestedFilename()));page.on('request',r=>{if(/^https?:/.test(r.url())&&/\.bin(?:\?|$)/i.test(r.url()))errors.push('Binary: '+r.url());});
- await page.goto('http://127.0.0.1:5174/house-study/?audit=1');await page.waitForSelector('body[data-ready=true]',{timeout:90000});
+ await page.goto((process.env.PREVIEW_URL||'http://127.0.0.1:5174')+'/house-study/?audit=1');await page.waitForSelector('body[data-ready=true]',{timeout:90000});
  const structure=await page.evaluate(()=>{const w=__roomStudy;return {upper:!!w.scene.getObjectByName('canopy-upper-floor'),stairs:!!w.scene.getObjectByName('curved-exterior-staircase'),gaming:!!w.scene.getObjectByName('gaming-room'),hearth:!!w.scene.getObjectByName('hearth-room'),basement:!!w.scene.getObjectByName('shared-basement-workshop'),end:w.endProgress,errors:w.errors};});
  assert.ok(structure.upper&&structure.stairs&&structure.gaming&&structure.hearth,'New upstairs rooms and exterior staircase exist in the live scene');assert.ok(!structure.basement);assert.equal(structure.end,2.6);
  const visit=async p=>{await page.evaluate(p=>scrollTo(0,p/__roomStudy.endProgress*(document.documentElement.scrollHeight-innerHeight)),p);await page.waitForFunction(p=>Math.abs(+document.body.dataset.progress-p)<.0003,p);};
