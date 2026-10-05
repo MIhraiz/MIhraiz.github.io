@@ -1,4 +1,4 @@
-body[data-experience="house"] #scroll-space{height:860vh}
+body[data-experience="house"] #scroll-space{height:1140vh}
 body[data-experience="house"] footer nav{gap:30px}
 body[data-experience="house"][data-stop="0"] #caption{top:130px;bottom:auto}
 body[data-experience="house"][data-stop="0"] #caption>div{max-width:460px}
@@ -20,3 +20,5 @@ body[data-experience="house"][data-stop="0"] .shade{background:linear-gradient(0
 .architecture-notes dd{margin:5px 0 0;font-size:13px;line-height:1.75;color:#cbd3c0}
 #detail-content .architecture-motto{font-size:17px;line-height:1.7;color:#eee0be}
 @media(max-width:700px){.architecture-notes .project-decisions{padding:17px}.architecture-notes h3{font-size:22px}}
+
+body[data-experience="house"] footer nav{gap:22px}body[data-experience="house"][data-stop="8"] #caption,body[data-experience="house"][data-stop="9"] #caption{bottom:108px}

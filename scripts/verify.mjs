@@ -3,10 +3,10 @@ import assert from 'node:assert/strict';
 import {mkdir} from 'node:fs/promises';
 import {chapters,route} from '../3d/journey.js';
 await mkdir('test-results',{recursive:true});
-const browser=await chromium.launch({headless:true});
-const origin=process.env.PREVIEW_URL||'http://127.0.0.1:5173';
+const browser=await chromium.launch({headless:true,args:['--enable-gpu']});
+const origin=process.env.PREVIEW_URL||'http://127.0.0.1:5174';
 try{
- const page=await browser.newPage({viewport:{width:1440,height:960}});page.setDefaultTimeout(20000);
+ const page=await browser.newPage({viewport:{width:1440,height:960},acceptDownloads:false});page.setDefaultTimeout(20000);
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(`${origin}/3d/`,{waitUntil:'domcontentloaded'});await page.waitForSelector('#viewport[data-ready=true]');await page.waitForSelector('#viewport[data-assets-ready=true]');
  for(const chapter of chapters){

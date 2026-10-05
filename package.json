@@ -1,13 +1,13 @@
 {
-  "name": "mihraiz-woodland-portfolio",
+  "name": "mihraiz-canopy-v2",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "scripts": {
-    "dev": "vite --host 127.0.0.1",
+    "dev": "vite --host 127.0.0.1 --port 5174 --strictPort",
     "build": "vite build",
-    "preview": "vite preview --host 127.0.0.1",
-    "test": "node scripts/verify.mjs",
+    "preview": "vite preview --host 127.0.0.1 --port 4174 --strictPort",
+    "test": "npm run test:canopy",
     "test:cinematic": "node scripts/verify-room-tour.mjs",
     "test:v2": "node scripts/verify-v2.mjs",
     "test:room": "node scripts/verify-room-study.mjs",
@@ -15,8 +15,10 @@
     "test:placement": "node scripts/verify-room-placement.mjs",
     "test:rendering": "node scripts/verify-room-rendering.mjs",
     "test:geometry": "node scripts/audit-coplanar-faces.mjs --check",
-    "test:house": "node scripts/verify-house-study.mjs",
-    "local": "node scripts/start-local.mjs"
+    "test:house": "npm run test:canopy",
+    "local": "node scripts/start-local.mjs",
+    "test:legacy": "node scripts/verify.mjs",
+    "test:canopy": "node scripts/verify-canopy-layout.mjs && node scripts/verify-canopy-isolation.mjs && node scripts/verify-canopy-geometry.mjs && node scripts/verify-canopy-scene.mjs"
   },
   "dependencies": {
     "@fontsource/dm-sans": "^5.3.0",

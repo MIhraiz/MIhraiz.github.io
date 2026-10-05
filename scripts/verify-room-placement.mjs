@@ -6,7 +6,7 @@ const browser=await chromium.launch({headless:true,args:['--enable-gpu']});
 try{
  const page=await browser.newPage({viewport:{width:1672,height:941},reducedMotion:'reduce',acceptDownloads:false});page.setDefaultTimeout(30000);
  const errors=[],downloads=[],binaryRequests=[];page.on('pageerror',e=>errors.push(e.message));page.on('download',d=>downloads.push(d.suggestedFilename()));page.on('request',r=>{if(/^https?:/.test(r.url())&&/\.bin(?:\?|$)/.test(r.url()))binaryRequests.push(r.url());});
- await page.goto('http://127.0.0.1:5173/room-study/?audit=1');await page.waitForSelector('body[data-ready=true]');
+ await page.goto('http://127.0.0.1:5174/room-study/?audit=1');await page.waitForSelector('body[data-ready=true]');
  const report=await page.evaluate(async()=>{
   const T=await import('/node_modules/three/build/three.module.js'),world=__roomStudy;world.scene.updateMatrixWorld(true);
   const box=o=>new T.Box3().setFromObject(o),get=name=>world.components.find(c=>c.name===name),chairList=world.components.filter(c=>c.userData.component==='chair');

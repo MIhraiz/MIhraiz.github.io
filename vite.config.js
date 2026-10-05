@@ -4,6 +4,8 @@ import { copyFileSync } from 'node:fs';
 
 export default defineConfig({
   base: './',
+  server:{host:'127.0.0.1',port:5174,strictPort:true,watch:{usePolling:true,interval:300}},
+  preview:{host:'127.0.0.1',port:4174,strictPort:true},
   plugins: [{
     name: 'preserve-original-download',
     closeBundle() { copyFileSync('Mohammad Ihraiz CV.pdf', 'dist/Mohammad Ihraiz CV.pdf'); },

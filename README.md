@@ -1,3 +1,11 @@
+# Canopy v2 ? independent local version
+
+[Open v2](http://127.0.0.1:5174/house-study/) ? [Preserved original](http://127.0.0.1:5173/house-study/)
+
+See [v2 setup and isolation](docs/canopy-v2/README.md), [house design](house-study/README.md), and [approved plan](docs/canopy-v2/PLAN.md). Run `npm run local`, `npm run build`, then `npm test`.
+
+---
+
 # Mohammad Ihraiz · Portfolio
 
 ![Mohammad Ihraiz — Mobile, Backend, Full-Stack](banner.png)

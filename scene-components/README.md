@@ -94,6 +94,10 @@ components.dispose(); // Caller-supplied palette materials remain owned by the c
 | `monitor` | `position`, `width`, `height`, `product`, `parent` | Desktop display with a physical stand and caller-supplied product mark |
 | `draftBoard` | `position`, `rotationY`, `title`, `statusText`, `lines`, `detailId`, `width`, `height`, `parent` | Framed illustrative project plan |
 | `stairFlight` | `position` (top start), `rotationY`, `width`, `run`, `drop`, `steps`, `supportDrop`, `parent` | Supported descending treads and rails; local +Z follows travel |
+| `curvedStaircase` | `curve` (THREE.Curve), `width`, `steps`, `parent` | `{root, walkingCurve, entry, exit}`; fitted curved treads, continuous stringers and railings. Geometry and camera must share the same curve. |
+| `workstation` | `position`, `rotationY`, `parent` | Dual-screen desk, keyboard, mouse and PC; screen content represents learning exercises. |
+| `gamingChair` | `position`, `rotationY`, `parent` | Five-caster chair with upholstered seat/back and armrests |
+| `fireplace` | `position`, `width`, `parent` | `{root, update(time)}`; stone surround, logs, procedural flame plane and warm light; pass time 0 for reduced motion |
 | `documentBoard` | `position`, `rotationY`, `width`, `height`, `content`, `detailId`, `parent` | Framed printed document with caller-supplied title lines, sections, colour samples and footer |
 | `projectFolio` | `position`, `width`, `depth`, `pages` (two document-content objects), `detailId`, `parent` | Open tabletop folio; ground it with `placeOnSurface` |
 | `raceCar` | `position`, `rotationY`, `color`, `accent`, `scale`, `parent` | Open-wheel display miniature with tyres, suspension, cockpit halo and wings |
