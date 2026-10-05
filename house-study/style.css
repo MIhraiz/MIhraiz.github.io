@@ -1,0 +1,22 @@
+body[data-experience="house"] #scroll-space{height:860vh}
+body[data-experience="house"] footer nav{gap:30px}
+body[data-experience="house"][data-stop="0"] #caption{top:130px;bottom:auto}
+body[data-experience="house"][data-stop="0"] #caption>div{max-width:460px}
+body[data-experience="house"][data-stop="0"] #caption button{position:fixed;right:5%;bottom:135px}
+body[data-experience="house"][data-stop="0"] #caption h1{font-size:clamp(40px,4vw,64px);line-height:1.02;letter-spacing:-1.5px}
+body[data-experience="house"][data-stop="0"] .shade{background:linear-gradient(0deg,#101509d9,transparent 42%,transparent 86%,#1015095c)}
+#detail-content h3{font:24px 'Fraunces',serif;margin:28px 0 10px;color:#e6c58d}
+#detail-content ul{font-size:14px;line-height:1.8;color:#cbd3c0;padding-left:22px}
+#enter-house{display:block;margin-top:26px;padding:13px 22px;border-radius:4px;background:#dcc08a;color:#242b22;font-size:14px;min-height:44px}
+@media(max-width:700px){body[data-experience="house"] footer nav{gap:9px}body[data-experience="house"] footer button{font-size:8px}body[data-experience="house"][data-stop="0"] #caption{top:auto;bottom:150px}body[data-experience="house"][data-stop="0"] #caption button{position:static}body[data-experience="house"][data-stop="0"] #caption h1{font-size:37px}body[data-experience="house"] #caption>div{max-width:280px}body[data-experience="house"] .brand span{max-width:120px}}
+@media(max-width:700px){body[data-experience="house"][data-stop="5"] #caption{bottom:108px}body[data-experience="house"][data-stop="5"] #caption h1{font-size:25px}body[data-experience="house"] footer nav{gap:6px}}
+@media(max-width:700px){body[data-experience="house"] footer nav{overflow-x:auto;justify-content:flex-start;gap:20px;scrollbar-width:none}body[data-experience="house"] footer button{flex:0 0 auto;min-width:44px}body[data-experience="house"][data-stop="6"] #caption,body[data-experience="house"][data-stop="7"] #caption{bottom:108px}body[data-experience="house"][data-stop="6"] #caption h1,body[data-experience="house"][data-stop="7"] #caption h1{font-size:25px}}
+/* Readable project decisions behind the physical board and notebook. */
+.architecture-details-open{margin-top:22px;padding:13px 17px;border:1px solid #dac08a77;border-radius:4px;color:#f2d79e;background:#364333;text-align:left;font:inherit;cursor:pointer}
+.architecture-details-open:focus-visible{outline:2px solid #f0d49a;outline-offset:4px}
+.architecture-notes .project-decisions{margin:26px 0;padding:22px;border:1px solid #b6c0a333;border-radius:6px;background:#1e271f}
+.architecture-notes h3{margin:0 0 12px;font:24px 'Fraunces',serif;color:#f0dab0}
+.architecture-notes dl{margin:18px 0 0}.architecture-notes dt{font-size:13px;font-weight:600;color:#f1e7d5;margin-top:17px}
+.architecture-notes dd{margin:5px 0 0;font-size:13px;line-height:1.75;color:#cbd3c0}
+#detail-content .architecture-motto{font-size:17px;line-height:1.7;color:#eee0be}
+@media(max-width:700px){.architecture-notes .project-decisions{padding:17px}.architecture-notes h3{font-size:22px}}

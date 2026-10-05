@@ -1,0 +1,135 @@
+# Reusable Three.js scene components
+
+Follow the [shared room-building guide](../docs/ROOM_BUILDING_GUIDE.md) for geometry joins, mounting, rendering diagnosis and visual review. Keep this API reference and that guide synchronized when shared behavior changes.
+
+`createSceneComponents()` builds local-space furniture, displays, labels, props and architectural details. This package imports Three.js and its own modules only. It contains no portfolio content, route names, image paths, DOM selectors, camera setup or lighting setup.
+
+All dimensions are metres. Components face local **+Z**, use **+Y** as up, and accept a parent and position. Their groups remain independently transformable after optimization.
+
+```js
+import {createSceneComponents} from './scene-components/index.js';
+
+const components = createSceneComponents({
+  root: anotherRoom,
+  materials: materialPalette,
+  manager: loadingManager,
+  seed: 42,
+});
+
+const shelf = components.wallShelf({
+  width: 1.5,
+  depth: .42,
+  levels: [0, .55, 1.1],
+  position: [1, 1.2, -2],
+});
+const mount = shelf.shelves[1];
+
+components.nameplate({
+  text: 'A different project',
+  width: .62,
+  height: .105,
+  parent: shelf.root,
+  position: [0, mount.centerY, mount.frontZ],
+  detailId: 'project:example',
+});
+
+components.chair({
+  assetUrl: localEmbeddedModelURL,
+  height: 1.12,
+  position: [-1, 0, 1.5],
+  yaw: .25,
+});
+
+const device = components.laptop({ product, parent: shelf.root });
+device.position.set(0, 0, -.02);
+components.placeOnSurface(device, { surfaceY: mount.topY });
+
+await components.ready;
+components.optimize(); // Keeps nested component groups and clickable parts intact.
+// On teardown:
+components.dispose(); // Caller-supplied palette materials remain owned by the caller.
+```
+
+## Factories
+
+| Factory | Configurable inputs | Result |
+| --- | --- | --- |
+| `chair` | `assetUrl`, `height`, `position`, `yaw`, `parent`, `name` | Grounded chair group; instances share a cached asset |
+| `modelAsset` | `url`, `height`, `position`, `rotation`, `parent`, `name` | Normalized, independently placed glTF instance |
+| `nameplate` | `text`, `width`, `height`, `position`, `rotation`, `clearance`, `depth`, colours, font, backing material, `detailId` | One solid, depth-tested plaque with text mapped onto its front face |
+| `cabinet` | `position`, `parent`, `width`, `height`, `depth` | `{root, shelves, crown}` with shelf and crown-top mounting data |
+| `wallShelf` | `position`, `parent`, `width`, `depth`, `levels`, `thickness` | `{root, shelves}` with one mount per level |
+| `shelfBoard` | `position`, `parent`, `width`, `depth`, `thickness`, `material` | One solid board and its measured `{topY, centerY, frontZ, backZ}` |
+| `phone` | `product: {name, icon}`, `width`, `height`, `position`, `parent`, `draft` | Complete phone or hollow prototype group |
+| `phone` display options | Optional `display: {title, subtitle, background, foreground}`, `caseMaterial` | Text mapped directly to the screen; generated screen resources owned by the kit, supplied case material owned by the caller |
+| `laptop` | `product: {name, icon}`, `position`, `parent`, `draft` | Hinged laptop or hollow prototype group; use group scale for variants |
+| `book` | `position`, `size`, `color`, `parent`, `lying` | Bound book group |
+| `jug`, `plant`, `stool`, `lamp` | `position`, `scale`, `parent` | Furnishing group |
+| `ivy` | `position`, `length`, `parent` | Seeded trailing foliage group |
+| `arch` | `position`, `radius`, `springHeight`, `parent` | Framed opening |
+| `window` | `position`, `width`, `height`, `rotationY`, `parent` | Glazed, framed window |
+| `wall` | `position` (base centre), `width`, `height`, `depth`, `openings: [{x, y, width, height}]`, `rotationY`, `material`, `parent` | One solid wall with rectangular apertures; opening centres use wall-local coordinates |
+| `portalWall` | `position`, `width`, `height`, `depth`, `openingWidth`, `openingX`, `springHeight`, `windows`, `material`, `parent` | One wall with an arched opening to its base and optional separate rectangular windows |
+| `hingedDoor` | `position`, `width`, `springHeight`, `material`, `openAngle`, `parent` | `{root, pivot, setOpen(fraction)}`; persistent inward-opening arched door leaf |
+| `certificate` | `position`, `rotationY`, `title` (lines), `eyebrow`, `lines`, `name`, `subtitle`, `seal`, `detailId`, `parent` | Framed, clickable parchment statement; all text and identity supplied by caller |
+| `lantern` | `position`, `scale`, `parent` | Modeled brass/iron lantern and local light |
+| `roof` | `position` (ridge centre), `halfWidth`, `rise`, `length`, `sides` (default `[-1,1]`), `parent` | Pitched surfaces with individual shingles, moss, fascias and ridge; pass one side for an attached sloping roof |
+| `flagstone` | `position` (base), `width`, `depth`, `height`, `material`, `parent` | Beveled stone whose final bounds match the requested dimensions |
+| `tree` | `position`, `height`, `radius`, `canopyCount`, `hero`, `parent` | Tapered trunk/branches/roots with instanced individual leaves |
+| `shrub` | `position`, `radius`, `height`, `count`, `parent` | Instanced leaf clusters |
+| `groundCover` | `bounds: [minX,maxX,minZ,maxZ]`, `count`, `groundY`, `heightAt(x,z)`, `exclude(x,z)`, `parent` | Instanced grass, sampled on caller-supplied terrain and excluded from walkways |
+| `kitchenGarden` | `position`, `parent` | Paired raised tomato/cucumber beds with supports and modeled produce |
+| `treeHome` | `position`, `height`, `radiusAt(angle,y)`, `openings: [{angle, halfAngle, bottom, top}]`, `omit(angle,y)`, `thickness`, `parent` | `{root, surfaceAt(angle,y)}`; hollow trunk with inner/outer skins and closed aperture edges |
+| `branch` | `position`, `points`, `radius`, `tip`, `material`, `parent` | Tapered root or branch along a 3D curve |
+| `footbridge` | `position`, `length`, `width`, `rise`, `parent` | Arched plank deck, curved support beams, railings and abutments |
+| `stream` | `centerAt(z)`, `zStart`, `zEnd`, `width`, `waterY`, `parent` | `{root, water, setTime(seconds)}`; reflective water ribbon; caller must carve the terrain below it |
+| `stoneWalk` | `from`, `to` (XZ pairs), `width`, `startTop`, `endTop`, `groundY`, `thickness`, `maxStoneLength`, `gap`, `parent` | `{root, stones}`; straight paving measured across travel, with a solid sloping foundation |
+| `forestBackdrop` | `position`, `parent` | Procedural sky and distant hills only; include its 150 m sky radius in the camera range |
+| `workbench` | `position`, `rotationY`, `width`, `depth`, `height`, `parent` | `{root, surface}`; drawer bench with turned legs, lower shelf and measured mounting surfaces |
+| `androidFigure` | `position`, `scale`, `material`, `parent` | Supported three-dimensional Android figure; generated default material owned by the kit |
+| `moduleBlock` | `position`, `color`, `parent` | Rounded module enclosure with side ports; labels/content are supplied by the room |
+| `serviceUnit` | `position`, `width`, `height`, `locked`, `parent` | Service enclosure with side ports and a lock or status indicator |
+| `queueRack` | `position`, `levels`, `parent` | Framed message-tray model with indicators |
+| `databaseStack` | `position`, `levels`, `radius`, `parent` | Storage drums with a grounded base |
+| `monitor` | `position`, `width`, `height`, `product`, `parent` | Desktop display with a physical stand and caller-supplied product mark |
+| `draftBoard` | `position`, `rotationY`, `title`, `statusText`, `lines`, `detailId`, `width`, `height`, `parent` | Framed illustrative project plan |
+| `stairFlight` | `position` (top start), `rotationY`, `width`, `run`, `drop`, `steps`, `supportDrop`, `parent` | Supported descending treads and rails; local +Z follows travel |
+| `documentBoard` | `position`, `rotationY`, `width`, `height`, `content`, `detailId`, `parent` | Framed printed document with caller-supplied title lines, sections, colour samples and footer |
+| `projectFolio` | `position`, `width`, `depth`, `pages` (two document-content objects), `detailId`, `parent` | Open tabletop folio; ground it with `placeOnSurface` |
+| `raceCar` | `position`, `rotationY`, `color`, `accent`, `scale`, `parent` | Open-wheel display miniature with tyres, suspension, cockpit halo and wings |
+| `displayRifle` | `position`, `kind` (`rifle` / `sniper`), `bodyColor`, `accentColor`, `secondaryColor`, `scale`, `parent` | Nonfunctional decorative skin silhouette with mounting brackets; no mechanical internals |
+| `gamepad`, `terminalFigure` | `position`, `scale`, `parent` | Small gaming/programming collectibles; ground them on a measured surface |
+| `headset` | `position`, `color`, `scale`, `parent` | Headset miniature with ear pads, headband, microphone and physical stand |
+| `computerMouse` | `position`, `color`, `scale`, `displayAngle`, `parent` | Mouse miniature; nonzero display angle adds an inclined display stand |
+| `desktopMini` | `position`, `scale`, `parent` | Miniature retro computer with a printed terminal screen and modeled keyboard |
+| `knifeDisplay` | `position`, `kind` (`butterfly` / `karambit`), `scale`, `parent` | Decorative blade silhouette with display supports |
+
+`materials` is the caller's palette. Supply the entries used by the desired factories: `oak`, `darkWood`, `crown`, `rail`, `panel`, `back`, `beam`, `brass`, `iron`, `ceramic`, `paper`, `black`, `screen`, `leaf`, `linen`, `shade` and `glass`. Shelf boards default to `rail`, with `oak` as a fallback, and also accept a specific material. A chair/model asset uses its own supplied glTF materials instead.
+
+The optional landscape factories additionally use `exteriorWood`, `bark`, `roof`, `moss`, `foliage`, `grass`, `stone`, `soil`, `tomato` and `cucumber`. Portal walls default to `plaster`. Door leaf groups remain separately transformable after optimization; call `setOpen` to move the hinge, not to rebuild the mesh. Lighting is part of the lantern factory; the room renderer still owns the overall lighting setup.
+
+`cutTerrainOpening(geometry, {left, right, back, front})` in `terrain-opening.js` cuts an exact local-XZ rectangle out of a terrain mesh, preserving interpolated normals and UVs. The caller owns the returned geometry and supplies the basement walls/landings; the utility does not create underground architecture by itself. Display boards must mount in front of the actual masonry/trim surface, not the wall's centre plane.
+
+Editorial display content uses `{eyebrow, titleLines, sections: [{heading, lines}], swatches: [{label, value}], footer}`. An optional `illustration(context2d, {x, y, width, height})` callback draws caller-owned poster artwork within the sheet. Printed material is mapped to one face of a solid sheet/page, preserving physical depth and occlusion. Typography fits the sheet's aspect ratio. Factories own generated textures/materials; projects supply all claims and text. Full accessible content belongs in the caller's detail dialog.
+
+## Labels and resource ownership
+
+Nameplate `position.z` is the mounting surface. The default solid plaque starts 0.75 mm beyond it and is 4 mm thick. Text is mapped directly to the positive-Z face of that mesh. There is no additional rectangular text plane or overlapping printed outline. Depth testing remains enabled, so labels do not show through walls or other objects. Mipmaps and anisotropic filtering reduce texture shimmer, and unlit high-contrast text stays readable under changing room lights. The text is fitted to its plate, not stretched.
+
+Shelf factories use the same solid-board component and return its actual front and top surfaces. There is no extra trim sticking out behind the upper half of a label. Cornice layers meet continuously. Device screens and logos occupy separate depth layers; phone stands stay level while their bodies tilt, and laptops have a physical hinge.
+
+Cabinet door rails terminate at their stiles, the cabinet body fits between its posts, and wall-shelf uprights run between boards. Arch jambs stop below their caps; window sides fit between the horizontal rails. These joins avoid overlapping faces on the same plane. Wall-shelf levels must leave a positive gap between boards. `wall` defaults to the caller's `plaster` material and rejects apertures outside its bounds or touching another aperture; use it for enclosed window openings, not bottom-open doorways. It is centred on local X/Z with its base at local Y=0.
+
+`boundsInParent(object)` measures the geometry in its parent's coordinates. `placeOnSurface(object, {surfaceY, clearance: 0})` uses those bounds to seat the lowest geometry on a surface, including rotated/scaled objects. Its returned bounds can be used to stack another object. Await `ready` before placing a loaded asset.
+
+`ready` awaits model instances. `optimize()` merges compatible static parts in each component's local coordinates while retaining nested component groups, materials and detail identifiers. Caller-provided palette materials are not disposed by the kit. The kit owns its generated geometries, nameplate/logo textures and loaded asset resources; dispose it only when its components are no longer needed.
+
+Groups positioned with `placeOnSurface` retain their support hierarchy during parent batching, including custom groups such as rolled plans. Their children must not be absorbed into an ancestor mesh: that would invalidate their support bounds and make subsequent placement checks meaningless.
+
+Use embedded-buffer glTF packages where download-manager compatibility matters. The room study supplies the existing local `model-embedded.gltf`; no separate `.bin` request is needed. Image textures are normal asset requests, not user downloads.
+
+`scripts/verify-scene-components.mjs` checks visible plaques, repeated-frame stability, grounded independent chair instances, reuse on transformed parents, custom shelf dimensions and cleanup without disposing the supplied palette.
+
+It also ray-checks a transformed wall's aperture and solid area. `npm run test:geometry` checks unbatched procedural geometry for unreviewed coplanar face overlaps. Its explicit hidden-cap exemptions are specific to the study's floor, ceiling and bounded camera, not permissions for overlaps in other rooms. Static plaque stability is not proof against moving-camera z-fighting.
+
+The room renderer also multisamples its offscreen colour buffers. `antialias: true` on `WebGLRenderer` alone does not smooth a scene rendered through single-sample post-processing buffers. All passes use identical integer drawing-buffer dimensions, including at fractional display scaling. This rendering setup is separate from the component materials and geometry.

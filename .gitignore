@@ -1,2 +1,6 @@
 .idea
 .playwright-mcp
+node_modules/
+dist/
+.superdesign/
+test-results/
