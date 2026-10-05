@@ -3,6 +3,7 @@
 This is the independently copied `portfoltio-canopy-v2` project. Read `docs/canopy-v2/PLAN.md`, `docs/ROOM_BUILDING_GUIDE.md`, `house-study/README.md` and the component README before scene work.
 
 - Never edit or import live files from the original `portfoltio` folder. Keep original ports 5173/4173 untouched; this copy uses 5174/4174.
+- Keep the original main front door at ground X 0, Z 8.58. The exterior stair starts a little to its right, curves around the house, and ends at a separate upper-right wall door. Do not relocate the main door upstairs.
 - The corrected route starts with front-right outdoor stairs and enters upstairs for welcome/products/Taking shape. Internal stairs descend to ground-floor mobile/shared systems-full-stack, then basement gaming/hearth.
 - Keep the fireplace connected to a real exterior chimney; use a small sparse smoke plume. Keep the exterior staircase clear.
 - Route and stair geometry share measured coordinates. Maintain 400vh per logical unit and derive the end from the route.

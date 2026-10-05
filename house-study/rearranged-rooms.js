@@ -19,7 +19,7 @@ export function buildRearrangedRooms(scene,manager,materials){
   if(windows){kit.wall({position:[-3.55,floor,2.615],rotationY:Math.PI/2,width:6.99,height:h,depth:.22,openings:[{x:1.075,y:2.1,width:1.48,height:2.04}],parent:g});kit.window({position:[-3.42,floor+2.1,1.54],rotationY:Math.PI/2,width:1.48,height:2.04,parent:g});}
   else box([.22,h+.18,7.21],m.stone,[-3.55,floor+h/2,2.615],g,0);
   box([.22,h+.18,7.21],windows?m.plaster:m.stone,[4.14,floor+h/2,2.615],g,0);
-  box([7.70,h+.18,.22],windows?m.plaster:m.stone,[.295,floor+h/2,6.10],g,0);
+  if(!windows)box([7.70,h+.18,.22],m.stone,[.295,floor+h/2,6.10],g,0);
   if(windows){
    for(const [x,w] of [[-3.2375,.525],[-.8075,.935],[2.78,2.94]])box([w,h,.22],m.plaster,[x,floor+h/2,-.77],g,0);
    box([7.7,h-2.7,.22],m.plaster,[.295,floor+(h+2.7)/2,-.77],g,0);
@@ -37,19 +37,19 @@ export function buildRearrangedRooms(scene,manager,materials){
  // Hardware backing gives mounted objects real support in the open lounge.
 
  function heading(text,pos,yaw,width,parent){const g=group('exhibit-heading',pos,parent);g.rotation.y=yaw;kit.nameplate({text,width,height:.16,parent:g});}
- const backend=kit.workbench({position:[.50,F,5.48],rotationY:Math.PI,width:3.35,depth:.80,height:.94,parent:workshop});backend.root.name='backend-systems-bench';const T=backend.surface.topY;
+ const backend=kit.workbench({position:[3.62,F,3.40],rotationY:-Math.PI/2,width:3.35,depth:.80,height:.94,parent:workshop});backend.root.name='backend-systems-bench';const T=backend.surface.topY;
  const units=[kit.phone({position:[-1.28,0,0],width:.22,height:.46,display:{title:'API',background:'#1b292c'},parent:backend.root}),kit.serviceUnit({position:[-.64,0,0],locked:true,parent:backend.root}),kit.serviceUnit({position:[0,0,0],parent:backend.root}),kit.queueRack({position:[.64,0,0],levels:3,parent:backend.root}),kit.databaseStack({position:[1.28,0,0],radius:.14,parent:backend.root})];
  units.forEach(o=>kit.placeOnSurface(o,{surfaceY:T}));for(const [i,text] of ['Client','Identity','Shop','Events','Data'].entries())kit.nameplate({text,width:.51,height:.085,position:[(i-2)*.64,backend.surface.centerY,backend.surface.frontZ],parent:backend.root,detailId:'backend'});
  for(let i=0;i<4;i++)tube([[-1.28+i*.64+.2,T+.10,.1],[-1.28+i*.64+.34,T+.025,.18],[-1.28+(i+1)*.64-.20,T+.10,.1]],.008,m.brass,backend.root);tag(backend.root,'backend');
- heading('Services that hold up',[.5,F+1.93,5.83],Math.PI,2.25,workshop);
+ heading('Services that hold up',[4.015,F+1.93,3.40],-Math.PI/2,2.25,workshop);
  const full=kit.workbench({position:[-2.92,F,4.08],rotationY:Math.PI/2,width:2.95,depth:.84,height:.94,parent:workshop});full.root.name='full-stack-bench';
  for(const [x,id,label] of [[-.84,'flashstore','FlashStore'],[.82,'mandb','M&B']]){const laptop=kit.laptop({product:products.find(p=>p.id===id),position:[x,0,0],parent:full.root});kit.placeOnSurface(laptop,{surfaceY:full.surface.topY});kit.nameplate({text:label,width:.64,height:.095,position:[x,full.surface.centerY,full.surface.frontZ],detailId:'freelance',parent:full.root});}
  const folio=kit.projectFolio({position:[0,0,.045],pages:projectFolioPages,parent:full.root});kit.placeOnSurface(folio,{surfaceY:full.surface.topY});tag(full.root,'freelance');folio.traverse(o=>{if(o.isMesh)o.userData.detail='architecture';});kit.nameplate({text:'Design notes',width:.62,height:.095,position:[0,full.surface.centerY,full.surface.frontZ],parent:full.root,detailId:'architecture'});
  heading('Whole Product, Built Solo',[-3.31,F+1.95,4.08],Math.PI/2,2.45,workshop);
  const board=kit.documentBoard({position:[-1.45,F+1.72,2.475],width:.68,height:.82,content:architectureBoardContent,detailId:'architecture',parent:workshop});objects.set('architecture',board);
- const library=kit.wallShelf({position:[.5,F+2.35,5.68],width:3.25,depth:.23,levels:[0],thickness:.085,parent:workshop});library.root.rotation.y=Math.PI;
+ const library=kit.wallShelf({position:[3.88,F+2.35,3.40],width:3.25,depth:.23,levels:[0],thickness:.085,parent:workshop});library.root.rotation.y=-Math.PI/2;
  for(let i=0;i<7;i++){const b=kit.book({position:[-.90+i*.19,0,0],size:[.10,.22+(i%2)*.045,.16],color:i%2?'#6a713e':'#755138',parent:library.root});kit.placeOnSurface(b,{surfaceY:library.shelves[0].topY});}kit.jug({position:[1.1,library.shelves[0].topY,0],scale:.50,parent:library.root});
- kit.lantern({position:[-3.25,F+2.60,5.50],scale:.62,parent:workshop}).rotation.y=Math.PI/2;kit.plant({position:[3.52,F,3.00],scale:.8,parent:workshop});box([3.5,.02,2.3],m.rug,[.55,F+.022,4.10],workshop,.003);
+ kit.lantern({position:[-3.25,F+2.60,5.50],scale:.62,parent:workshop}).rotation.y=Math.PI/2;kit.plant({position:[2.90,F,1.05],scale:.8,parent:workshop});box([3.5,.02,2.3],m.rug,[.55,F+.022,4.10],workshop,.003);
  const desk=kit.workstation({position:[2.25,F,-.27],parent:gaming});tag(desk,'games');kit.gamingChair({position:[1.55,F,.94],rotationY:2.61,parent:gaming});
  kit.lamp({position:[3.17,F+.84,-.02],scale:.60,parent:gaming});kit.plant({position:[1.27,F+.84,-.25],scale:.47,parent:gaming});
  const gamesShelf=kit.wallShelf({position:[2.25,F+2.46,-.57],width:2.48,depth:.23,levels:[0],thickness:.08,parent:gaming});
@@ -65,7 +65,7 @@ export function buildRearrangedRooms(scene,manager,materials){
  kit.chair({assetUrl:asset,height:1.04,position:[-2.76,F,.62],yaw:2.80,parent:hearth,name:'hearth-left-chair'});kit.chair({assetUrl:asset,height:1.04,position:[-.64,F,.62],yaw:-2.80,parent:hearth,name:'hearth-right-chair'});
  const coffee=group('hearth-coffee-table',[-1.70,F,.88],hearth);cylinder(.47,.47,.07,m.crown,[0,.45,0],coffee);for(const x of [-.27,.27])for(const z of [-.24,.24])rod([x,0,z],[x,.415,z],.035,m.darkWood,coffee);const cup=kit.jug({position:[-.16,0,.1],scale:.32,parent:coffee});kit.placeOnSurface(cup,{surfaceY:.485});const coffeeBook=kit.book({position:[.15,0,-.08],size:[.04,.25,.17],lying:true,parent:coffee});kit.placeOnSurface(coffeeBook,{surfaceY:.485});kit.placeOnSurface(coffee,{surfaceY:F});
  const contact=kit.documentBoard({position:[-1.70,0,-.20],width:.78,height:.18,content:{eyebrow:'THE HEARTH',titleLines:["Let's build something."],sections:[],footer:'EMAIL / LINKEDIN / GITHUB / CV'},detailId:'contact',parent:hearth});kit.placeOnSurface(contact,{surfaceY:F+1.46});objects.set('contact',contact);
- const writing=kit.workbench({position:[-2.73,F,1.97],rotationY:Math.PI,width:1.10,depth:.44,height:.70,parent:hearth});kit.lamp({position:[-.37,writing.surface.topY,0],scale:.48,parent:writing.root});kit.plant({position:[3.52,F,5.30],scale:.65,parent:workshop});
+ const writing=kit.workbench({position:[-2.73,F,1.97],rotationY:Math.PI,width:1.10,depth:.44,height:.70,parent:hearth});kit.lamp({position:[-.37,writing.surface.topY,0],scale:.48,parent:writing.root});kit.plant({position:[3.52,F,5.70],scale:.65,parent:workshop});
  box([2.85,.02,1.75],m.rug,[-1.72,F+.025,1.00],hearth,.003);const mantelBook=kit.book({position:[-2.30,0,-.38],size:[.06,.27,.18],parent:hearth});kit.placeOnSurface(mantelBook,{surfaceY:F+1.46});kit.jug({position:[-1.20,F+1.46,-.40],scale:.4,parent:hearth});
  for(const [x,z,y] of [[1,4,F], [2.2,.6,plan.basement.floorY],[-1.7,1,plan.basement.floorY],[.5,4,plan.basement.floorY]]){const light=new THREE.PointLight('#ffe7bc',8,7,2);light.position.set(x,y+2.5,z);root.add(light);}
  root.userData.rooms={workshop:{floorY:F},gaming:{floorY:plan.basement.floorY},hearth:{floorY:plan.basement.floorY}};

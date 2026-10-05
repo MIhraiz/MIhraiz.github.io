@@ -9,10 +9,14 @@ The latest user explicitly chose mobile and full-stack on the ground floor and g
 
 ## Implementation
 1. Keep the previous v2 commit and the original hash manifest for rollback.
-2. Move the collection and welcome ensemble upstairs. Rebuild the exterior stair from the front-right garden to this entrance. Share its curve with the camera; face along the climb until the top landing.
+2. Keep the original main door/vestibule at ground level (X 0, Z 8.58). Products remain upstairs. Begin the external stair a little farther right (X 3.7, Z 10.4), curve around the right side, and enter via a separate upper side door (X 4.14, Z 3.8). Share the stair curve with the camera. Close the superseded upper front entrance with a proper windowed wall.
 3. Build a stacked interior switchback stairwell, real floor apertures, opaque underground walls, and shared landing coordinates. Move the existing shared workshop to ground level and gaming/hearth to the basement. Preserve furniture, content and support bounds.
 4. Add a reusable chimney with continuous masonry/flue connections and restrained animated smoke. Freeze ambient animation for reduced motion.
 5. Update stops, camera headings and reference selection. Preserve 400vh per logical unit and derive total travel from the route.
 6. Verify route/floor order, continuous travel and geometry clearance; tour all transitions and content stops at desktop/narrow widths; check errors, downloads, .bin requests and original hashes.
 
 Door certificate redesign remains deferred. Keep local ports 5174/4174. No deployment. The previous route checks must be replaced by checks for this corrected topology, not presented as evidence for the new implementation.
+
+## Latest door placement correction (2026-10-05)
+
+The user clarified that the original main door must stay where it was. The upper entrance is a different doorway on the right side. The main front vestibule is restored at ground height, including its approach steps. The tour's generalist certificate accompanies the upper side entrance; its size remains deferred. The systems exhibit moves onto the ground workshop's right wall so the original entrance connects to clear floor, without changing its content or the room allocation. Revision verification passed; user visual approval is pending.
