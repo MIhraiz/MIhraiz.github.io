@@ -34,7 +34,7 @@ const stops=isHouse?[
  {p:1.98,title:'Services that<br><em>hold up.</em>',kicker:'06 / THE CANOPY WORKSHOP',description:'Identity, shop services, events and data. A model of the work behind the interface.',action:'Read the systems story',detail:'backend'},
  {p:2.14,title:'Whole Product,<br><em>Built Solo</em>',kicker:'07 / THE SAME WORKSHOP',description:'From storefront and admin panel to data, deployment and ownership.',action:'Read the full-stack story',detail:'freelance'},
  {p:2.36,title:'Still a gamer<br><em>at heart.</em>',kicker:'08 / WHERE I PLAY',description:'Unity, C#, and the curiosity that started it all.',action:'Read the game-dev story',detail:'games'},
- {p:2.60,title:'Let?s build<br><em>something.</em>',kicker:'09 / THE HEARTH',description:'A warm place to finish. A good place to begin a conversation.',action:'Get in touch',detail:'contact'},
+ {p:2.60,title:"Let's build<br><em>something.</em>",kicker:'09 / THE HEARTH',description:'A warm place to finish. A good place to begin a conversation.',action:'Get in touch',detail:'contact'},
 ]:[{p:0,title:'A place for things<br><em>worth making.</em>',kicker:'ONE ROOM / THREE DIMENSIONS',description:'Published products, and the ideas still taking shape.',action:'Explore the collection',detail:'yard'},
  {p:.52,title:'Out in <em>the world.</em>',kicker:'SHIPPED / THE COLLECTION',description:'Six products. The work behind them.',action:'Explore the products',detail:'yard'},
  {p:1,title:'Still <em>taking shape.</em>',kicker:'IN PROGRESS / THE WALL SHELF',description:'Omailo, Onfinity, and E-Commerce. Ideas becoming useful things.',action:'Meet the projects',detail:'prototypes'}];

@@ -1,4 +1,4 @@
-# Canopy v2 ? living room-building guide
+# Canopy v2 - living room-building guide
 
 Updated 2026-10-05. This file governs the independent Canopy v2 copy. The original project's lessons and history are preserved in [BASELINE-GUIDE.md](canopy-v2/BASELINE-GUIDE.md).
 
@@ -25,7 +25,7 @@ Original ports: 5173/4173. V2 ports: 5174/4174. No shared writable source/assets
 
 ## Current state and verification
 
-The independent source/assets copy and baseline browser match are verified. The original hashes remain unchanged. Upper rooms and the exterior ascent are implemented. Initial browser tour, details, reverse travel and portrait framing pass. QA found and repaired a discontinuous raw trunk-derived curve, canopy/door clearance, foliage crossing the ascent, heading trim and a gaming window sill crossing monitors. Ground/floor coverage and final review are ongoing; do not treat the visuals as user-approved.
+The independent source/assets copy and baseline browser match are verified. The original hashes remain unchanged. Upper rooms and the exterior ascent are implemented. Initial browser tour, details, reverse travel and portrait framing pass. QA found and repaired a discontinuous raw trunk-derived curve, canopy/door clearance, foliage crossing the ascent, heading trim and a gaming window sill crossing monitors. Final layout/isolation/geometry/enclosure/review-regression/browser checks pass. A fresh reviewer checked the new door sweeps and inspection limits. Contact plaque occlusion, visible encoding and clear rail width were corrected. The source copy remains independent and all 240 original hashes match. Visual approval by the user remains pending.
 
 Current checks: npm run build; npm test (canopy layout/isolation/geometry/browser); npm run test:legacy; npm run test:room; npm run test:components. Captures and reports stay in test-results. Tests are bounded evidence, not a guarantee about all angles or all GPUs.
 
@@ -36,3 +36,5 @@ Current checks: npm run build; npm test (canopy layout/isolation/geometry/browse
 - 2026-10-05: Windows and trim were adjusted to clear exhibits. Foliage in the new eye corridor was pruned without clearing the forest. The full-stack source story remains separate from systems architecture. Hearth contact links resolve against the new project root.
 
 Update this guide and the appropriate room/component README in the same change as a decision, reusable lesson or verified repair. Record limitations honestly and verify original hashes before every handoff.
+
+- 2026-10-05: Final review repairs verified: the contact invitation now stands on the mantel clear of windows; text encoding is corrected; measured inner rail clearance is approximately 1.153 m. There are 1,800 successful upper-room seam probes and no sampled camera/floor conflicts. The climb remains open between covered landings, following the chosen option.

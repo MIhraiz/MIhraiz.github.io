@@ -7,7 +7,7 @@ export function buildExteriorStair(scene,manager,materials){
  const stair=kit.curvedStaircase({curve:exteriorStairCurve,width:1.15,steps:26});
  box([1.40,.16,2.75],m.exteriorWood,[5.40,F-.08,-3.06],root,0).name='side-porch-floor';
  box([1.40,.24,2.75],m.stone,[5.40,F-.28,-3.06],root,0);
- const end=exteriorStairCurve.getPoint(1),tangent=exteriorStairCurve.getTangent(1),normal=new THREE.Vector3(tangent.z,0,-tangent.x).normalize(),inner=end.clone().addScaledVector(normal,-.575),outer=end.clone().addScaledVector(normal,.575);
+ const end=exteriorStairCurve.getPoint(1),tangent=exteriorStairCurve.getTangent(1),normal=new THREE.Vector3(tangent.z,0,-tangent.x).normalize(),inner=end.clone().addScaledVector(normal,-stair.deckWidth/2),outer=end.clone().addScaledVector(normal,stair.deckWidth/2);
  const outline=[[inner.x,inner.z],[outer.x,outer.z],[4.75,8.10],[2.12,8.10],[2.12,6.11],[3.58,6.11],[3.58,inner.z]];
  box([1.2,.16,.21],m.exteriorWood,[2.85,U-.08,6.005],root,0).name='upper-door-threshold';
  const shape=new THREE.Shape();outline.forEach(([x,z],i)=>i?shape.lineTo(x,-z):shape.moveTo(x,-z));shape.closePath();const geo=new THREE.ExtrudeGeometry(shape,{depth:.16,bevelEnabled:false});geo.rotateX(-Math.PI/2);mesh(geo,m.exteriorWood,[0,U-.16,0],root).name='upper-porch-floor';
