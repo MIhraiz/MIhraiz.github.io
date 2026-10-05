@@ -1,24 +1,18 @@
-# Canopy v2 implementation plan
+# Canopy v2 corrected entrance and floor plan
 
-Approved in conversation on 2026-10-05. Work only in this standalone copy; the original is the fallback.
+User correction, 2026-10-05. This supersedes the ground-first ascent implemented in commit 179593b. The original independent source remains the fallback. Work only in this v2 directory.
 
-## Intent and constraints
-- Full rearranged house, cozy inhabited-tree spirit, released products early.
-- Ground: original arrival/welcome/collection/mobile; flat collection gallery; real side exit.
-- A sheltered partial curved exterior stair on the right: 1.15 m clear width, 26 steps, 4 m rise.
-- Upper floor Y 4.0355, 3.05 m headroom, existing main-house footprint. Workshop front, gaming rear-right, hearth rear-left; genuine connecting doors.
-- Shared workshop preserves systems and independent full-stack exhibits; exact title Whole Product, Built Solo. Gaming has PC, two monitors and chair; hearth supplies contact/CV.
-- Continuous scroll and animated doors, no image swaps or dark transitions. Keep progress through 1.30; ascent 1.48–1.82, systems 1.98, full-stack 2.14, gaming 2.36, hearth 2.60. 400vh per logical unit.
-- Original 5173/4173; independent copy 5174/4174. No deployment. Embedded model buffers, hidden helpers, no .bin requests.
-- Existing generated art is appearance guidance only. Door-sign redesign remains deferred.
+## Approved journey
+Garden -> outdoor curved stairs from the front-right -> upper entrance/welcome -> published products -> Taking shape -> internal descent -> ground-floor mobile and shared systems/full-stack workshop -> internal descent -> basement gaming and hearth/contact.
 
-## Tasks and interfaces
-1. Preserve working source/assets including untracked work. Hash manifest, standalone baseline commit, independent dependencies and ports; initial matching build/browser.
-2. Layout + curved stair: plan.upper rooms/openings and stair curve shared by mesh and camera. createCurvedStaircase(context, {curve,width,steps,parent}) returns root, walkingCurve and entry/exit; no portfolio data in factory. Tests require rise, treads, continuous route and original opening preserved.
-3. Ground gallery/exterior: remove basement from active assembly; restore solid terrain; side portal/tunnel through bark; curved stair, landings, canopy supports; preserve forest/stream and relocate only obstructions.
-4. Upstairs: independent workshop, gaming and hearth builders share plan and kit; each returns root/components/objects/ready/optimize/dispose. Real wall openings, grounded furniture and reusable gaming/fireplace components.
-5. Journey UI: ten stops, safe inspection and comparison, original claims in dialogs, genuine contact links, no auto downloads. Responsive framing and reduced motion.
-6. QA: build, unit geometry/route checks, real browser tour both ways, narrow views, doors/dialogs, grounding, room/stair enclosure and camera clearance, no requests for .bin. Verify original hashes unchanged and conduct fresh whole-change review.
+The latest user explicitly chose mobile and full-stack on the ground floor and gaming with the hearth in the basement. The existing systems/full-stack pairing is preserved. The fireplace has a continuous modeled flue leading to an exterior chimney, with a small sparse smoke plume. Place the chimney on the left to clear the entrance stairs; this placement is an implementation decision, not a separate user preference.
 
-## Acceptance
-Both local versions work independently. All rooms and exterior ascent are navigable in one scene, with no exposed voids, furniture collisions, clipped labels, false released-work claims or cross-project imports. Docs distinguish verified fixes from pending user visual approval.
+## Implementation
+1. Keep the previous v2 commit and the original hash manifest for rollback.
+2. Move the collection and welcome ensemble upstairs. Rebuild the exterior stair from the front-right garden to this entrance. Share its curve with the camera; face along the climb until the top landing.
+3. Build a stacked interior switchback stairwell, real floor apertures, opaque underground walls, and shared landing coordinates. Move the existing shared workshop to ground level and gaming/hearth to the basement. Preserve furniture, content and support bounds.
+4. Add a reusable chimney with continuous masonry/flue connections and restrained animated smoke. Freeze ambient animation for reduced motion.
+5. Update stops, camera headings and reference selection. Preserve 400vh per logical unit and derive total travel from the route.
+6. Verify route/floor order, continuous travel and geometry clearance; tour all transitions and content stops at desktop/narrow widths; check errors, downloads, .bin requests and original hashes.
+
+Door certificate redesign remains deferred. Keep local ports 5174/4174. No deployment. The previous route checks must be replaced by checks for this corrected topology, not presented as evidence for the new implementation.

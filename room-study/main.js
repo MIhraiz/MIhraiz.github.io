@@ -9,6 +9,7 @@ import {GTAOPass} from 'three/addons/postprocessing/GTAOPass.js';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
 import {buildRoom} from './model.js';
 import {buildHouse} from '../house-study/model.js';
+import {plan as housePlan} from '../house-study/layout.js';
 import {createArchitectureDetails} from '../house-study/architecture-details.js';
 import exteriorReferenceURL from '../cinematic/assets/production/exterior-4k.webp';
 import welcomeReferenceURL from '../cinematic/assets/production/welcome-4k.webp';
@@ -25,22 +26,22 @@ const $=s=>document.querySelector(s),source=new DOMParser().parseFromString(orig
 const reduce=matchMedia('(prefers-reduced-motion: reduce)'),isHouse=document.body.dataset.experience==='house';let world,returnFocus,enterAfterStory=false;
 $('#reference img').src=isHouse?exteriorReferenceURL:referenceURL;
 const stops=isHouse?[
- {p:0,title:'A little house.<br><em>A world of ideas.</em>',kicker:'MOHAMMAD IHRAIZ / COME ON IN',description:'Software, curiosity, and the things I care about making.',action:'Come inside',destination:.28},
- {p:.28,title:'A generalist,<br><em>on purpose.</em>',kicker:'01 / AT THE DOOR',description:'A short introduction, then the door is yours to open.',action:'Read & enter',detail:'about'},
- {p:.65,title:'A place for things<br><em>worth making.</em>',kicker:'02 / THE COLLECTION',description:'Published products, and the ideas still taking shape.',action:'Explore the collection',detail:'yard'},
- {p:.832,title:'Out in <em>the world.</em>',kicker:'03 / SHIPPED',description:'Six products. The work behind them.',action:'Explore the products',detail:'yard'},
- {p:1,title:'Still <em>taking shape.</em>',kicker:'04 / IN PROGRESS',description:'Omailo, Onfinity, and E-Commerce. Ideas becoming useful things.',action:'Meet the projects',detail:'prototypes'},
- {p:1.30,title:'Mobile, with<br><em>shared foundations.</em>',kicker:'05 / THE MOBILE WORKSHOP',description:'Android, Kotlin Multiplatform, and the work that connects them.',action:'Read the mobile story',detail:'mobile'},
- {p:1.98,title:'Services that<br><em>hold up.</em>',kicker:'06 / THE CANOPY WORKSHOP',description:'Identity, shop services, events and data. A model of the work behind the interface.',action:'Read the systems story',detail:'backend'},
- {p:2.14,title:'Whole Product,<br><em>Built Solo</em>',kicker:'07 / THE SAME WORKSHOP',description:'From storefront and admin panel to data, deployment and ownership.',action:'Read the full-stack story',detail:'freelance'},
- {p:2.36,title:'Still a gamer<br><em>at heart.</em>',kicker:'08 / WHERE I PLAY',description:'Unity, C#, and the curiosity that started it all.',action:'Read the game-dev story',detail:'games'},
- {p:2.60,title:"Let's build<br><em>something.</em>",kicker:'09 / THE HEARTH',description:'A warm place to finish. A good place to begin a conversation.',action:'Get in touch',detail:'contact'},
+ {p:0,title:'A little house.<br><em>A world of ideas.</em>',kicker:'MOHAMMAD IHRAIZ / COME ON IN',description:'Software, curiosity, and the things I care about making.',action:'Come inside',destination:.46},
+ {p:housePlan.stops.welcome,title:'A generalist,<br><em>on purpose.</em>',kicker:'01 / AT THE DOOR',description:'A short introduction, then the door is yours to open.',action:'Read & enter',detail:'about'},
+ {p:housePlan.stops.collection,title:'A place for things<br><em>worth making.</em>',kicker:'02 / THE COLLECTION',description:'Published products, and the ideas still taking shape.',action:'Explore the collection',detail:'yard'},
+ {p:housePlan.stops.products,title:'Out in <em>the world.</em>',kicker:'03 / SHIPPED',description:'Six products. The work behind them.',action:'Explore the products',detail:'yard'},
+ {p:housePlan.stops.prototypes,title:'Still <em>taking shape.</em>',kicker:'04 / IN PROGRESS',description:'Omailo, Onfinity, and E-Commerce. Ideas becoming useful things.',action:'Meet the projects',detail:'prototypes'},
+ {p:housePlan.stops.mobile,title:'Mobile, with<br><em>shared foundations.</em>',kicker:'05 / THE MOBILE WORKSHOP',description:'Android, Kotlin Multiplatform, and the work that connects them.',action:'Read the mobile story',detail:'mobile'},
+ {p:housePlan.stops.systems,title:'Services that<br><em>hold up.</em>',kicker:'06 / THE GROUND-FLOOR WORKSHOP',description:'Identity, shop services, events and data. A model of the work behind the interface.',action:'Read the systems story',detail:'backend'},
+ {p:housePlan.stops.fullstack,title:'Whole Product,<br><em>Built Solo</em>',kicker:'07 / THE SAME WORKSHOP',description:'From storefront and admin panel to data, deployment and ownership.',action:'Read the full-stack story',detail:'freelance'},
+ {p:housePlan.stops.gaming,title:'Still a gamer<br><em>at heart.</em>',kicker:'08 / WHERE I PLAY',description:'Unity, C#, and the curiosity that started it all.',action:'Read the game-dev story',detail:'games'},
+ {p:housePlan.stops.hearth,title:"Let's build<br><em>something.</em>",kicker:'09 / THE HEARTH',description:'A warm place to finish. A good place to begin a conversation.',action:'Get in touch',detail:'contact'},
 ]:[{p:0,title:'A place for things<br><em>worth making.</em>',kicker:'ONE ROOM / THREE DIMENSIONS',description:'Published products, and the ideas still taking shape.',action:'Explore the collection',detail:'yard'},
  {p:.52,title:'Out in <em>the world.</em>',kicker:'SHIPPED / THE COLLECTION',description:'Six products. The work behind them.',action:'Explore the products',detail:'yard'},
  {p:1,title:'Still <em>taking shape.</em>',kicker:'IN PROGRESS / THE WALL SHELF',description:'Omailo, Onfinity, and E-Commerce. Ideas becoming useful things.',action:'Meet the projects',detail:'prototypes'}];
 let stopIndex=-1;
 function showDetails(id){
- if(!$('#details').open)returnFocus=document.activeElement;enterAfterStory=isHouse&&id==='about'&&+document.body.dataset.progress<.40;let content;
+ if(!$('#details').open)returnFocus=document.activeElement;enterAfterStory=isHouse&&id==='about'&&+document.body.dataset.progress<.56;let content;
  if(id.startsWith('product:')){
   const product=products.find(p=>p.id===id.slice(8)),card=source.querySelectorAll('#yard .product')[product.card];
   content=document.createElement('div');const img=document.createElement('img');img.className='product-logo';img.src=product.icon;img.alt=product.name;
@@ -95,6 +96,7 @@ function createWorld(){
  // Respond from either end on the first scroll; only a brief exhibit hold.
  const route=model.route||[{p:0,pos:[0,1.70,5.15],look:[0,1.78,-.3]},{p:.49,pos:[1.25,1.67,3.45],look:[1.96,1.85,-.20]},{p:.55,pos:[1.25,1.67,3.45],look:[1.96,1.85,-.20]},{p:1,pos:[-.50,1.90,2.20],look:[-.52,2.38,-.30]}];
  const endProgress=route.at(-1).p;
+ if(isHouse)$('#scroll-space').style.height=`${100+400*endProgress}vh`;
  let progress=0,target=0,last=performance.now(),navigating=null,inspecting=false,comparing=false,returnProgress=0,returnPose=null;
  const ray=new THREE.Raycaster(),pointer=new THREE.Vector2();let down=null,lastHover=0;
  function pose(p){if(model.pose)return model.pose(p);let i=route.findIndex((r,j)=>j<route.length-1&&p>=r.p&&p<=route[j+1].p);if(i<0)i=route.length-2;const a=route[i],b=route[i+1],t=THREE.MathUtils.smoothstep((p-a.p)/(b.p-a.p),0,1);return {position:new THREE.Vector3(...a.pos).lerp(new THREE.Vector3(...b.pos),t),look:new THREE.Vector3(...a.look).lerp(new THREE.Vector3(...b.look),t)};}
@@ -107,8 +109,8 @@ function createWorld(){
   if(value){
    const p=pose(progress);controls.target.copy(p.look);controls.minPolarAngle=1.35;controls.maxPolarAngle=1.72;
    if(isHouse){
-    const landing=progress>=1.335&&progress<=1.40;
-    if(landing){controls.target.copy(camera.position).addScaledVector(camera.getWorldDirection(new THREE.Vector3()),.08);controls.minPolarAngle=1.0;controls.maxPolarAngle=2.2;$('#hint').textContent='DRAG TO LOOK AT THE COLLECTIONS';}
+    const landing=(progress>=.12&&progress<=.55)||(progress>=1.1&&progress<=1.55)||(progress>=2.28&&progress<=2.75);
+    if(landing){controls.target.copy(camera.position).addScaledVector(camera.getWorldDirection(new THREE.Vector3()),.08);controls.minPolarAngle=1.0;controls.maxPolarAngle=2.2;$('#hint').textContent='DRAG TO LOOK AROUND';}
     const angle=Math.atan2(camera.position.x-controls.target.x,camera.position.z-controls.target.z),distance=camera.position.distanceTo(controls.target),range=landing?1.25:(progress<.15?.20:.12);
     controls.minAzimuthAngle=angle-range;controls.maxAzimuthAngle=angle+range;controls.minDistance=landing?.08:distance*.95;controls.maxDistance=landing?.08:distance*1.05;
    }
@@ -116,27 +118,27 @@ function createWorld(){
  }
  function go(p,duration=900){if(comparing)toggleCompare();if(inspecting)setInspect(false);navigating={from:progress,to:p,start:performance.now(),duration};}
  document.querySelectorAll('button[data-stop]').forEach(button=>button.addEventListener('click',()=>go(stops[+button.dataset.stop].p)));$('#reset').addEventListener('click',()=>go(0));$('#inspect').addEventListener('click',()=>{if(comparing)toggleCompare();setInspect(!inspecting);});
- function toggleCompare(){comparing=!comparing;$('#compare').setAttribute('aria-pressed',String(comparing));$('#compare').textContent=comparing?'Back to 3D':'Compare artwork';document.body.classList.toggle('comparing',comparing);$('#reference').hidden=!comparing;if(comparing){returnProgress=progress;if(isHouse)$('#reference img').src=progress<.20?exteriorReferenceURL:progress<.41?welcomeReferenceURL:progress>2.48?hearthReferenceURL:progress>2.26?gamesReferenceURL:progress>2.07?fullStackReferenceURL:progress>1.90?backendReferenceURL:progress>1.08?mobileReferenceURL:referenceURL;navigating=null;if(inspecting)setInspect(false);target=progress=0;scrollTo({top:0,behavior:'instant'});}else{target=progress=returnProgress;scrollTo({top:progress/endProgress*maxScroll(),behavior:'instant'});}}
+ function toggleCompare(){comparing=!comparing;$('#compare').setAttribute('aria-pressed',String(comparing));$('#compare').textContent=comparing?'Back to 3D':'Compare artwork';document.body.classList.toggle('comparing',comparing);$('#reference').hidden=!comparing;if(comparing){returnProgress=progress;if(isHouse)$('#reference img').src=progress<.42?exteriorReferenceURL:progress<.58?welcomeReferenceURL:progress>2.96?hearthReferenceURL:progress>2.72?gamesReferenceURL:progress>2.07?fullStackReferenceURL:progress>1.85?backendReferenceURL:progress>1.12?mobileReferenceURL:referenceURL;navigating=null;if(inspecting)setInspect(false);target=progress=0;scrollTo({top:0,behavior:'instant'});}else{target=progress=returnProgress;scrollTo({top:progress/endProgress*maxScroll(),behavior:'instant'});}}
  $('#compare').addEventListener('click',toggleCompare);
  function hit(e){pointer.set(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2);ray.setFromCamera(pointer,camera);return ray.intersectObjects(scene.children,true).find(h=>h.object.isMesh)?.object.userData.detail;}
  renderer.domElement.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];});renderer.domElement.addEventListener('pointerup',e=>{if(down&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<6){const id=hit(e);if(id)showDetails(id);}down=null;});renderer.domElement.addEventListener('pointermove',e=>{if(performance.now()-lastHover<100||down)return;lastHover=performance.now();renderer.domElement.style.cursor=hit(e)?'pointer':inspecting?'grab':'default';});
  function frame(now){requestAnimationFrame(frame);const elapsed=now-last,dt=Math.min(elapsed/1000,.05);last=now;if(!ready||document.hidden)return;const modal=$('#details').open;if(modal&&navigating)navigating.start+=elapsed;
   if(!modal&&!comparing){if(inspecting){controls.update();}else{
    if(navigating){const t=Math.min(1,(now-navigating.start)/navigating.duration);target=THREE.MathUtils.lerp(navigating.from,navigating.to,t*t*(3-2*t));scrollTo({top:target/endProgress*maxScroll(),behavior:'instant'});if(t===1)navigating=null;}
-   progress=reduce.matches?target:THREE.MathUtils.damp(progress,target,14,dt);if(Math.abs(progress-target)<.00001)progress=target;const p=pose(progress);if(innerWidth<700){if(isHouse){if(progress<.28)p.position.z+=6*(1-THREE.MathUtils.smoothstep(progress,0,.28));else if(progress>.6&&progress<=1.30){const mobileBlend=THREE.MathUtils.smoothstep(progress,1.06,1.25);p.position.z+=.55*(1-mobileBlend)+THREE.MathUtils.smoothstep(progress,.72,.81)*(1-THREE.MathUtils.smoothstep(progress,.87,.99));p.position.x+=.55*mobileBlend;}else if(progress>1.30&&progress<1.37){p.position.x+=.55*(1-THREE.MathUtils.smoothstep(progress,1.30,1.37));}const fov=70+10*THREE.MathUtils.smoothstep(progress,1.45,1.52)*(1-THREE.MathUtils.smoothstep(progress,1.82,1.90))+40*THREE.MathUtils.smoothstep(progress,1.90,1.98)-10*THREE.MathUtils.smoothstep(progress,2.22,2.36);if(Math.abs(camera.fov-fov)>.001){camera.fov=fov;camera.updateProjectionMatrix();}}else{p.position.z+=.95;p.look.x+=progress<.25?.75:0;}}
-   if(isHouse&&innerWidth>=700){const fov=51+9*THREE.MathUtils.smoothstep(progress,1.88,1.98)+10*THREE.MathUtils.smoothstep(progress,2.22,2.36);if(Math.abs(camera.fov-fov)>.001){camera.fov=fov;camera.updateProjectionMatrix();}}
+   progress=reduce.matches?target:THREE.MathUtils.damp(progress,target,14,dt);if(Math.abs(progress-target)<.00001)progress=target;const p=pose(progress);if(isHouse){const transit=(progress>.12&&progress<.42)||(progress>1.10&&progress<1.56)||(progress>2.28&&progress<2.75);const fov=innerWidth<700?(transit?82:progress<.60?75:progress<1.08?83:100+12*THREE.MathUtils.smoothstep(progress,1.88,1.96)*(1-THREE.MathUtils.smoothstep(progress,2.04,2.12))):(progress<.40?51:progress<.53?62:progress<1.08?51:62);if(Math.abs(camera.fov-fov)>.001){camera.fov=reduce.matches?fov:THREE.MathUtils.damp(camera.fov,fov,8,dt);camera.updateProjectionMatrix();}}else if(innerWidth<700){p.position.z+=.95;p.look.x+=progress<.25?.75:0;}
+
    camera.position.copy(p.position);camera.lookAt(p.look);
    if(returnPose){const t=Math.min(1,(now-returnPose.start)/650),q=camera.quaternion.clone();camera.position.lerpVectors(returnPose.position,p.position,t);camera.quaternion.slerpQuaternions(returnPose.rotation,q,t);if(t===1)returnPose=null;}
   }}else if(comparing){const p=pose(0);camera.position.copy(p.position);camera.lookAt(p.look);}
   if(model.update?.(comparing?returnProgress:progress,reduce.matches?0:now*.001))renderer.shadowMap.needsUpdate=true;
-  const index=isHouse?(progress<.20?0:progress<.45?1:progress<.75?2:progress<.91?3:progress<1.08?4:progress<1.90?5:progress<2.07?6:progress<2.26?7:progress<2.48?8:9):(progress<.30?0:progress<.77?1:2);
+  const index=isHouse?stops.reduce((best,stop,i)=>Math.abs(progress-stop.p)<Math.abs(progress-stops[best].p)?i:best,0):(progress<.30?0:progress<.77?1:2);
   if(index!==stopIndex){stopIndex=index;document.body.dataset.stop=String(index);const s=stops[index];$('#title').innerHTML=s.title;$('#kicker').textContent=s.kicker;$('#description').textContent=s.description;$('#details-open').innerHTML=s.action+' <span>↗</span>';document.querySelectorAll('button[data-stop]').forEach(b=>b.setAttribute('aria-current',+b.dataset.stop===index?'step':'false'));if(isHouse&&innerWidth<700){const active=document.querySelector(`button[data-stop="${index}"]`),nav=active.parentElement;nav.scrollLeft=active.offsetLeft-nav.offsetLeft-nav.clientWidth/2+active.offsetWidth/2;}}
   const travelling=isHouse?stops.every(s=>Math.abs(progress-s.p)>.035):((progress>.03&&progress<.46)||(progress>.58&&progress<.97));document.body.classList.toggle('travelling',!inspecting&&travelling);$('#progress').style.width=(progress/endProgress*100)+'%';document.body.dataset.progress=progress.toFixed(5);document.body.dataset.camera=camera.position.toArray().map(n=>n.toFixed(4)).join(',');
   if(innerWidth>=900&&diagnosticMode!=='native')composer.render();else renderer.render(scene,camera);
  }
  requestAnimationFrame(frame);target=THREE.MathUtils.clamp(scrollY/maxScroll()*endProgress,0,endProgress);
  renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();$('#fallback').hidden=false;});
- const api={scene,camera,pose,endProgress,objects:model.objects,components:model.components,materials:model.materials,errors,go,door:model.door,sideDoor:model.sideDoor,upperDoor:model.upperDoor,plan:model.plan,reset:()=>go(0)};
+ const api={scene,camera,pose,endProgress,objects:model.objects,components:model.components,materials:model.materials,errors,go,door:model.door,sideDoor:model.sideDoor,upperDoor:model.upperDoor,plan:model.plan,chimney:model.chimney,reset:()=>go(0)};
  if(new URLSearchParams(location.search).has('audit')){
   api.renderMode=(mode)=>{if(!['production','original','native','no-ao'].includes(mode))throw new Error('Unknown diagnostic render mode');diagnosticMode=mode;ao.enabled=!['native','no-ao'].includes(mode);for(const target of [composer.renderTarget1,composer.renderTarget2]){target.samples=mode==='production'?Math.min(4,renderer.capabilities.maxSamples):0;target.dispose();}renderer.setPixelRatio(mode==='production'?preferredPixelRatio():Math.min(devicePixelRatio,1.5));resize();};
   api.renderInfo=()=>({mode:diagnosticMode,pixelRatio:renderer.getPixelRatio(),canvas:[renderer.domElement.width,renderer.domElement.height],composer:[composer.readBuffer.width,composer.readBuffer.height],ao:[ao.width,ao.height],samples:composer.renderTarget1.samples,contextAntialias:renderer.getContext().getContextAttributes().antialias});

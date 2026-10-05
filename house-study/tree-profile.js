@@ -5,6 +5,6 @@ function rayExit(angle,rect){const dx=Math.sin(angle),dz=Math.cos(angle);let lo=
 export function treeRadiusAt(angle,y){
  const worldY=G+y,nominal=4.9-2*MathUtils.smoothstep(y,0,8)-1.3*MathUtils.smoothstep(y,8,18);
  const main=rayExit(angle,[-3.65,4.28,-.95,6.22]),nook=Math.max(rayExit(angle,[-3.56,1.40,-4.95,-.5]),rayExit(angle,[1.16,4.72,-5.03,-.66])),entry=rayExit(angle,[-1.96,1.96,6,8.69]);
- const r=Math.max(nominal,MathUtils.lerp(nominal,main+.14,1-MathUtils.smoothstep(worldY,7.15,9)),MathUtils.lerp(nominal,nook+.14,1-MathUtils.smoothstep(worldY,3.9,5.5)),MathUtils.lerp(nominal,entry+.08,1-MathUtils.smoothstep(worldY,3.18,5.65)));
+ const r=Math.max(nominal,MathUtils.lerp(nominal,main+.14,1-MathUtils.smoothstep(worldY,7.95,10)),MathUtils.lerp(nominal,nook+.14,1-MathUtils.smoothstep(worldY,7.95,9.3)),MathUtils.lerp(nominal,entry+.08,1-MathUtils.smoothstep(worldY,7.2,9.3)));
  return r+.035*Math.sin(angle*13+y*.55)+.035*Math.sin(angle*27-y*.4);
 }
