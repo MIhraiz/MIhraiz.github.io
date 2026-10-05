@@ -1,0 +1,86 @@
+[
+  {
+    "asset": "ArmChair_01",
+    "original": "model.gltf",
+    "runtime": "model-embedded.gltf",
+    "buffers": [
+      {
+        "source": "ArmChair_01.bin",
+        "bytes": 154012,
+        "sha256": "42a4206ea8bb3f7c3c1500ca3e408e084e8687cd3cc9cbf095b3344e215e0db6"
+      }
+    ],
+    "runtimeBytes": 206966,
+    "runtimeSHA256": "00f2d5a7a2d2f541577aca2d718ffb64d15fb65bfac4be18e63237e3a068b87d"
+  },
+  {
+    "asset": "book_encyclopedia_set_01",
+    "original": "model.gltf",
+    "runtime": "model-embedded.gltf",
+    "buffers": [
+      {
+        "source": "book_encyclopedia_set_01.bin",
+        "bytes": 2547932,
+        "sha256": "bbc726698b6e40ab5537b73e082f7bb4db97b9e6f978f52cdaf763dddc85d9ba"
+      }
+    ],
+    "runtimeBytes": 3429463,
+    "runtimeSHA256": "edea48e8ca5eeb6782a3810c8c0e8b540a09505386240e7c98000b7596a3cb70"
+  },
+  {
+    "asset": "fern_02",
+    "original": "model.gltf",
+    "runtime": "model-embedded.gltf",
+    "buffers": [
+      {
+        "source": "fern_02.bin",
+        "bytes": 176176,
+        "sha256": "fe1abb762bcbbc7ad9e86925c8080437a62add257d9280e9142fdc85c226e64c"
+      }
+    ],
+    "runtimeBytes": 238937,
+    "runtimeSHA256": "63eb917f13e66ab3ce74f4ad632a734f7e10c4b2d194886f7448d0e55732a613"
+  },
+  {
+    "asset": "gothic_coffee_table",
+    "original": "model.gltf",
+    "runtime": "model-embedded.gltf",
+    "buffers": [
+      {
+        "source": "gothic_coffee_table.bin",
+        "bytes": 843496,
+        "sha256": "6f138d3da02e5d70b2cd0932b015d72a306b9f91acbbc8e6abdb2f4982eddb40"
+      }
+    ],
+    "runtimeBytes": 1126427,
+    "runtimeSHA256": "7a62f727de250664439e718c121b8f8b7588e86e58d06c3cff8a9fedbbc12e92"
+  },
+  {
+    "asset": "potted_plant_01",
+    "original": "model.gltf",
+    "runtime": "model-embedded.gltf",
+    "buffers": [
+      {
+        "source": "potted_plant_01.bin",
+        "bytes": 5345188,
+        "sha256": "a8dd1f7ce75f50dc25bbedc20809da02ee4193815c155b883a329925fa5548f7"
+      }
+    ],
+    "runtimeBytes": 7131740,
+    "runtimeSHA256": "daf782b163f5c8e73628a9dd81a277dfe388cb5636d8179db815b2923f5924f7"
+  },
+  {
+    "asset": "vintage_oil_lamp",
+    "original": "model.gltf",
+    "runtime": "model-embedded.gltf",
+    "buffers": [
+      {
+        "source": "vintage_oil_lamp.bin",
+        "bytes": 186096,
+        "sha256": "4064065c8e288beaa58639c139c801db337bfc6183e73378a9177157f0587167"
+      }
+    ],
+    "runtimeBytes": 252912,
+    "runtimeSHA256": "dc3cdc1f662daba5771da932195c25cb11b70dd112dc7c158c737aeaa7a39258"
+  }
+]

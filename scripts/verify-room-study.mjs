@@ -1,0 +1,30 @@
+﻿import {chromium} from '@playwright/test';
+import assert from 'node:assert/strict';
+import {mkdir,writeFile} from 'node:fs/promises';
+const directory='test-results/room-study';await mkdir(directory,{recursive:true});
+const browser=await chromium.launch({headless:true,args:['--enable-gpu']});
+try{
+ const page=await browser.newPage({viewport:{width:1672,height:941},reducedMotion:'reduce',acceptDownloads:false});page.setDefaultTimeout(20000);
+ const errors=[],downloads=[],binaryRequests=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});page.on('download',d=>downloads.push(d.suggestedFilename()));page.on('request',r=>{if(/^https?:/.test(r.url())&&/\.bin(?:\?|$)/i.test(r.url()))binaryRequests.push(r.url());});
+ await page.goto('http://127.0.0.1:4173/room-study/?audit=1');await page.waitForSelector('body[data-ready=true]');
+ const model=await page.evaluate(()=>{let meshes=0,triangles=0;__roomStudy.scene.traverse(m=>{if(m.isMesh){meshes++;triangles+=(m.geometry.index?.count||m.geometry.attributes.position.count)/3;}});return {meshes,triangles,errors:__roomStudy.errors,backgroundIsColor:__roomStudy.scene.background.isColor};});
+ assert.ok(model.meshes>100&&model.triangles>100000);assert.equal(model.backgroundIsColor,true);assert.deepEqual(model.errors,[]);
+ for(const [i,p] of [[0,0],[1,.52],[2,1]]){await page.locator(`button[data-stop="${i}"]`).click();await page.waitForFunction(p=>Math.abs(+document.body.dataset.progress-p)<.0001,p);assert.equal(await page.locator('body').getAttribute('data-stop'),String(i));await page.screenshot({path:`${directory}/checked-${i}.png`});await page.locator('#details-open').click();assert.ok(await page.locator('#detail-title').textContent());if(i===2){const text=await page.locator('#detail-content').textContent();for(const name of ['Omailo','Onfinity','E-Commerce'])assert.ok(text.includes(name));}await page.keyboard.press('Escape');console.log('Checked stop',i);}
+ const beforeCompare=await page.locator('body').getAttribute('data-camera');await page.locator('#compare').click();assert.equal(await page.locator('#reference').isVisible(),true);assert.equal(await page.locator('#compare').getAttribute('aria-pressed'),'true');await page.screenshot({path:`${directory}/comparison-reference.png`});await page.locator('#compare').click();await page.waitForTimeout(150);assert.equal(await page.locator('body').getAttribute('data-camera'),beforeCompare);
+ await page.locator('#reset').click();await page.waitForFunction(()=>+document.body.dataset.progress<.0001);
+ // Exercise native wheel input with smoothing enabled, not only stop buttons.
+ await page.emulateMedia({reducedMotion:'no-preference'});
+ const scrollDistance=await page.evaluate(()=>document.documentElement.scrollHeight-innerHeight);assert.ok(scrollDistance<=941*1.41,'Short room journey');
+ await page.evaluate(()=>window.scrollTestOrigin=__roomStudy.camera.position.clone());await page.mouse.move(800,300);await page.mouse.wheel(0,120);
+ await page.waitForFunction(()=>__roomStudy.camera.position.distanceTo(scrollTestOrigin)>.05,{},{timeout:2000});
+ const firstWheelMovement=await page.evaluate(()=>__roomStudy.camera.position.distanceTo(scrollTestOrigin));
+ await page.keyboard.press('End');await page.waitForFunction(()=>+document.body.dataset.progress>.9999);
+ await page.evaluate(()=>window.scrollTestOrigin=__roomStudy.camera.position.clone());await page.mouse.wheel(0,-120);
+ await page.waitForFunction(()=>__roomStudy.camera.position.distanceTo(scrollTestOrigin)>.05,{},{timeout:2000});
+ const reverseWheelMovement=await page.evaluate(()=>__roomStudy.camera.position.distanceTo(scrollTestOrigin));
+ await page.keyboard.press('Home');await page.waitForFunction(()=>+document.body.dataset.progress<.0001);await page.emulateMedia({reducedMotion:'reduce'});
+ const point=await page.evaluate(()=>{const g=__roomStudy.objects.get('product:harri-live');let object;g.traverse(m=>{if(m.isMesh&&m.material.map)object=m;});const p=object.getWorldPosition(__roomStudy.camera.position.clone()).project(__roomStudy.camera);return [(p.x+1)*innerWidth/2,(1-p.y)*innerHeight/2];});await page.mouse.click(...point);await page.locator('#details[open]').waitFor();assert.match(await page.locator('#detail-title').textContent(),/Harri Live/);await page.keyboard.press('Escape');
+ const beforeOrbit=await page.locator('body').getAttribute('data-camera');await page.locator('#inspect').click();await page.mouse.move(820,530);await page.mouse.down();await page.mouse.move(1070,540,{steps:12});await page.mouse.up();await page.waitForTimeout(650);assert.notEqual(await page.locator('body').getAttribute('data-camera'),beforeOrbit);await page.screenshot({path:`${directory}/orbit-depth.png`});await page.locator('#inspect').click();await page.waitForTimeout(800);assert.equal(await page.locator('body').getAttribute('data-camera'),beforeOrbit);
+ await page.setViewportSize({width:390,height:844});for(const [i,p] of [[0,0],[2,1]]){await page.locator(`button[data-stop="${i}"]`).click();await page.waitForFunction(p=>Math.abs(+document.body.dataset.progress-p)<.0001,p);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await page.screenshot({path:`${directory}/mobile-${i}.png`});}
+ assert.deepEqual(errors,[]);assert.deepEqual(downloads,[]);assert.deepEqual(binaryRequests,[]);await writeFile(`${directory}/verification.json`,JSON.stringify({passed:true,model,scroll:{scrollDistance,firstWheelMovement,reverseWheelMovement},errors,downloads,binaryRequests,checks:['three physical scene views','dedicated prototype focus','native forward/reverse wheel response','product ray picking','project details','reference comparison and return','real camera orbit and return','mobile layouts','no downloads or .bin requests']},null,2));console.log('PASS: one-room geometry, all three stops, native forward/reverse wheel response, prototype focus, product picking, comparison, camera orbit, mobile; zero downloads and .bin requests.');
+}finally{await browser.close();}

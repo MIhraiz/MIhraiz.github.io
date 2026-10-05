@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#18211b"><meta name="description" content="A cinematic arrival at Mohammad Ihraiz’s woodland home. A visual study in light, atmosphere, and storytelling."><title>A quiet arrival · Mohammad Ihraiz</title></head>
+<body>
+ <a class="skip" href="#story-action">Skip to the introduction</a>
+ <div id="stage" aria-label="Cinematic forest-to-cabin sequence"><img id="poster" src="./assets/forest-arrival.webp" alt="A small, warmly lit cottage nestled into an ancient tree, surrounded by ferns and a vegetable garden."><canvas id="film" aria-hidden="true"></canvas></div>
+ <div class="edge-shade" aria-hidden="true"></div>
+ <header><a class="brand" href="#top" aria-label="Return to the clearing"><span class="monogram">mi.</span><span>MOHAMMAD IHRAIZ<small>SOFTWARE ENGINEER</small></span></a><div class="header-actions"><button id="study-info">Cinematic study <span>01</span></button><a href="../3d/">Previous direction <span>↗</span></a></div></header>
+ <main id="top">
+  <section class="story" aria-labelledby="story-title"><p id="eyebrow">SOMEWHERE BETWEEN CURIOSITY & CRAFT</p><h1 id="story-title">A little place<br>for <em>big ideas.</em></h1><p id="story-description">I’m Mohammad. Come a little closer.</p><button id="story-action">Begin the journey <span>↓</span></button></section>
+  <div id="scroll-space" aria-hidden="true"></div>
+ </main>
+ <p id="scene-caption" aria-live="polite">The clearing</p>
+ <div class="film-controls" aria-label="Sequence controls"><button id="play" aria-label="Play the cinematic sequence"><span id="play-icon">▷</span><span id="play-label">Play the sequence</span></button><button id="motion" aria-pressed="true" title="Turn ambient motion off">Motion on</button><button id="replay" aria-label="Return to the beginning" title="Return to the beginning">↺</button></div>
+ <footer><div class="scroll-hint"><span class="scroll-line" aria-hidden="true"></span><span id="instruction">SCROLL SLOWLY TO STEP INSIDE</span></div><nav aria-label="Choose a shot"><button data-shot="0" aria-current="step"><span>01</span> Clearing</button><button data-shot="1"><span>02</span> Threshold</button><button data-shot="2"><span>03</span> Welcome</button></nav><span id="percent" aria-hidden="true">00 / 100</span></footer>
+ <div class="progress-track" aria-hidden="true"><div id="progress"></div></div>
+ <div id="loading" role="status"><span class="loading-dot"></span> A LITTLE WORLD IS TAKING SHAPE</div>
+ <p id="render-fallback" hidden>The animated preview is unavailable. The scene artwork and introduction are still accessible.</p>
+ <dialog id="details" aria-labelledby="detail-title"><div class="dialog-top"><span>A LITTLE CONTEXT</span><button id="close" aria-label="Close details">✕</button></div><article id="detail-content"></article></dialog>
+ <noscript><div class="no-script">A small home for big ideas. <a href="../index.html">Read Mohammad’s portfolio →</a></div></noscript>
+ <script type="module" src="./main.js"></script>
+</body></html>

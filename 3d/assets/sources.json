@@ -1,0 +1,26 @@
+{
+  "harri-live": {
+    "source": "https://play.google.com/store/apps/details?id=com.harri.manage",
+    "asset": "https://play-lh.googleusercontent.com/YNkYssPClGZJzPH0quoXvuV6p_MjGxhnk0Vv58rtTIdV6aMCPlNU3GBGuoX6RsMqHCirRW676pUtKn_OdhILqg=s0-br30"
+  },
+  "teamlive": {
+    "source": "https://play.google.com/store/apps/details?id=com.harri.team",
+    "asset": "https://play-lh.googleusercontent.com/tetHP9RYsp73EbCQVRe4CAP2DgQUcAzOI1LSIriSYMYaxnWP-n4K8UxVQ-sJgu2HCkp32I06kKz2WGt6QzJV=s0-br30"
+  },
+  "teamhub": {
+    "source": "https://play.google.com/store/apps/details?id=com.harri.hub",
+    "asset": "https://play-lh.googleusercontent.com/HSI_GMU9_8QshuDnSNpTXRFWmplHqGeQSNJi_5h7CTseMXWJ952SzTs4U9yi70-k4i9Udo2MUrsnWIfhTDrT=s0-br30"
+  },
+  "flashstore": {
+    "source": "https://flashstore.ps/favicon.png"
+  },
+  "mandb": {
+    "source": "https://mandb.ps/ar",
+    "asset": "mandb.svg",
+    "note": "Local typographic screen badge: user-supplied M&B name, live site's Arabic wordmark and brand colours. Not an official downloaded logo.",
+    "checked": "2026-10-04"
+  },
+  "baraka": {
+    "source": "https://framerusercontent.com/images/KeAbl6c1ZmXDHmL7Z1Z15y7EXcI.svg"
+  }
+}

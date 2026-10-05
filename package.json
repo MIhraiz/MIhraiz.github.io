@@ -1,0 +1,30 @@
+{
+  "name": "mihraiz-woodland-portfolio",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node scripts/verify.mjs",
+    "test:cinematic": "node scripts/verify-room-tour.mjs",
+    "test:v2": "node scripts/verify-v2.mjs",
+    "test:room": "node scripts/verify-room-study.mjs",
+    "test:components": "node scripts/verify-scene-components.mjs",
+    "test:placement": "node scripts/verify-room-placement.mjs",
+    "test:rendering": "node scripts/verify-room-rendering.mjs",
+    "test:geometry": "node scripts/audit-coplanar-faces.mjs --check",
+    "test:house": "node scripts/verify-house-study.mjs",
+    "local": "node scripts/start-local.mjs"
+  },
+  "dependencies": {
+    "@fontsource/dm-sans": "^5.3.0",
+    "@fontsource/fraunces": "^5.3.0",
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.55.1",
+    "vite": "^7.1.7"
+  }
+}
