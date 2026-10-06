@@ -1,11 +1,27 @@
-# anydesk portable
+# Mohammad Ihraiz · Portfolio
 
-portable anydesk with license, no install needed. keep it on a usb stick.
+![Mohammad Ihraiz — Mobile, Backend, Full-Stack](banner.png)
 
-## usage
+A single-page portfolio site for Mohammad Ihraiz — mobile, backend, and full-stack engineer.
 
-1. grab the exe from releases
-2. run it, it remembers your id
-3. connect like normal
+## About
 
-useful for helping my mom with her pc every week lol
+Crafting robust solutions with clarity and purpose. The site covers:
+
+- **About** — a quick intro
+- **Shipped** — products out in the world
+- **Mobile** — Android & Kotlin Multiplatform work
+- **Backend** — services and infrastructure
+- **Freelance** — solo-built products
+- **Games** — game development side projects
+- **Contact** — ways to get in touch
+
+## Tech
+
+Static HTML/CSS/JS — no build step, no dependencies. Just open `index.html` in a browser.
+
+## Contact
+
+- Email: [mohammad.a.ihraiz@gmail.com](mailto:mohammad.a.ihraiz@gmail.com)
+- LinkedIn: [linkedin.com/in/mihraiz](https://linkedin.com/in/mihraiz)
+- GitHub: [github.com/MIhraiz](https://github.com/MIhraiz)
