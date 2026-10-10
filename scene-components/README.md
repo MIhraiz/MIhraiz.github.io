@@ -147,7 +147,19 @@ Chimney points define a continuous connected route from behind a fireplace to th
 
 Door placement must update every structural layer: inner room wall, exterior shell aperture, doorway frame, animated leaf, landing and camera. Keep original and new entrances as separate objects when both remain in the house; restoring a facade door also requires clearing the interior route behind it.
 
-## Domestic furniture and rigged assets
+## Wall finishes and internal doorway liners
+
+`artPrint({imageUrl, title, position, rotationY, width=.60, height=.90, background='#eee5d3', detailId='', parent})` creates a timber-framed image sheet. Artwork covers the entire front face with no added mat, border or caption. Callers should match width/height to source proportions to avoid cropping; the generic renderer uses centered cover fitting. Source transparency is composited over background. The image loads through the kit's manager and `ready` promise; generated canvas texture, front material and geometry are kit-owned. Depth testing stays enabled. The frame's rear mounting plane is local Z=-.025; use measured wall faces for placement. Portfolio subjects, downloaded files and credits belong to room data, not the component.
+
+`wallCovering({position, rotationY, width, height, panelHeight=.90, openings=[], paperColor, patternColor, panelColor, pattern=true, parent})` adds wallpaper above a painted lower panel band. Position is the base centre on the wall face; local +Z faces into the room. Openings use local `{x, bottom, width, height}` or `{x, bottom, width, springHeight}` for an arch. Match these to the structural wall apertures. Wallpaper is 8 mm forward of the root, the painted backing is 24 mm deep, and trim projects farther. It does not replace a structural wall. Original procedural textures/materials are kit-owned; borrowed palette normal maps remain caller-owned.
+
+`sconce({position, rotationY, scale=1, intensity=3.5, parent})` returns a shaded wall light with a backplate starting at local Z=0. Place it against the actual finished surface, with only a small mounting clearance.
+
+`doorwayTrim({position, rotationY, width=1.32, springHeight=1.82, depth=.36, border=.12, material, parent})` returns one timber arch liner and two jambs through a wall opening. Use one liner per internal portal, sized to the wall thickness. It replaces neither the structural portal wall nor the door leaf.
+
+`stairFlight` also accepts optional `treadMaterial`, `structureMaterial` and `omitLastTread=false`. Tread caps project 6 mm beyond each run interval; adjacent landing boundaries must meet this lip without duplicating its top face. Set omitLastTread only when a caller-owned continuous floor supplies that entire terminal walking surface. Rails remain supported at the endpoint. Caller materials remain caller-owned.
+
+## Domestic furniture APIs
 
 | Factory | Inputs | Result |
 | --- | --- | --- |

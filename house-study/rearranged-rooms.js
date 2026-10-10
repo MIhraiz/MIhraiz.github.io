@@ -5,7 +5,7 @@ import {createSceneComponents} from '../scene-components/index.js';
 import {products} from '../3d/products.js';
 import {plan} from './layout.js';
 import exteriorArt from '../cinematic/assets/production/exterior-4k.webp';
-import {landingPosters} from './landing-artwork.js';
+import {posters} from './poster-artwork.js';
 import {architectureBoardContent,projectFolioPages} from './workshop-content.js';
 export function buildRearrangedRooms(scene,manager,materials){
  const root=new THREE.Group();root.name='ground-and-basement-rooms';scene.add(root);
@@ -15,16 +15,16 @@ export function buildRearrangedRooms(scene,manager,materials){
  // Ground workshop shell; upper collection floor forms its ceiling.
  const shell=(name,floor,ceiling,{windows=false}={})=>{
   const g=group(name),h=ceiling-floor;
-  box([7.82,.18,6.99],m.darkWood,[.295,floor-.112,2.615],g,0);
+  box([windows?7.755:7.82,.18,windows?6.88:6.99],m.darkWood,[windows?.3275:.295,floor-.112,windows?2.67:2.615],g,0);
   if(windows)box([6.85,.135,6.99],m.darkWood,[.775,ceiling+.0675,2.615],g,0);else box([7.82,.18,6.99],m.darkWood,[.295,ceiling+.09,2.615],g,0);
-  for(let i=0;i<23;i++)box([7.45,.018,6.77/23-.004],m.oak,[.295,floor-.009,-.77+(i+.5)*6.77/23],g,.002);
+  for(let i=0;i<23;i++)box([windows?7.58:7.45,.018,6.77/23-.004],m.oak,[windows?.24:.295,floor-.009,-.77+(i+.5)*6.77/23],g,.002);
   if(!windows)box([.22,h+.18,7.21],m.stone,[-3.55,floor+h/2,2.615],g,0);
   box([.22,h+.18,7.21],windows?m.plaster:m.stone,[4.14,floor+h/2,2.615],g,0);
   if(!windows)box([7.70,h+.18,.22],m.stone,[.295,floor+h/2,6.10],g,0);
   if(windows){
    kit.portalWall({position:[1.455,floor,-.77],width:5.37,height:h,depth:.22,openingX:-.805,openingWidth:1.32,springHeight:2.04,material:m.plaster,parent:g});
-   kit.arch({position:[.65,floor,-.63],radius:.70,springHeight:2.04,parent:g});
-  }else{kit.portalWall({position:[.295,floor,-.77],width:7.70,height:h,depth:.22,openingX:.355,openingWidth:1.32,springHeight:1.82,material:m.stone,parent:g});kit.arch({position:[.65,floor,-.63],radius:.70,springHeight:1.82,parent:g});}
+   kit.doorwayTrim({position:[.65,floor,-.77],width:1.32,springHeight:2.04,depth:.36,parent:g});
+  }else{kit.portalWall({position:[.295,floor,-.77],width:7.70,height:h,depth:.22,openingX:.355,openingWidth:1.32,springHeight:1.82,material:m.stone,parent:g});kit.doorwayTrim({position:[.65,floor,-.77],width:1.32,springHeight:1.82,depth:.36,parent:g});}
   for(const z of [.4,3.1,5.8])box([windows?6.7:7.45,.16,.18],m.beam,[windows?.85:.295,ceiling-.10,z],g,.009);
   return g;
  };
@@ -50,15 +50,15 @@ export function buildRearrangedRooms(scene,manager,materials){
  const library=kit.wallShelf({position:[3.88,F+2.35,4.08],width:3.05,depth:.23,levels:[0],thickness:.085,parent:workshop});library.root.rotation.y=-Math.PI/2;
  for(let i=0;i<7;i++){const b=kit.book({position:[-.90+i*.19,0,0],size:[.10,.22+(i%2)*.045,.16],color:i%2?'#6a713e':'#755138',parent:library.root});kit.placeOnSurface(b,{surfaceY:library.shelves[0].topY});}kit.jug({position:[1.1,library.shelves[0].topY,0],scale:.50,parent:library.root});
  kit.lantern({position:[4.0,F+2.75,2.36],scale:.62,parent:workshop}).rotation.y=-Math.PI/2;box([2.75,.02,4.8],m.rug,[.50,F+.012,2.6],workshop,.003);
- const storage=kit.cupboard({position:[-4.46,F,2.40],rotationY:Math.PI/2,width:1.65,height:1.03,depth:.43,parent:workshop});kit.placeOnSurface(kit.jug({scale:.40,parent:storage.root}),{surfaceY:storage.surface.topY});kit.plant({position:[-4.25,F,4.70],scale:.64,parent:workshop});
+ const storage=kit.cupboard({position:[-4.46,F,4.15],rotationY:Math.PI/2,width:1.20,height:1.03,depth:.43,parent:workshop});storage.root.name='west-bay-storage';kit.placeOnSurface(kit.jug({position:[-.28,0,0],scale:.34,parent:storage.root}),{surfaceY:storage.surface.topY});kit.plant({position:[.30,storage.surface.topY,0],scale:.32,parent:storage.root});
  const desk=kit.workstation({position:[2.25,F,-.27],parent:gaming});tag(desk,'games');kit.gamingChair({position:[1.55,F,.94],rotationY:2.61,parent:gaming});
  kit.lamp({position:[3.17,F+.84,-.02],scale:.60,parent:gaming});kit.plant({position:[1.27,F+.84,-.25],scale:.47,parent:gaming});
  box([2.5,.024,1.5],m.rug,[2.25,F+.026,1.06],gaming,.003);heading('Still a gamer at heart',[2.25,F+2.64,-.64],0,2.0,gaming);
- kit.documentBoard({position:[2.25,F+2.03,-.628],width:.70,height:.64,content:landingPosters[1],detailId:'games',parent:gaming});
+ kit.artPrint({...posters.duke,position:[2.25,F+2.03,-.6192],width:.48,height:.48*600/369,detailId:'games',parent:gaming});
  const hardware=kit.wallShelf({position:[3.91,F+1.05,1.45],rotationY:0,width:.80,depth:.25,levels:[0,.72],thickness:.08,parent:gaming});hardware.root.rotation.y=-Math.PI/2;
  for(const [x,color] of [[-.26,'#667a61'],[0,'#b57743'],[.26,'#778f9b']]){const h=kit.headset({position:[x,0,0],color,scale:.7,parent:hardware.root});kit.placeOnSurface(h,{surfaceY:hardware.shelves[0].topY});const mouse=kit.computerMouse({position:[x,0,0],color,scale:1.0,displayAngle:.95,parent:hardware.root});kit.placeOnSurface(mouse,{surfaceY:hardware.shelves[1].topY});}
  const retroShelf=kit.wallShelf({position:[3.82,F+2.24,1.45],width:.80,depth:.36,levels:[0],thickness:.08,parent:gaming});retroShelf.root.rotation.y=-Math.PI/2;const retro=kit.desktopMini({scale:.80,parent:retroShelf.root});kit.placeOnSurface(retro,{surfaceY:retroShelf.shelves[0].topY});
- kit.documentBoard({position:[4.015,F+1.90,2.43],rotationY:-Math.PI/2,width:.56,height:.76,content:landingPosters[2],detailId:'games',parent:gaming});
+ kit.artPrint({...posters.witcher,position:[3.9892,F+1.90,2.43],rotationY:-Math.PI/2,width:.56,height:.84,detailId:'games',parent:gaming});
  const artTexture=new THREE.TextureLoader(manager).load(exteriorArt);artTexture.colorSpace=THREE.SRGBColorSpace;const artMaterial=new THREE.MeshBasicMaterial({map:artTexture,toneMapped:false});box([1.08,.72,.045],m.darkWood,[-1.70,F+2.14,-.665],hearth,.008);const picture=kit.geometry.mesh(new THREE.PlaneGeometry(.96,.61),artMaterial,[-1.70,F+2.14,-.64],hearth);picture.castShadow=false;
  const fire=kit.fireplace({position:[-1.7,F,-.41],parent:hearth});tag(fire.root,'contact');
  const asset=new URL('../cinematic-v2/models/ArmChair_01/model-embedded.gltf',document.baseURI).href;
@@ -73,7 +73,7 @@ export function buildRearrangedRooms(scene,manager,materials){
  // Matched cabinets make one coherent collection wall, rather than scattered floating shelves.
  const B=plan.basement.floorY,cars=kit.cupboard({position:[1.80,B,5.72],rotationY:Math.PI,width:2.75,height:.96,depth:.46}),skins=kit.cupboard({position:[-1.42,B,5.72],rotationY:Math.PI,width:2.75,height:.96,depth:.46});
  for(const [i,color] of ['#bb3024','#e88024','#a8b5b3'].entries()){const car=kit.raceCar({position:[(i-1)*.86,0,0],color,scale:.76,parent:cars.root});kit.placeOnSurface(car,{surfaceY:cars.surface.topY});}kit.nameplate({text:'Formula 1',width:1.1,height:.10,position:[0,.90,.276],parent:cars.root,detailId:'f1'});objects.set('f1',cars.root);
- kit.documentBoard({position:[1.80,B+1.96,5.94],rotationY:Math.PI,width:.88,height:.98,content:landingPosters[0],detailId:'f1'});
+ kit.artPrint({...posters.f1,position:[1.80,B+1.96,5.9492],rotationY:Math.PI,width:.60,height:.90,detailId:'f1'});
  const skin=group('basement-skin-collection',[-1.42,B+1.96,5.94]);skin.rotation.y=Math.PI;box([2.2,1.18,.07],m.darkWood,[0,0,0],skin,.008);
  kit.displayRifle({position:[0,.23,.08],scale:1.20,parent:skin});kit.displayRifle({position:[0,-.24,.08],kind:'sniper',scale:1.20,bodyColor:'#e4e2d7',accentColor:'#ea792c',parent:skin});kit.nameplate({text:'AK-47 Redline / AWP Asiimov',width:1.85,height:.08,position:[0,-.48,.039],detailId:'gaming',parent:skin});objects.set('gaming',skin);
  for(const [x,kind] of [[-.6,'butterfly'],[.6,'karambit']]){const knife=kit.knifeDisplay({position:[x,0,.02],kind,scale:.85,parent:skins.root});kit.placeOnSurface(knife,{surfaceY:skins.surface.topY});}

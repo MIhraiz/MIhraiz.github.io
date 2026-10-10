@@ -63,6 +63,11 @@ Update this guide and the appropriate room/component README in the same change a
 | Basement | PC/hardware, matched hobby cupboards, miniature shelf and hearth seating | Real imported CC0 figures visible; supports reviewed |
 | Camera | Same 400vh/unit scale, curve-driven descent, wider arrivals | About 35% less distance and 30% less horizontal rotation from upper entrance to cellar entrance vs 469b953 |
 | Chimney | Sparse plume preserved; front-left stack shifted 0.65m forward to clear new bay | Reduced-motion behavior retained |
+| Interior finishes and floor joins | Botanical wallpaper/painted lower panels, warmer furnished cellar, continuous return wall and single doorway liners; west storage moved clear of stair | Targeted floor, aperture, mounting and opening-view checks; user visual review pending |
+| Opening vegetation | One foreground tree moved back/right to (6.5, 18) in XZ | Initial approach sampled through progress .10; camera route unchanged |
+| Follow-up finish defects | Pattern continued across formerly plain exhibit walls; single upper ceiling spanning bay/landing | Targeted checks pass; user-reported remaining doorstep flicker/doorway extras are unresolved until reproduced in the same view/version |
+| Personal artwork | Eight local publisher/project images replace botanical/generic framed prints | User requested gaming/development art, then explicitly removed inner white borders; images fill source-proportioned frames |
+| First cellar flight, left side | Unused pocket beneath the display ledge enclosed with a finished wall and end return | Ten previously open probes now closed; cellar camera clearance and before/after inspection views checked; user review pending |
 | Overall | Implemented and verified locally; not deployed | User visual approval and deferred door-sign redesign remain open |
 
 - 2026-10-05 verification: build, active canopy suite, component regressions and original room-study suite passed. The built-preview tour also passed. No observed browser errors, downloads or .bin requests. Final portrait framing includes all five systems modules. Existing large-bundle warning remains.
@@ -107,3 +112,39 @@ Camera design principle: arrange topic displays in walking order, give each room
 - Preview-port identity matters: the old dev port belongs to Flash Store in this session. V2 now uses 5175/4175; original files and unrelated processes remain untouched.
 
 Final 2026-10-10 evidence: npm test passed with distinct stair/curve tests, 505 standing-width headroom rays, rigged-model ownership, 240 original hashes, route eye/floor checks, 2,400 enclosure probes, reduced-motion smoke, desktop/portrait/reverse tours and dialogs. Build, default room-study and component suites passed; built-preview tour passed. Fresh review's headroom finding was reproduced and fixed; displaced exterior fern was removed and ceiling capture rechecked. The west bay has stone bearing walls down below the stream-bank terrain, avoiding an exterior floating-floor gap. No browser errors, downloads or .bin requests observed. Existing large Three.js chunk warning and deferred door-sign redesign remain; new visuals await user feedback.
+
+## 2026-10-10 finish and junction repair
+
+The user likes the overall house, but reported a gloomy empty cellar stair, storage intersecting the upper stair, floor gaps/flicker, disconnected wall returns, missing wallpaper and nested cellar doorway trim. Later feedback identified a foreground tree obscuring the opening. These specific defects are not covered by the earlier positive overall feedback.
+
+- Give every exposed floor region one owner. Structural backing stays below the finish. West bay and library boards share the ground-floor row grid; the old wall plinth is recessed. The cellar connector and sideboard ledge meet the library edge at X=1.20. The continuous cellar floor supplies the terminal tread instead of overlapping another tread/landing.
+- Account for the actual 6 mm tread lip when placing adjacent landings. The halfway landing begins at X=3.656, meeting the first flight's cap; this keeps the camera's X=3.65 sample inside the tread instead of exactly on a floating-point seam. Added floor probes and the full camera/floor route check pass.
+- Join wall returns physically; cover both visible faces, small returns and areas beneath stairs. Match wallpaper apertures to actual arches, not rectangular substitutes. Use one timber doorway liner through the wall thickness rather than stacked decorative arches.
+- Mount fixtures against measured FINISHED wall faces. Shared finishFaces positions govern the prints and sconces. Keep framed art clear of the lower-panel trim band.
+- The ground west cupboard is now at [-4.46, F, 4.15], clear of the upper descent. Cellar landings have wood treads, shaded lights, books, storage and botanical prints. These finish choices await user visual review; route and scroll timing are unchanged.
+- Check vegetation throughout the opening approach, not only at progress zero. The moved tree previously intersected the center view only 1.53 m ahead at progress .03. Its new position is X=6.5, Z=18.
+- Review angled Look around views in addition to the tour. A centerline/enclosure pass alone does not detect exposed duplicate floor faces or missing finishes.
+
+Regression evidence during diagnosis: the initial west-floor check found 21 duplicate-face samples, 7 finish dips and 213 storage/stair intersection samples. Expanded junction probes reproduced additional cellar overlaps, including two final connector/ledge samples identified by review. Current targeted reports cover floor ownership/clearance, 13 finish apertures, fixture mounting, doorway clearance and opening-tree visibility. Final command outcomes are recorded in docs/canopy-v2/PROGRESS.md; passing measurements are bounded evidence, not visual approval.
+
+### Follow-up: reported defects persisted (2026-10-10)
+
+- User still reports bare published-side/full-stack walls, a ceiling cut, disconnected walls/floor glitches from the earlier screenshot, and intrusive basement doorway parts/missing under-stair finish. Do not treat the previous visual checks as acceptance or dismiss these reports.
+- Reproduced a deliberately plain full-stack doorway finish and a ceiling ownership defect: the bay underside was at 7.85 m versus the room's 7.79 m, with uncovered rear-landing area. Replaced the separate slabs with one ceiling from `plan.upper.ceilingBounds`; pattern now continues around exhibit walls and doorways. Beam lengths follow the expanded enclosure.
+- Fresh regression first failed at 11 ceiling samples and one patterned-wall sample; after repair it reports zero failures. Arch-edge clearance and the sampled cellar/landing floor grid also pass. These last two results mean the remaining reported extras/flicker were not reproduced, not that the user's issue is resolved.
+- Fresh batched and unbatched views show paper to the right of published products and under the cellar stairs, plus a single clear cellar frame. Current browser-tab inventory exposed no tabs; the request for the user's current URL is pending. Compare the same loaded version and angle before another geometry change.
+- A screenshot captured during the 650 ms return-from-inspection blend can show the wrong room even when progress already matches. Wait for the camera to settle, or hold a known camera using the existing modal pause for diagnostic views. Label these as inspection views, not normal tour framing.
+
+### Personal posters (2026-10-10)
+
+- User asked to replace generic filler prints with gaming and development artwork from the internet. Installed Git/GitHub/Java near the work/landing areas, Witcher and Naruto/Counter-Strike along the descent/gaming area, and F1 artwork over the car collection. Preserve the cozy timber framing and clear camera/door/rail corridors.
+- User immediately requested removal of every white inner border. All prints now fill their frames edge to edge; match physical frame proportions to source images, and do not add captions or mats. White areas that belong to source illustrations are distinct from generated borders.
+- Use reusable artPrint with local URLs and asynchronous readiness. Preserve source credits, actual pixel dimensions and ownership; a filename containing 2x is not proof of resolution. The Witcher wallpaper has a native 3840 × 2160 master and a smaller runtime copy; other supplied covers are 600 × 900.
+- Artwork replacements do not resolve the outstanding user reports about doorstep flicker/doorway extras. Keep those issues open until matched and reproduced. New artwork placements await user review.
+
+### First cellar flight side enclosure (2026-10-10)
+
+- User requested closing the empty space beneath the left side of the first basement stair. Inspection identified the open pocket below the north display ledge, on the left while descending the first flight.
+- `plan.basement.sideEnclosure` owns its bounds: X 1.20–4.54, front Z -3.35, back Z -4.77, wall thickness .10 m and ledge thickness .18 m. The front panel and west return stop beneath the existing ledge and extend to basement floor. Wallpaper and painted lower panels reuse wallCovering. No new exposed floor face is added.
+- Keep enclosure structure behind the ledge edge, outside BOTH switchback walking widths; closing a void must not reinstate the former solid stair supports that blocked lower-flight headroom. Stairs, camera route, posters and room allocations remain unchanged.
+- `verify-cellar-side-enclosure.mjs` first reproduced ten open probes; after repair it finds zero open probes and zero sampled camera/enclosure conflicts. Two inspection angles were reviewed. Build and 240 original-source hashes pass. This closes the identified pocket only; unrelated earlier visual reports remain open.

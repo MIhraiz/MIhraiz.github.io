@@ -26,5 +26,11 @@ export function createArchitecture(context){
   mesh(new THREE.ExtrudeGeometry(shape,{depth,bevelEnabled:false}),material,[0,0,-depth/2],g).name='continuous-wall';
   return context.register(g,'wall');
  }
- return {wall,arch:({position=[0,0,0],radius=.93,springHeight=2.74,parent=context.root})=>{const g=group('timber-arch',position,parent);arch(0,0,radius,springHeight,g);return context.register(g,'arch');},window:({position=[0,0,0],width=1.4,height=2,rotationY=0,parent=context.root})=>context.register(windowFrame(position,width,height,parent,rotationY),'window')};
+ function doorwayTrim({position=[0,0,0],rotationY=0,width=1.32,springHeight=1.82,depth=.36,border=.12,material=m.oak,parent=context.root}={}){
+  const root=group('single-timber-doorway',position,parent);root.rotation.y=rotationY;const inner=width/2-.01,outer=inner+border;
+  for(const side of [-1,1])box([border,springHeight,depth],material,[side*(inner+border/2),springHeight/2,0],root,0);
+  const shape=new THREE.Shape();shape.absarc(0,springHeight,outer,0,Math.PI,false);shape.absarc(0,springHeight,inner,Math.PI,0,true);shape.closePath();mesh(new THREE.ExtrudeGeometry(shape,{depth,bevelEnabled:false}),material,[0,0,-depth/2],root);
+  root.userData.opening={width:inner*2,springHeight};return context.register(root,'doorway-trim');
+ }
+ return {wall,doorwayTrim,arch:({position=[0,0,0],radius=.93,springHeight=2.74,parent=context.root})=>{const g=group('timber-arch',position,parent);arch(0,0,radius,springHeight,g);return context.register(g,'arch');},window:({position=[0,0,0],width=1.4,height=2,rotationY=0,parent=context.root})=>context.register(windowFrame(position,width,height,parent,rotationY),'window')};
 }
