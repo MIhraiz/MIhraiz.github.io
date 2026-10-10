@@ -1,3 +1,4 @@
+import {interiorStairPose,interiorStairCurve} from './interior-route.js';
 import {exteriorStairPose,exteriorStairCurve} from './exterior-route.js';
 import * as THREE from 'three';
 import {plan} from './layout.js';
@@ -20,10 +21,11 @@ export function createArrivalPose(route){
   const w0=2*h1+h0,w1=h1+2*h0;return (w0+w1)/(w0/d0+w1/d1);
  }
  function angleAt(i,key,t){const a=angles[i],b=angles[i+1],h=b.p-a.p,t2=t*t,t3=t2*t;return (2*t3-3*t2+1)*a[key]+(t3-2*t2+t)*h*angleTangent(i,key)+(-2*t3+3*t2)*b[key]+(t3-t2)*h*angleTangent(i+1,key);}
- function tangent(i,key){if(key==='pos'&&(Math.abs(route[i].p-.12)<1e-8||Math.abs(route[i].p-.40)<1e-8)){const t=Math.abs(route[i].p-.12)<1e-8?0:1,e=.00001;const tangent=exteriorStairCurve.getPoint(t===0?e:1).sub(exteriorStairCurve.getPoint(t===0?0:1-e)).divideScalar(e*.28);tangent.y=0;return tangent;}if(route[i].p===duration)return key==='pos'?doorTangent.clone():new THREE.Vector3();if(i===0||i===route.length-1||stopPoints.has(route[i].p))return new THREE.Vector3();const a=v(route[i-1][key]),b=v(route[i][key]),c=v(route[i+1][key]);if(a.distanceToSquared(b)<1e-10||b.distanceToSquared(c)<1e-10)return new THREE.Vector3();return c.sub(a).divideScalar(route[i+1].p-route[i-1].p);}
+ function tangent(i,key){if(key==='pos'&&(Math.abs(route[i].p-1.11)<1e-8||Math.abs(route[i].p-1.51)<1e-8)){const t=Math.abs(route[i].p-1.11)<1e-8?0:1,e=.00001,d=interiorStairPose(t===0?e:1).position.sub(interiorStairPose(t===0?0:1-e).position).divideScalar(e*.40);d.y=0;return d;}if(key==='pos'&&(Math.abs(route[i].p-.12)<1e-8||Math.abs(route[i].p-.40)<1e-8)){const t=Math.abs(route[i].p-.12)<1e-8?0:1,e=.00001;const tangent=exteriorStairCurve.getPoint(t===0?e:1).sub(exteriorStairCurve.getPoint(t===0?0:1-e)).divideScalar(e*.28);tangent.y=0;return tangent;}if(route[i].p===duration)return key==='pos'?doorTangent.clone():new THREE.Vector3();if(i===0||i===route.length-1||stopPoints.has(route[i].p))return new THREE.Vector3();const a=v(route[i-1][key]),b=v(route[i][key]),c=v(route[i+1][key]);if(a.distanceToSquared(b)<1e-10||b.distanceToSquared(c)<1e-10)return new THREE.Vector3();return c.sub(a).divideScalar(route[i+1].p-route[i-1].p);}
  function interpolate(i,key,t){const a=route[i],b=route[i+1],span=b.p-a.p,t2=t*t,t3=t2*t;return v(a[key]).multiplyScalar(2*t3-3*t2+1).addScaledVector(tangent(i,key),span*(t3-2*t2+t)).addScaledVector(v(b[key]),-2*t3+3*t2).addScaledVector(tangent(i+1,key),span*(t3-t2));}
  return p=>{
   p=THREE.MathUtils.clamp(p,0,route.at(-1).p);
+  if(p>=1.11&&p<=1.51)return interiorStairPose((p-1.11)/.40);
   if(p>=.12&&p<=.40)return exteriorStairPose((p-.12)/.28);
   if(p<=duration){const t=p/duration,s=t+.65*t*t-.65*t*t*t;return {position:curve.getPointAt(s),look:v(start.look).lerp(v(welcome.look),THREE.MathUtils.smoothstep(t,0,1))};}
   const i=route.findIndex((r,j)=>j<route.length-1&&p>=r.p&&p<=route[j+1].p),a=route[i],b=route[i+1],t=(p-a.p)/(b.p-a.p);

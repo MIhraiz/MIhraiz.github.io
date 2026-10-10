@@ -16,7 +16,7 @@ import {exteriorStairCurve} from './exterior-route.js';
 import {streamLayout,streamCenter,streamBankX} from './stream-layout.js';
 export function buildHouse(scene,manager){
  const collectionRoot=new THREE.Group();collectionRoot.name='collection-wing';collectionRoot.position.y=4;scene.add(collectionRoot);
- const collection=buildRoom(collectionRoot,manager,{includeForest:false,enclosed:true,includeNook:false,rightDoor:plan.upperDoor});
+ const collection=buildRoom(collectionRoot,manager,{includeForest:false,enclosed:true,includeNook:false,rightDoor:plan.upperDoor,homeLayout:true});
  const mobile=buildMobileRoom(scene,manager,collection.materials);
  const root=new THREE.Group();root.name='arrival-and-entrance';scene.add(root);
  const m={...collection.materials,...makeExteriorMaterials(manager)},kit=createSceneComponents({root,materials:m,manager,seed:1301});
@@ -31,7 +31,7 @@ export function buildHouse(scene,manager){
  for(const x of [-3.43,1.4,4.02])box([.17,3.81,.16],m.exteriorWood,[x,F+1.905,6.16],walls,.03);
  box([7.7,.22,.18],m.exteriorWood,[.3,F+3.75,6.16],walls,.03);
  // A narrow eave covers the old lower wing; the upper room envelope is continuous.
- kit.roof({position:[-3.51,4.00,2.65],halfWidth:.70,rise:.23,length:7.20,sides:[-1],parent:walls});
+
  // The entrance sits in the living trunk; interior clearances stay unchanged.
  kit.portalWall({position:[0,F,8.58],width:3.9,height:3.15,openingWidth:1.62,springHeight:1.85,windows:[{x:-1.34,y:1.90,width:.43,height:.86}],material:m.bark,parent:walls});
  kit.window({position:[-1.34,F+1.9,8.71],width:.43,height:.86,parent:walls});
@@ -100,7 +100,7 @@ export function buildHouse(scene,manager){
  kit.roof({position:[0,F+3.43,7.33],halfWidth:2.04,rise:.45,length:2.90});
  for(let i=0;i<4;i++){const top=F-i*.13,z=8.69+i*.35;kit.flagstone({position:[0,top-.12,z],width:plan.stepWidth,depth:.36,height:.12});const h=top-.12-G;if(h>0)box([plan.stepWidth-.025,h,.35],m.stone,[0,G+h/2,z],walls,0);}
  kit.stoneWalk({from:[0,15],to:[0,9.92],width:plan.stepWidth,startTop:G+.09,endTop:G+.13,groundY:G});
- const chimney=kit.chimney({points:[[-1.7,plan.basement.floorY+.90,-.68],[-1.7,plan.basement.floorY+1.34,-1.20],[-1.7,-.7,-1.20],[-4.40,-.7,-1.20],[-4.40,-.7,5.20],[-4.40,9.20,5.20]],width:.62,smokeCount:7});
+ const chimney=kit.chimney({points:[[-1.7,plan.basement.floorY+.90,-.68],[-1.7,plan.basement.floorY+1.34,-1.20],[-1.7,-.7,-1.20],[-4.40,-.7,-1.20],[-4.40,-.7,5.85],[-4.40,9.20,5.85]],width:.62,smokeCount:7});
  const forest=group('surrounding-woodland');
  const pathCorridor=(x,z,r=0)=>x>plan.bridge.leftPathStart-r&&x<plan.bridge.rightPathEnd+r&&Math.abs(z-plan.bridge.z)<plan.bridge.width/2+.20+r;
  const dryTerrain=(x,z)=>{const trail=x>plan.bridge.leftPathStart-.4&&x<plan.bridge.rightPathEnd+.4?1-THREE.MathUtils.smoothstep(Math.abs(z-plan.bridge.z),plan.bridge.width/2,plan.bridge.width/2+.65):0;return (1-trail)*Math.min(1,Math.max(0,(Math.abs(x)-6)/8)+Math.max(0,(-z-3)/9))*(1.7+Math.sin(x*.34)*.55+Math.cos(z*.25)*.40);};
@@ -128,7 +128,7 @@ export function buildHouse(scene,manager){
  for(const [x,z] of [[4.8,6.8],[6.3,9.8],[-5.5,7],[-6,13.5],[4.4,13.7],[2.5,16]])if(!clearApproach(x,z,.95)&&!overlapsMobile(x,z,1.6))kit.shrub({position:[x,G,z],radius:.95,height:1.1,count:800,parent:forest});
  kit.kitchenGarden({position:[-3.4,G,9.4],parent:forest});
  const fernUrl=new URL('../cinematic-v2/models/fern_02/model-embedded.gltf',document.baseURI).href;
- for(const [x,z,s] of [[-1.55,10.1,.63],[1.52,9.6,.68],[-2,12.2,.82],[1.5,12,.60],[-3,14,.68],[.8,15,.82],[4.6,8.0,.87],[6.3,8.6,1.08],[3.4,10.1,.91],[-5.4,6.3,.90],[-6.0,12,.86],[5.8,12.8,.93],[-1.8,17.0,.8],[3.6,5.9,.53]])if(!clearApproach(x,z,.50))kit.modelAsset({url:fernUrl,height:s,position:[x,G,z],rotation:[0,random()*6,0],name:'woodland-fern',parent:forest});
+ for(const [x,z,s] of [[-1.55,10.1,.63],[1.52,9.6,.68],[-2,12.2,.82],[1.5,12,.60],[-3,14,.68],[.8,15,.82],[4.6,8.0,.87],[6.3,8.6,1.08],[3.4,10.1,.91],[-5.4,6.3,.90],[-6.0,12,.86],[5.8,12.8,.93],[-1.8,17.0,.8]])if(!clearApproach(x,z,.50))kit.modelAsset({url:fernUrl,height:s,position:[x,G,z],rotation:[0,random()*6,0],name:'woodland-fern',parent:forest});
  for(let i=0;i<40;i++){const x=(random()>.5?1:-1)*(2.0+random()*8),z=6.5+random()*16;if((x<0&&x>-4.7&&z<12.8)||clearApproach(x,z,.55)||(Math.abs(x)<1.4&&z>9.2))continue;const rock=mesh(new THREE.IcosahedronGeometry(.3+random()*.32,2),m.stone,[x,G+.10,z],forest);rock.scale.set(1.3,.56,.85);rock.rotation.set(random(),random()*6,random());}
  for(const [x,z] of [[-1.35,8.88],[1.4,8.91]]){kit.flagstone({position:[x,G,z],width:.62,depth:.62,height:.30});kit.plant({position:[x,G+.30,z],scale:.68});}
  // A low rustic fence frames the garden without screening the entrance.
@@ -149,11 +149,12 @@ export function buildHouse(scene,manager){
  const upstream=group('extended-stream-banks',[0,0,0],forest);
  for(let i=0;i<39;i++){const z=-3.75-i*.82,x=streamCenter(z);for(const side of [-1,1]){const bx=x+side*(1.08+random()*.22),rock=mesh(new THREE.IcosahedronGeometry(.22+random()*.15,2),i%3?m.moss:m.stone,[bx,G+terrainHeight(bx,z)+.10,z],upstream);rock.scale.set(1.1,.65,.88);rock.rotation.set(random(),random()*4,random());}}
  for(const z of [-9,-15,-21,-27])for(const side of [-1,1]){const x=streamCenter(z)+side*2.55;kit.shrub({position:[x,G+terrainHeight(x,z),z],radius:.85,height:.85,count:520,parent:upstream});}
+ for(const [x,z,h] of [[-3.5,19.5,10],[-1.5,24.2,9],[-4.5,25,12]])kit.tree({position:[x,G+terrainHeight(x,z),z],height:h,radius:.28,canopyCount:1700,parent:forest});
  kit.forestBackdrop({position:[0,G,5],parent:forest});
  // Keep the exterior eye corridor clear while retaining foliage beyond it.
  scene.updateMatrixWorld(true);const eyeSamples=stairPoints.map(p=>p.clone().add(new THREE.Vector3(0,1.60,0))),instance=new THREE.Matrix4(),worldPoint=new THREE.Vector3();let pruned=0;
- scene.traverse(o=>{if(!o.isInstancedMesh)return;let outdoor=false;for(let a=o;a;a=a.parent)if(a.name==='surrounding-woodland'||a.userData.component==='tree')outdoor=true;let changed=false;for(let i=0;i<o.count;i++){o.getMatrixAt(i,instance);worldPoint.setFromMatrixPosition(instance).applyMatrix4(o.matrixWorld);if((outdoor&&worldPoint.y>G&&worldPoint.y<8.1&&worldPoint.x> -3.8&&worldPoint.x<4.5&&worldPoint.z> -5.1&&worldPoint.z<6.5)||eyeSamples.some(p=>p.distanceToSquared(worldPoint)<4)||(worldPoint.x>chimney.outlet.x-1.2&&worldPoint.x<chimney.outlet.x+2&&worldPoint.y>chimney.outlet.y-.25&&worldPoint.y<chimney.outlet.y+3.5&&Math.abs(worldPoint.z-chimney.outlet.z)<1.5)){instance.makeScale(0,0,0);o.setMatrixAt(i,instance);changed=true;pruned++;}}if(changed)o.instanceMatrix.needsUpdate=true;});ascent.root.userData.prunedLeaves=pruned;
- const motion=createArrivalPose(journey),doorwayEyes=Array.from({length:113},(_,i)=>motion(.1+i*.005).position),vines=[];scene.traverse(o=>{if(o.userData.component==='ivy'&&doorwayEyes.some(p=>new THREE.Box3().setFromObject(o).expandByScalar(.25).containsPoint(p)))vines.push(o);});vines.forEach(o=>o.removeFromParent());ascent.root.userData.prunedVines=vines.length;
+ scene.traverse(o=>{if(!o.isInstancedMesh)return;let outdoor=false;for(let a=o;a;a=a.parent)if(a.name==='surrounding-woodland'||a.userData.component==='tree')outdoor=true;let changed=false;for(let i=0;i<o.count;i++){o.getMatrixAt(i,instance);worldPoint.setFromMatrixPosition(instance).applyMatrix4(o.matrixWorld);if((outdoor&&worldPoint.y>G&&worldPoint.y<8.1&&worldPoint.x> -5.15&&worldPoint.x<4.5&&worldPoint.z> -5.1&&worldPoint.z<6.5)||eyeSamples.some(p=>p.distanceToSquared(worldPoint)<4)||(worldPoint.x>chimney.outlet.x-1.2&&worldPoint.x<chimney.outlet.x+2&&worldPoint.y>chimney.outlet.y-.25&&worldPoint.y<chimney.outlet.y+3.5&&Math.abs(worldPoint.z-chimney.outlet.z)<1.5)){instance.makeScale(0,0,0);o.setMatrixAt(i,instance);changed=true;pruned++;}}if(changed)o.instanceMatrix.needsUpdate=true;});ascent.root.userData.prunedLeaves=pruned;
+ const motion=createArrivalPose(journey),doorwayEyes=Array.from({length:113},(_,i)=>motion(.1+i*.005).position),vines=[];scene.traverse(o=>{if(o.userData.component==='ivy'&&doorwayEyes.some(p=>new THREE.Box3().setFromObject(o).expandByScalar(.25).containsPoint(p)))vines.push(o);});const bayBounds=new THREE.Box3(new THREE.Vector3(-4.95,.04,-1.9),new THREE.Vector3(-2.65,7.85,5.45));for(const o of kit.components)if(o.userData.component==='ivy'&&bayBounds.intersectsBox(new THREE.Box3().setFromObject(o)))vines.push(o);vines.forEach(o=>o.removeFromParent());ascent.root.userData.prunedVines=vines.length;
  return {room:root,materials:m,objects:new Map([...collection.objects,...mobile.objects,...upper.objects,['about',certificate]]),components:[...collection.components,...mobile.components,...upper.components,...stairs.components,...ascent.components,...kit.components],door:door.root,upperDoor:ascent.door,chimney:chimney.root,plan,route:journey,pose:createArrivalPose(journey),treeHome:hollow.root,stream:stream.root,
   get ready(){return Promise.all([collection.ready,mobile.ready,upper.ready,stairs.ready,ascent.ready,kit.ready]);},
   optimize(){collection.optimize();mobile.optimize();upper.optimize();stairs.optimize();ascent.optimize();kit.optimize();},

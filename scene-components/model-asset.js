@@ -1,3 +1,4 @@
+import {clone as cloneModel} from 'three/addons/utils/SkeletonUtils.js';
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 
@@ -13,7 +14,7 @@ export function createModelAssetFactory(context){
   }));
   root.userData.ready=cache.get(url).then(({scene})=>{
    if(context.disposed)return root;
-   const model=scene.clone(true),bounds=new THREE.Box3().setFromObject(model),size=bounds.getSize(new THREE.Vector3()),center=bounds.getCenter(new THREE.Vector3()),scale=height/size.y;
+   const model=cloneModel(scene),bounds=new THREE.Box3().setFromObject(model),size=bounds.getSize(new THREE.Vector3()),center=bounds.getCenter(new THREE.Vector3()),scale=height/size.y;
    model.scale.setScalar(scale);model.position.set(-center.x*scale,-bounds.min.y*scale,-center.z*scale);
    model.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true;}});root.add(model);
    root.userData.dimensions={width:size.x*scale,height,depth:size.z*scale};return root;

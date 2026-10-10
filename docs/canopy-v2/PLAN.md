@@ -1,3 +1,5 @@
+> Superseded on 2026-10-10 by [HOME-REVISION.md](HOME-REVISION.md) and [HOME-PLAN.md](HOME-PLAN.md). The stacked interior stairs and earlier room arrangement below are historical, not the current implementation.
+
 # Canopy v2 corrected entrance and floor plan
 
 User correction, 2026-10-05. This supersedes the ground-first ascent implemented in commit 179593b. The original independent source remains the fallback. Work only in this v2 directory.

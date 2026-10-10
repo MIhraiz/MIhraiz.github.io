@@ -4,7 +4,7 @@ import {mkdir} from 'node:fs/promises';
 import {chapters,route} from '../3d/journey.js';
 await mkdir('test-results',{recursive:true});
 const browser=await chromium.launch({headless:true,args:['--enable-gpu']});
-const origin=process.env.PREVIEW_URL||'http://127.0.0.1:5174';
+const origin=process.env.PREVIEW_URL||'http://127.0.0.1:5175';
 try{
  const page=await browser.newPage({viewport:{width:1440,height:960},acceptDownloads:false});page.setDefaultTimeout(20000);
  const errors=[];page.on('pageerror',e=>errors.push(e.message));

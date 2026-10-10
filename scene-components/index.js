@@ -1,3 +1,4 @@
+import {createDomestic} from './domestic.js';
 import {createChimney} from './chimney.js';
 import * as THREE from 'three';
 import {createGeometry} from './geometry.js';
@@ -35,10 +36,10 @@ export function createSceneComponents({root=new THREE.Group(),materials,manager=
  context.geometry=createGeometry(context);context.modelAsset=createModelAssetFactory(context);
  const loader=new THREE.TextureLoader(manager),textures=new Map();
  context.loadTexture=url=>{if(!textures.has(url)){const texture=loader.load(url);texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=16;context.ownedTextures.add(texture);textures.set(url,texture);}return textures.get(url);};
- const devices=createDevices(context),props=createProps(context),architecture=createArchitecture(context),entrance=createEntrance(context),landscape=createLandscape(context),treeHome=createTreeHome(context),workshop=createWorkshop(context),systems=createSystems(context),editorial=createEditorialDisplays(context),collectibles=createCollectibles(context),studio=createStudioCollectibles(context),leisure=createLeisure(context);
+ const devices=createDevices(context),props=createProps(context),architecture=createArchitecture(context),entrance=createEntrance(context),landscape=createLandscape(context),treeHome=createTreeHome(context),workshop=createWorkshop(context),systems=createSystems(context),editorial=createEditorialDisplays(context),collectibles=createCollectibles(context),studio=createStudioCollectibles(context),leisure=createLeisure(context),domestic=createDomestic(context);
  return {
   root,geometry:context.geometry,random:context.random,components:context.components,boundsInParent,placeOnSurface,
-  ...Object.fromEntries(Object.entries({...devices,...props,...architecture,...entrance,...landscape,...treeHome,...workshop,...systems,...editorial,...collectibles,...studio,...leisure}).map(([name,factory])=>[name,(options={})=>factory(options)])),
+  ...Object.fromEntries(Object.entries({...devices,...props,...architecture,...entrance,...landscape,...treeHome,...workshop,...systems,...editorial,...collectibles,...studio,...leisure,...domestic}).map(([name,factory])=>[name,(options={})=>factory(options)])),
   curvedStaircase:(options={})=>createCurvedStaircase(context,options),
   chimney:(options={})=>createChimney(context,options),
   stairFlight:(options={})=>createStairFlight(context,options),

@@ -6,7 +6,7 @@ const browser=await chromium.launch({headless:true,args:['--enable-gpu']});
 try{
  const page=await browser.newPage({viewport:{width:1280,height:800},acceptDownloads:false,reducedMotion:'reduce'}),errors=[],downloads=[],binary=[];
  page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});page.on('download',d=>downloads.push(d.suggestedFilename()));page.on('request',r=>{if(/^https?:/.test(r.url())&&/\.bin(?:\?|$)/i.test(r.url()))binary.push(r.url());});
- await page.goto('http://127.0.0.1:5174/house-study/?audit=1');await page.waitForSelector('body[data-ready=true]',{timeout:90000});
+ await page.goto('http://127.0.0.1:5175/house-study/?audit=1');await page.waitForSelector('body[data-ready=true]',{timeout:90000});
  const visit=async p=>{await page.evaluate(p=>scrollTo(0,p/__roomStudy.endProgress*(document.documentElement.scrollHeight-innerHeight)),p);await page.waitForFunction(p=>Math.abs(+document.body.dataset.progress-p)<.0002,p);};
  const geometry=await page.evaluate(async()=>{
   const T=await import('/node_modules/three/build/three.module.js'),{streamLayout,streamCenter}=await import('/house-study/stream-layout.js'),w=__roomStudy,terrain=w.scene.getObjectByName('carved-stream-terrain'),stream=w.components.find(c=>c.userData.component==='stream'),channel=stream.userData.channel,water=stream.getObjectByName('reflective-running-water');w.scene.updateMatrixWorld(true);

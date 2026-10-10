@@ -4,9 +4,9 @@
   "version": "0.2.0",
   "type": "module",
   "scripts": {
-    "dev": "vite --host 127.0.0.1 --port 5174 --strictPort",
+    "dev": "vite --host 127.0.0.1 --port 5175 --strictPort",
     "build": "vite build",
-    "preview": "vite preview --host 127.0.0.1 --port 4174 --strictPort",
+    "preview": "vite preview --host 127.0.0.1 --port 4175 --strictPort",
     "test": "npm run test:canopy",
     "test:cinematic": "node scripts/verify-room-tour.mjs",
     "test:v2": "node scripts/verify-v2.mjs",
@@ -18,7 +18,7 @@
     "test:house": "npm run test:canopy",
     "local": "node scripts/start-local.mjs",
     "test:legacy": "node scripts/verify.mjs",
-    "test:canopy": "node scripts/verify-canopy-layout.mjs && node scripts/verify-canopy-isolation.mjs && node scripts/verify-canopy-geometry.mjs && node scripts/verify-canopy-envelope.mjs && node scripts/verify-canopy-review.mjs && node scripts/verify-canopy-scene.mjs"
+    "test:canopy": "node scripts/verify-home-route.mjs && node scripts/verify-home-clearance.mjs && node scripts/verify-home-figures.mjs && node scripts/verify-canopy-layout.mjs && node scripts/verify-canopy-isolation.mjs && node scripts/verify-canopy-geometry.mjs && node scripts/verify-canopy-envelope.mjs && node scripts/verify-canopy-review.mjs && node scripts/verify-canopy-scene.mjs"
   },
   "dependencies": {
     "@fontsource/dm-sans": "^5.3.0",

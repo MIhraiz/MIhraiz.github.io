@@ -6,7 +6,7 @@ const b=await chromium.launch({headless:true,args:['--enable-gpu']});
 try{
  const p=await b.newPage({viewport:{width:1280,height:800},acceptDownloads:false,reducedMotion:'reduce'}),errors=[];
  p.on('pageerror',e=>errors.push(e.message));p.on('download',d=>errors.push(d.suggestedFilename()));p.on('request',r=>{if(/^https?:/.test(r.url())&&/\.bin(?:\?|$)/.test(r.url()))errors.push(r.url());});
- await p.goto('http://127.0.0.1:5174/house-study/?audit=1');await p.waitForSelector('body[data-ready=true]');
+ await p.goto('http://127.0.0.1:5175/house-study/?audit=1');await p.waitForSelector('body[data-ready=true]');
  const report=await p.evaluate(async()=>{const T=await import('/node_modules/three/build/three.module.js'),w=__roomStudy,F=w.plan.floorY,meshes=[];for(const name of ['mobile-workshop','shared-basement-workshop'])w.scene.getObjectByName(name).traverse(o=>{if(o.isMesh)meshes.push(o);});w.scene.updateMatrixWorld(true);const samples=[];
   for(const x of [1.145,1.164,1.166,1.19,1.25,1.32,1.349,1.351,1.45])for(const z of [-2.12,-2.02,-1.80,-1.45,-1.10,-.95]){const hit=new T.Raycaster(new T.Vector3(x,F+.10,z),new T.Vector3(0,-1,0),0,4).intersectObjects(meshes,false)[0];samples.push({x,z,height:hit?.point.y??null,covered:!!hit&&Math.abs(hit.point.y-F)<.004});}
   const openings=[1.60,2.20,2.90].map(x=>{const h=new T.Raycaster(new T.Vector3(x,F+.10,w.plan.basement.stair.firstZ),new T.Vector3(0,-1,0),0,4).intersectObjects(meshes,false)[0];return {x,open:!!h&&h.point.y<F-.12};});

@@ -8,7 +8,7 @@ try{
  const page=await browser.newPage({viewport:{width:1672,height:941},reducedMotion:'reduce',acceptDownloads:false});page.setDefaultTimeout(30000);
  const errors=[],downloads=[],binaryRequests=[];
  page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});page.on('download',d=>downloads.push(d.suggestedFilename()));page.on('request',r=>{if(/^https?:/.test(r.url())&&/\.bin(?:\?|$)/i.test(r.url()))binaryRequests.push(r.url());});
- await page.goto('http://127.0.0.1:5174/room-study/?audit=1');await page.waitForSelector('body[data-ready=true]');
+ await page.goto('http://127.0.0.1:5175/room-study/?audit=1');await page.waitForSelector('body[data-ready=true]');
  const visit=async(i,p)=>{await page.locator(`button[data-stop="${i}"]`).click();await page.waitForFunction(p=>Math.abs(+document.body.dataset.progress-p)<.0001,p);await page.waitForTimeout(180);};
  async function plaqueReport(names){return page.evaluate(async names=>{
   const THREE=await import('/node_modules/three/build/three.module.js'),world=__roomStudy;

@@ -6,7 +6,7 @@ const browser=await chromium.launch({headless:true,args:['--enable-gpu']});
 try{
  const page=await browser.newPage({viewport:{width:1672,height:941},reducedMotion:'reduce',acceptDownloads:false});page.setDefaultTimeout(30000);
  const errors=[],downloads=[],binaryRequests=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});page.on('download',d=>downloads.push(d.suggestedFilename()));page.on('request',r=>{if(/^https?:/.test(r.url())&&/\.bin(?:\?|$)/i.test(r.url()))binaryRequests.push(r.url());});
- await page.goto('http://127.0.0.1:5174/house-study/?audit=1');await page.waitForSelector('body[data-ready=true]',{timeout:90000});
+ await page.goto('http://127.0.0.1:5175/house-study/?audit=1');await page.waitForSelector('body[data-ready=true]',{timeout:90000});
  const visit=async p=>{await page.evaluate(p=>scrollTo(0,p/__roomStudy.endProgress*(document.documentElement.scrollHeight-innerHeight)),p);await page.waitForFunction(p=>Math.abs(+document.body.dataset.progress-p)<.0002,p);};
  const initial=await page.evaluate(()=>({scene:__roomStudy.scene.uuid,door:__roomStudy.door.uuid,angle:__roomStudy.door.getObjectByName('door-leaf').rotation.y}));assert.equal(initial.angle,0);
  await page.emulateMedia({reducedMotion:'no-preference'});await page.mouse.move(800,300);await page.mouse.wheel(0,120);await page.waitForFunction(()=>__roomStudy.camera.position.distanceTo(__roomStudy.pose(0).position)>.1);await page.emulateMedia({reducedMotion:'reduce'});
