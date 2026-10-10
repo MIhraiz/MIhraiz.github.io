@@ -3,6 +3,12 @@
 Local review: http://127.0.0.1:5175/house-study/
 Built preview: http://127.0.0.1:4175/house-study/
 
+The 2026-10-10 finish revision adds botanical wallpaper with painted lower panels, including the upper product-side wall and both faces beneath the cellar stairs. Door openings use one timber liner. The cellar descent has oak treads, shaded sconces, books, cupboards and botanical prints. The west-window cupboard moves forward clear of the upper stair. Library/west-bay floor finishes meet without overlapping top faces, and the formerly disconnected ground return wall is joined. The opening foreground tree moves back/right; the camera route and scroll timing stay unchanged. User visual review remains pending.
+
+`verify-west-bay-floor.mjs` probes exposed floor ownership and cupboard/stair clearance. `verify-warm-stair-decor.mjs` checks finish apertures, fixture mounting, the opening view and cellar doorway, and captures the tour plus angled Look around views. Shared construction lessons live in [the room guide](../docs/ROOM_BUILDING_GUIDE.md).
+
+Set `VISUAL_AUDIT=0` only for a measurement-only run of the decor check; it skips captures without changing assertions. Default runs include screenshots. The latest full screenshot rerun and generic component screenshots hit capture timeouts, including on a serial retry; do not describe the complete suite as passing for this revision. Previously captured opening, finish and Look around views were visually reviewed. See the execution ledger for exact completed checks.
+
 The independent v2 lives in portfoltio-canopy-v2; the original portfoltio directory remains untouched. Port 5174 currently serves Flash Store, so use the URLs above.
 
 ## Current journey
@@ -28,3 +34,9 @@ layout.js controls measured route data. interior-route.js supplies the open-stai
 Run npm run build, npm test, npm run test:room and npm run test:components. Active tests cover route geometry, full-width headroom, supported floors, enclosure, model bone ownership, source isolation, browser errors/downloads/.bin, detail actions, reverse travel, reduced motion and portrait views. Captures: test-results/entry-revision. Review findings and current results: shared ROOM_BUILDING_GUIDE.md and docs/canopy-v2/PROGRESS.md.
 
 This revision is local and awaits user visual review. Existing Three.js bundle-size warning remains. No deployment is authorized.
+
+The unused pocket to the left while descending the first cellar flight is enclosed beneath the north display ledge. A structural panel and west return meet the ledge underside and basement floor, finished with the existing wallpaper/paneling component. Bounds live in `plan.basement.sideEnclosure`. `node scripts/verify-cellar-side-enclosure.mjs` checks closure and clearance along the cellar route and captures views from the flight and below it. Camera and stair geometry are unchanged.
+
+The five botanical landing prints and three generic hobby drawings are replaced with eight internet-sourced images: Git branching, GitHub Codercat, Java Duke/Star7, Witcher portrait/anniversary art, Counter-Strike 2, Naruto and F1 24. Frame dimensions follow the image proportions. At the user's request, artwork fills each frame without a generated white mat or caption. Sources and actual resolutions: [poster credits](assets/posters/SOURCES.md). The reusable `artPrint` component loads these local assets as part of scene readiness. `node scripts/verify-hobby-posters.mjs` verifies loading, proportions, edge-to-edge coverage and browser views; it watches for external requests, downloads and .bin requests.
+
+2026-10-10 follow-up: all exhibit-side walls now use the botanical pattern, including the formerly plain full-stack doorway wall and product backing. `plan.upper.ceilingBounds` owns a single ceiling over the west bay and landing, replacing mismatched overlapping slabs and closing the exposed rear strip. `verify-finish-continuity.mjs` checks ceiling height/coverage, visible patterned surfaces, both sides of the arch openings and duplicate floor tops around the cellar. User-reported remaining doorway extras/step flicker have not been reproduced in the latest served scene and remain open pending a matching view. `inspect-finish-defects.mjs` saves direct comparison angles; captures must wait for inspection-return interpolation or hold the camera through the existing modal pause.

@@ -56,3 +56,5 @@ Desktop uses up to 4× multisampled offscreen colour buffers and up to 2× drawi
 `npm run test:rendering` checks buffer sampling, pixel-grid alignment at 100% and 125% display scaling, one-mesh plaques, the restored shelf finish and orbit views. `python scripts/check-edge-coverage.py` compares actual edge coverage from a controlled slanted solid rendered through the old and corrected pipelines. Screenshots and measurements are under `test-results/edge-rendering/`. These rendering checks supplement spatial and temporal tests; an unobstructed, motionless label can still have visibly aliased edges.
 
 The connected house opts into buildRoom({homeLayout:true,rightDoor}) for domestic furniture, a west stair aperture and its adjusted back wall. The standalone room-study defaults remain unchanged.
+
+The house additionally passes `ceilingBounds: {left,right,back,front}` from its measured layout. One ceiling spans the collection, west bay and upper stair landing; beams reach its bearing walls. Omitting this option preserves the standalone trial's ceiling footprint and bevel.

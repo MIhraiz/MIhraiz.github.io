@@ -4,7 +4,7 @@ import {products} from '../3d/products.js';
 import {createSceneComponents} from '../scene-components/index.js';
 import {FLOOR_Y,seating,windowSideTable} from './layout.js';
 
-export function buildRoom(scene,manager,{includeForest=true,enclosed=false,includeNook=true,rightDoor=null,homeLayout=false}={}){
+export function buildRoom(scene,manager,{includeForest=true,enclosed=false,includeNook=true,rightDoor=null,homeLayout=false,ceilingBounds=null}={}){
  const m=makeMaterials(manager),objects=new Map();
  const kit=createSceneComponents({root:scene,materials:m,manager,seed:422});
  const {group,mesh,box,cylinder,rod,tube}=kit.geometry,random=kit.random;
@@ -26,12 +26,14 @@ export function buildRoom(scene,manager,{includeForest=true,enclosed=false,inclu
  const wallShape=new THREE.Shape();wallShape.moveTo(-3.45,0);wallShape.lineTo(-2.98,0);wallShape.lineTo(-2.98,2.74);wallShape.absarc(-2.10,2.74,.88,Math.PI,0,true);wallShape.lineTo(-1.22,0);wallShape.lineTo(4.1,0);wallShape.lineTo(4.1,3.85);wallShape.lineTo(-3.45,3.85);wallShape.closePath();if(homeLayout)box([5.32,3.85,.22],m.plaster,[1.44,1.925,-.66],room,0);else mesh(new THREE.ExtrudeGeometry(wallShape,{depth:.22,bevelEnabled:false}),m.plaster,[0,0,-.77],room);
  if(!homeLayout)arch(-2.1,-.46,.93,2.74,room);
  for(const x of (homeLayout?[-1.02,4.03]:[-3.45,-1.02,4.03]))box([.17,3.85,.23],m.beam,[x,1.925,-.47],room,.015);
- box([7.7,.19,.27],m.beam,[.30,3.76,-.39],room,.02);
+ box([ceilingBounds?ceilingBounds.right-ceilingBounds.left-.22:7.7,.19,.27],m.beam,[ceilingBounds?(ceilingBounds.left+ceilingBounds.right)/2:.30,3.76,-.39],room,.02);
  // Left wall's real window opening.
  if(!homeLayout)kit.wall({width:6.7,height:3.85,depth:.20,position:[-3.55,0,2.55],rotationY:Math.PI/2,openings:[{x:1.01,y:2.1,width:1.48,height:2.04}],parent:room});
  if(!homeLayout)windowFrame([-3.43,2.1,1.54],1.48,2.04,room,Math.PI/2);
- if(rightDoor){const wall=kit.portalWall({position:[4.14,0,2.55],width:6.8,height:3.85,depth:.2,openingX:2.55-rightDoor.z,openingWidth:rightDoor.width,springHeight:rightDoor.springHeight,parent:room});wall.rotation.y=Math.PI/2;}else box([.2,3.85,6.8],m.plaster,[4.14,1.925,2.55],room);box([7.7,.14,6.9],m.darkWood,[.30,3.86,2.55],room);
- for(const z of [.9,3.0,5.25])box([7.6,.18,.19],m.beam,[.3,3.74,z],room,.014);
+ if(rightDoor){const wall=kit.portalWall({position:[4.14,0,2.55],width:6.8,height:3.85,depth:.2,openingX:2.55-rightDoor.z,openingWidth:rightDoor.width,springHeight:rightDoor.springHeight,parent:room});wall.rotation.y=Math.PI/2;}else box([.2,3.85,6.8],m.plaster,[4.14,1.925,2.55],room);
+ const cap=ceilingBounds||{left:-3.55,right:4.15,back:-.9,front:6};
+ box([cap.right-cap.left,.14,cap.front-cap.back],m.darkWood,[(cap.left+cap.right)/2,3.86,(cap.back+cap.front)/2],room,ceilingBounds?0:.008).name='continuous-collection-ceiling';
+ for(const z of [.9,3.0,5.25])box([ceilingBounds?cap.right-cap.left-.22:7.6,.18,.19],m.beam,[ceilingBounds?(cap.left+cap.right)/2:.3,3.74,z],room,.014);
  for(let i=0;i<24;i++){const z=-3.8+i*.419;for(let j=0;j<5;j++){const x=-3.35+j*1.62+(i%2)*.12;let width=1.614,depth=.415,px=x,pz=z;if(enclosed){const back=z+depth/2<-.55,left=Math.max(x-width/2,homeLayout?-2.65:(back?-3.32:-3.45)),right=Math.min(x+width/2,back?-1.06:4.04),near=Math.max(z-depth/2,includeNook?-3.495:-.55),far=Math.min(z+depth/2,5.90);width=right-left;depth=far-near;if(width<=.006||depth<=.006)continue;px=(left+right)/2;pz=(near+far)/2;}const plank=box([width,.065,depth],m.oak,[px,.003,pz],room,.003);if(!enclosed)plank.rotation.y=(random()-.5)*.001;}}
  // Adjoining space is geometry, visible through the arch as the camera moves.
  if(includeNook){

@@ -1,3 +1,4 @@
+import {buildInteriorFinishes} from './interior-finishes.js';
 import * as THREE from 'three';
 import {buildRoom} from '../room-study/model.js';
 import {createSceneComponents} from '../scene-components/index.js';
@@ -16,11 +17,11 @@ import {exteriorStairCurve} from './exterior-route.js';
 import {streamLayout,streamCenter,streamBankX} from './stream-layout.js';
 export function buildHouse(scene,manager){
  const collectionRoot=new THREE.Group();collectionRoot.name='collection-wing';collectionRoot.position.y=4;scene.add(collectionRoot);
- const collection=buildRoom(collectionRoot,manager,{includeForest:false,enclosed:true,includeNook:false,rightDoor:plan.upperDoor,homeLayout:true});
+ const collection=buildRoom(collectionRoot,manager,{includeForest:false,enclosed:true,includeNook:false,rightDoor:plan.upperDoor,homeLayout:true,ceilingBounds:plan.upper.ceilingBounds});
  const mobile=buildMobileRoom(scene,manager,collection.materials);
  const root=new THREE.Group();root.name='arrival-and-entrance';scene.add(root);
  const m={...collection.materials,...makeExteriorMaterials(manager)},kit=createSceneComponents({root,materials:m,manager,seed:1301});
- const upper=buildRearrangedRooms(scene,manager,m),stairs=buildInteriorStairwell(scene,manager,m),ascent=buildExteriorStair(scene,manager,m);
+ const upper=buildRearrangedRooms(scene,manager,m),stairs=buildInteriorStairwell(scene,manager,m),ascent=buildExteriorStair(scene,manager,m),finishes=buildInteriorFinishes(scene,manager,m);
  const {group,mesh,box,rod,cylinder,tube}=kit.geometry,random=kit.random,F=plan.floorY,G=plan.groundY;
  const entry=group('original-ground-entrance',[0,0,0]);
  const walls=group('connected-house-envelope',[0,0,0],entry);
@@ -47,7 +48,7 @@ export function buildHouse(scene,manager){
  for(const side of [-1,1])box([.22,F-G,2.38],m.stone,[side*1.85,(F+G)/2,7.29],walls,.001);
  for(const side of [-1,1])box([.90,F-G,.22],m.stone,[side*1.50,(F+G)/2,8.58],walls,.001);
  for(const [x,w] of [[-2.77,1.56],[3.07,2.14]])box([w,F-G,.22],m.stone,[x,(F+G)/2,6.0],walls,.001);
- for(const x of [-3.55,4.14])box([.22,F-G,6.9],m.stone,[x,(F+G)/2,2.65],walls,.001);
+ for(const x of [-3.55,4.14])box([.22,F-G-.04,6.9],m.stone,[x,(F+G-.04)/2,2.65],walls,.001);
  const cx=.3,cz=2.7;
  const radiusAt=treeRadiusAt;
  const shellOmit=(angle,y)=>{const Y=G+y,r=radiusAt(angle,y),x=cx+Math.sin(angle)*r,z=cz+Math.cos(angle)*r,U=plan.upper.floorY;
@@ -149,16 +150,17 @@ export function buildHouse(scene,manager){
  const upstream=group('extended-stream-banks',[0,0,0],forest);
  for(let i=0;i<39;i++){const z=-3.75-i*.82,x=streamCenter(z);for(const side of [-1,1]){const bx=x+side*(1.08+random()*.22),rock=mesh(new THREE.IcosahedronGeometry(.22+random()*.15,2),i%3?m.moss:m.stone,[bx,G+terrainHeight(bx,z)+.10,z],upstream);rock.scale.set(1.1,.65,.88);rock.rotation.set(random(),random()*4,random());}}
  for(const z of [-9,-15,-21,-27])for(const side of [-1,1]){const x=streamCenter(z)+side*2.55;kit.shrub({position:[x,G+terrainHeight(x,z),z],radius:.85,height:.85,count:520,parent:upstream});}
- for(const [x,z,h] of [[-3.5,19.5,10],[-1.5,24.2,9],[-4.5,25,12]])kit.tree({position:[x,G+terrainHeight(x,z),z],height:h,radius:.28,canopyCount:1700,parent:forest});
+ // The right foreground tree must clear the complete opening approach, not just its first pose.
+ for(const [x,z,h] of [[6.5,18,10],[-1.5,24.2,9],[-4.5,25,12]])kit.tree({position:[x,G+terrainHeight(x,z),z],height:h,radius:.28,canopyCount:1700,parent:forest});
  kit.forestBackdrop({position:[0,G,5],parent:forest});
  // Keep the exterior eye corridor clear while retaining foliage beyond it.
  scene.updateMatrixWorld(true);const eyeSamples=stairPoints.map(p=>p.clone().add(new THREE.Vector3(0,1.60,0))),instance=new THREE.Matrix4(),worldPoint=new THREE.Vector3();let pruned=0;
  scene.traverse(o=>{if(!o.isInstancedMesh)return;let outdoor=false;for(let a=o;a;a=a.parent)if(a.name==='surrounding-woodland'||a.userData.component==='tree')outdoor=true;let changed=false;for(let i=0;i<o.count;i++){o.getMatrixAt(i,instance);worldPoint.setFromMatrixPosition(instance).applyMatrix4(o.matrixWorld);if((outdoor&&worldPoint.y>G&&worldPoint.y<8.1&&worldPoint.x> -5.15&&worldPoint.x<4.5&&worldPoint.z> -5.1&&worldPoint.z<6.5)||eyeSamples.some(p=>p.distanceToSquared(worldPoint)<4)||(worldPoint.x>chimney.outlet.x-1.2&&worldPoint.x<chimney.outlet.x+2&&worldPoint.y>chimney.outlet.y-.25&&worldPoint.y<chimney.outlet.y+3.5&&Math.abs(worldPoint.z-chimney.outlet.z)<1.5)){instance.makeScale(0,0,0);o.setMatrixAt(i,instance);changed=true;pruned++;}}if(changed)o.instanceMatrix.needsUpdate=true;});ascent.root.userData.prunedLeaves=pruned;
  const motion=createArrivalPose(journey),doorwayEyes=Array.from({length:113},(_,i)=>motion(.1+i*.005).position),vines=[];scene.traverse(o=>{if(o.userData.component==='ivy'&&doorwayEyes.some(p=>new THREE.Box3().setFromObject(o).expandByScalar(.25).containsPoint(p)))vines.push(o);});const bayBounds=new THREE.Box3(new THREE.Vector3(-4.95,.04,-1.9),new THREE.Vector3(-2.65,7.85,5.45));for(const o of kit.components)if(o.userData.component==='ivy'&&bayBounds.intersectsBox(new THREE.Box3().setFromObject(o)))vines.push(o);vines.forEach(o=>o.removeFromParent());ascent.root.userData.prunedVines=vines.length;
- return {room:root,materials:m,objects:new Map([...collection.objects,...mobile.objects,...upper.objects,['about',certificate]]),components:[...collection.components,...mobile.components,...upper.components,...stairs.components,...ascent.components,...kit.components],door:door.root,upperDoor:ascent.door,chimney:chimney.root,plan,route:journey,pose:createArrivalPose(journey),treeHome:hollow.root,stream:stream.root,
-  get ready(){return Promise.all([collection.ready,mobile.ready,upper.ready,stairs.ready,ascent.ready,kit.ready]);},
-  optimize(){collection.optimize();mobile.optimize();upper.optimize();stairs.optimize();ascent.optimize();kit.optimize();},
+ return {room:root,materials:m,objects:new Map([...collection.objects,...mobile.objects,...upper.objects,['about',certificate]]),components:[...collection.components,...mobile.components,...upper.components,...stairs.components,...ascent.components,...finishes.components,...kit.components],door:door.root,upperDoor:ascent.door,chimney:chimney.root,plan,route:journey,pose:createArrivalPose(journey),treeHome:hollow.root,stream:stream.root,
+  get ready(){return Promise.all([collection.ready,mobile.ready,upper.ready,stairs.ready,ascent.ready,finishes.ready,kit.ready]);},
+  optimize(){collection.optimize();mobile.optimize();upper.optimize();stairs.optimize();ascent.optimize();finishes.optimize();kit.optimize();},
   update(progress,time=0){stream.setTime(time);upper.update(time);chimney.update(time);return ascent.update(progress);},
-  dispose(){collection.dispose();mobile.dispose();upper.dispose();stairs.dispose();ascent.dispose();kit.dispose();},
+  dispose(){collection.dispose();mobile.dispose();upper.dispose();stairs.dispose();ascent.dispose();finishes.dispose();kit.dispose();},
  };
 }

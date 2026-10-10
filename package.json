@@ -12,13 +12,15 @@
     "test:v2": "node scripts/verify-v2.mjs",
     "test:room": "node scripts/verify-room-study.mjs",
     "test:components": "node scripts/verify-scene-components.mjs",
+    "test:posters": "node scripts/verify-hobby-posters.mjs",
+    "test:cellar-side": "node scripts/verify-cellar-side-enclosure.mjs",
     "test:placement": "node scripts/verify-room-placement.mjs",
     "test:rendering": "node scripts/verify-room-rendering.mjs",
     "test:geometry": "node scripts/audit-coplanar-faces.mjs --check",
     "test:house": "npm run test:canopy",
     "local": "node scripts/start-local.mjs",
     "test:legacy": "node scripts/verify.mjs",
-    "test:canopy": "node scripts/verify-home-route.mjs && node scripts/verify-home-clearance.mjs && node scripts/verify-home-figures.mjs && node scripts/verify-canopy-layout.mjs && node scripts/verify-canopy-isolation.mjs && node scripts/verify-canopy-geometry.mjs && node scripts/verify-canopy-envelope.mjs && node scripts/verify-canopy-review.mjs && node scripts/verify-canopy-scene.mjs"
+    "test:canopy": "node scripts/verify-west-bay-floor.mjs && node scripts/verify-warm-stair-decor.mjs && node scripts/verify-home-route.mjs && node scripts/verify-home-clearance.mjs && node scripts/verify-home-figures.mjs && node scripts/verify-canopy-layout.mjs && node scripts/verify-canopy-isolation.mjs && node scripts/verify-canopy-geometry.mjs && node scripts/verify-canopy-envelope.mjs && node scripts/verify-canopy-review.mjs && node scripts/verify-canopy-scene.mjs"
   },
   "dependencies": {
     "@fontsource/dm-sans": "^5.3.0",

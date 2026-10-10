@@ -4,7 +4,7 @@ import {exteriorStairCurve,exteriorStairPose} from './exterior-route.js';
 // Reference images guide the finish; this plan governs connected architecture.
 export const plan={
  floorY:.0355,groundY:-.4845,
- upper:{floorY:4.0355,ceilingY:7.79,left:-3.45,right:4.04,back:-.77,front:6,partitionZ:2.35,partitionX:.35},
+ upper:{floorY:4.0355,ceilingY:7.79,ceilingBounds:{left:-5.01,right:4.24,back:-2.01,front:6.11},left:-3.45,right:4.04,back:-.77,front:6,partitionZ:2.35,partitionX:.35},
  exteriorStair:{width:1.15,steps:26,rise:4,from:.12,to:.40},
  collection:{floorY:4.0355,left:-3.45,right:4.04,back:-.77,front:6.0},
  vestibule:{floorY:.0355,left:-1.85,right:1.85,back:6.0,front:8.58,height:3.15},
@@ -13,7 +13,7 @@ export const plan={
  collectionPortal:{x:0,z:6,width:1.96,springHeight:2.28},
  mobile:{floorY:.0355,left:-3.32,right:1.165,back:-4.765,front:-.77,doorX:-2.1},
  basement:{floorY:-3.1645,left:-3.55,right:4.14,back:-.77,front:6.10,ceilingY:-.24,
-  stair:{left:.05,right:4.54,back:-3.40,front:-.85,startX:1.35,endX:3.65,firstZ:-2.73,secondZ:-1.43,landingX:4.05,enclosureBack:-4.85,width:1.06,steps:10,flightDrop:1.60},doorX:.65},
+  stair:{left:.05,right:4.54,back:-3.40,front:-.85,startX:1.35,endX:3.65,firstZ:-2.73,secondZ:-1.43,landingX:4.05,enclosureBack:-4.85,width:1.06,steps:10,flightDrop:1.60},sideEnclosure:{left:1.20,right:4.54,front:-3.35,back:-4.77,wallThickness:.10,deckThickness:.18},doorX:.65},
  stops:{welcome:.46,collection:.65,products:.832,prototypes:1,mobile:1.65,systems:1.98,fullstack:2.14,gaming:2.85,hearth:3.08},
  interiorStair:{from:1.11,to:1.51,width:1.15,steps:28,left:-4.90,openingRight:-2.65,back:-1.85,front:5.30},
  upperDescent:{from:1.11,to:1.51},cellarDescent:{from:2.38,to:2.71},
