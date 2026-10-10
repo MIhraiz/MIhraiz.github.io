@@ -8,7 +8,7 @@ try{
  const page=await browser.newPage({viewport:{width:1280,height:800},acceptDownloads:false,reducedMotion:'reduce'});
  page.on('pageerror',error=>errors.push(error.message));page.on('console',message=>{if(message.type()==='error')errors.push(message.text());});
  page.on('download',download=>downloads.push(download.suggestedFilename()));page.on('request',request=>{if(/^https?:/.test(request.url())&&/\.bin(?:\?|$)/i.test(request.url()))binaryRequests.push(request.url());});
- await page.goto('http://127.0.0.1:5174/room-study/?audit=1&unbatched=1');await page.waitForSelector('body[data-ready=true]');
+ await page.goto('http://127.0.0.1:5175/room-study/?audit=1&unbatched=1');await page.waitForSelector('body[data-ready=true]');
  triangles=await page.evaluate(async()=>{
   const T=await import('/node_modules/three/build/three.module.js'),records=[],world=__roomStudy;world.scene.updateMatrixWorld(true);
   world.scene.traverse(mesh=>{

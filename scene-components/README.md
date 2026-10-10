@@ -94,7 +94,7 @@ components.dispose(); // Caller-supplied palette materials remain owned by the c
 | `monitor` | `position`, `width`, `height`, `product`, `parent` | Desktop display with a physical stand and caller-supplied product mark |
 | `draftBoard` | `position`, `rotationY`, `title`, `statusText`, `lines`, `detailId`, `width`, `height`, `parent` | Framed illustrative project plan |
 | `stairFlight` | `position` (top start), `rotationY`, `width`, `run`, `drop`, `steps`, `supportDrop`, optional `undersideThickness`, `parent` | Supported descending treads and rails; local +Z follows travel |
-| `curvedStaircase` | `curve` (THREE.Curve), clear `width`, `steps`, `parent` | `{root, walkingCurve, deckWidth, entry, exit}`; fitted curved treads, continuous stringers and railings. Width excludes the handrail radius; deckWidth includes rail support. Geometry and camera must share the same curve. |
+| `curvedStaircase` | `curve` (THREE.Curve), clear `width`, `steps`, optional `surfaceMaterial`, `parent` | `{root, walkingCurve, deckWidth, entry, exit}`; ascending or descending fitted curved treads, continuous stringers and railings. Width excludes the handrail radius; deckWidth includes rail support. Geometry and camera must share the same curve. |
 | `workstation` | `position`, `rotationY`, `parent` | Dual-screen desk, keyboard, mouse and PC; screen content represents learning exercises. |
 | `gamingChair` | `position`, `rotationY`, `parent` | Five-caster chair with upholstered seat/back and armrests |
 | `chimney` | `points` (connected world/local XYZ route), `width`, `smokeCount`, `parent` | `{root, outlet, update(time)}`; continuous masonry flue, cap and sparse depth-tested smoke; pass time 0 for reduced motion |
@@ -146,3 +146,17 @@ A stairFlight normally has solid fill down to supportDrop. For stacked flights, 
 Chimney points define a continuous connected route from behind a fireplace to the outlet. Keep flue solids behind the firebox/back wall, clear of artwork. Clear exterior foliage around the short plume, and check the actual initial camera view for visibility. Smoke owns its canvas texture and sprite materials; depth testing stays enabled, depth writes are disabled, and update(0) freezes ambient movement. A chimney root remains transformable and its smoke remains dynamic after batching.
 
 Door placement must update every structural layer: inner room wall, exterior shell aperture, doorway frame, animated leaf, landing and camera. Keep original and new entrances as separate objects when both remain in the house; restoring a facade door also requires clearing the interior route behind it.
+
+## Domestic furniture and rigged assets
+
+| Factory | Inputs | Result |
+| --- | --- | --- |
+| roundTable | position, radius, height, parent | {root, surface:{topY,radius}} with turned pedestal and three feet |
+| fruitBowl | position, scale, parent | Ceramic bowl with modeled apples/pear; use placeOnSurface |
+| cupboard | position, rotationY, width, height, depth, parent | {root, surface:{topY,width,depth}} with paneled doors, leaf carving and handles |
+| basket | position, radius, height, parent | Woven basket group; callers supply logs/blankets |
+| hearthTools | position, parent | Fireplace stand and two tools |
+
+These factories contain no room identifiers or portfolio text. Cupboard/table mount heights are local to their root; loaded miniatures must be normalized and seated on the actual shelf top. Curved stairs support descending curves; their plan must keep the horizontal curvature radius greater than the deck half-width, otherwise the inner edge folds. Surface material is caller-supplied and remains caller-owned.
+
+modelAsset uses SkeletonUtils.clone for bone ownership when a glTF contains rigged meshes. batchComponent skips SkinnedMesh rather than stripping skin weights. verify-home-figures.mjs exercises actual imported figures and fails if a clone references bones outside its own instance.

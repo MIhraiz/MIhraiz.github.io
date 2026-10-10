@@ -6,7 +6,7 @@ export function batchComponent(root,context){
  if(root.userData.component==='nameplate')return;
  root.updateWorldMatrix(true,true);const inverse=root.matrixWorld.clone().invert(),groups=new Map();
  root.traverse(mesh=>{
-  if(!mesh.isMesh||mesh.isInstancedMesh||Array.isArray(mesh.material)||mesh.userData.dynamic)return;
+  if(!mesh.isMesh||mesh.isInstancedMesh||mesh.isSkinnedMesh||Array.isArray(mesh.material)||mesh.userData.dynamic)return;
   for(let p=mesh.parent;p&&p!==root;p=p.parent)if(context.keepHierarchy.has(p)||p.userData.support)return;
   const key=`${mesh.material.uuid}/${mesh.castShadow}/${mesh.receiveShadow}/${mesh.userData.detail||''}`;
   if(!groups.has(key))groups.set(key,[]);groups.get(key).push(mesh);
