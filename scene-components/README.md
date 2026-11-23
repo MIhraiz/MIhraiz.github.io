@@ -131,11 +131,9 @@ Cabinet door rails terminate at their stiles, the cabinet body fits between its 
 
 Groups positioned with `placeOnSurface` retain their support hierarchy during parent batching, including custom groups such as rolled plans. Their children must not be absorbed into an ancestor mesh: that would invalidate their support bounds and make subsequent placement checks meaningless.
 
-Use embedded-buffer glTF packages where download-manager compatibility matters. The room study supplies the existing local `model-embedded.gltf`; no separate `.bin` request is needed. Image textures are normal asset requests, not user downloads.
+Use embedded-buffer glTF packages where download-manager compatibility matters. The house supplies local `public/models/armchair/model.gltf`; no separate `.bin` request is needed. Image textures are normal asset requests, not user downloads.
 
-`scripts/verify-scene-components.mjs` checks visible plaques, repeated-frame stability, grounded independent chair instances, reuse on transformed parents, custom shelf dimensions and cleanup without disposing the supplied palette.
-
-It also ray-checks a transformed wall's aperture and solid area. `npm run test:geometry` checks unbatched procedural geometry for unreviewed coplanar face overlaps. Its explicit hidden-cap exemptions are specific to the study's floor, ceiling and bounded camera, not permissions for overlaps in other rooms. Static plaque stability is not proof against moving-camera z-fighting.
+Current checks: `npm run test:3d` exercises the live house, camera, enclosure and rigged assets; `npm run test:finishes` checks floor/wall/ceiling joins; `npm run test:posters` checks local artwork, proportions and full-frame coverage. Static checks do not replace inspection and moving-camera review.
 
 The room renderer also multisamples its offscreen colour buffers. `antialias: true` on `WebGLRenderer` alone does not smooth a scene rendered through single-sample post-processing buffers. All passes use identical integer drawing-buffer dimensions, including at fractional display scaling. This rendering setup is separate from the component materials and geometry.
 
@@ -171,4 +169,4 @@ Door placement must update every structural layer: inner room wall, exterior she
 
 These factories contain no room identifiers or portfolio text. Cupboard/table mount heights are local to their root; loaded miniatures must be normalized and seated on the actual shelf top. Curved stairs support descending curves; their plan must keep the horizontal curvature radius greater than the deck half-width, otherwise the inner edge folds. Surface material is caller-supplied and remains caller-owned.
 
-modelAsset uses SkeletonUtils.clone for bone ownership when a glTF contains rigged meshes. batchComponent skips SkinnedMesh rather than stripping skin weights. verify-home-figures.mjs exercises actual imported figures and fails if a clone references bones outside its own instance.
+modelAsset uses SkeletonUtils.clone for bone ownership when a glTF contains rigged meshes. batchComponent skips SkinnedMesh rather than stripping skin weights. verify-figures.mjs exercises actual imported figures and fails if a clone references bones outside its own instance.
