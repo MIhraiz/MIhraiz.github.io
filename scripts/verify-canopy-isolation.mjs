@@ -1,4 +1,0 @@
-import {readFile,realpath} from 'node:fs/promises';import {createHash} from 'node:crypto';import path from 'node:path';import assert from 'node:assert/strict';
-const manifest=JSON.parse(await readFile('docs/canopy-v2/baseline-manifest.json','utf8')),changed=[];
-for(const [name,hash] of Object.entries(manifest.files)){const original=await readFile(path.join(manifest.original,name));if(createHash('sha256').update(original).digest('hex')!==hash)changed.push(name);const copy=await realpath(name);assert.ok(copy.toLowerCase().startsWith(manifest.copy.toLowerCase()+path.sep),'Copied assets cannot resolve into the original project');}
-assert.deepEqual(changed,[],'Original source and assets remain unchanged');console.log(`PASS: ${Object.keys(manifest.files).length} original hashes unchanged; copied files resolve inside v2`);

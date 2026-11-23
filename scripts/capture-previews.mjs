@@ -1,0 +1,5 @@
+import {chromium} from '@playwright/test';import {mkdir} from 'node:fs/promises';
+await mkdir('home/assets',{recursive:true});const browser=await chromium.launch({headless:true,args:['--enable-gpu']});
+try{const page=await browser.newPage({viewport:{width:1440,height:960},reducedMotion:'reduce',acceptDownloads:false});page.on('pageerror',e=>console.error(e.message));page.on('download',d=>console.error('Unexpected download '+d.suggestedFilename()));page.on('requestfailed',r=>console.error(r.url(),r.failure()));
+await page.goto('http://127.0.0.1:5175'+'/3d/');await page.waitForSelector('body[data-ready=true]',{timeout:90000});await page.addStyleTag({content:'body > :not(#scene){visibility:hidden!important}'});await page.screenshot({path:'home/assets/three-d.jpg',type:'jpeg',quality:88,timeout:60000});
+await page.goto('http://127.0.0.1:5175'+'/2d/');await page.locator('#about').waitFor();await page.evaluate(()=>document.fonts.ready);await page.screenshot({path:'home/assets/two-d.jpg',type:'jpeg',quality:88,timeout:60000});console.log('Captured both live experience previews');}finally{await browser.close();}

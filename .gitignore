@@ -4,3 +4,13 @@ node_modules/
 dist/
 .superdesign/
 test-results/
+
+# Offline file:// build output
+dist-file/
+
+# Agent and editor local state (the project stays agent-agnostic)
+.remember/
+.claude/
+.codex/
+.cursor/
+.superpowers/
