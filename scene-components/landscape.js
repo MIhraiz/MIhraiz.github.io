@@ -10,17 +10,17 @@ export function createLandscape(context){
   for(let i=0;i<count;i++){const c=clouds[i%clouds.length],angle=random()*Math.PI*2,r=Math.sqrt(random())*c[3];dummy.position.set(c[0]+Math.cos(angle)*r,c[1]+(random()-.5)*c[3]*.95,c[2]+Math.sin(angle)*r);dummy.rotation.set(-Math.PI/2+(random()-.5)*1.8,random()*Math.PI,(random()-.5)*Math.PI);const size=scale*(.19+random()*.21);dummy.scale.set(size*.62,size,1);dummy.updateMatrix();leaves.setMatrixAt(i,dummy.matrix);color.setHSL(.19+random()*.07,.22+random()*.13,.52+random()*.23);leaves.setColorAt(i,color);}
   leaves.computeBoundingSphere();parent.add(leaves);return leaves;
  }
- function bough(parent,points,base,tip){const curve=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p))),segments=32,radial=12,geo=new THREE.TubeGeometry(curve,segments,1,radial,false),pos=geo.attributes.position;
+ function bough(parent,points,base,tip,segments=32,radial=12){const curve=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p))),geo=new THREE.TubeGeometry(curve,segments,1,radial,false),pos=geo.attributes.position;
   for(let i=0;i<=segments;i++){const t=i/segments,center=curve.getPointAt(t),radius=base*(1-t)+tip*t;for(let j=0;j<=radial;j++){const index=i*(radial+1)+j,p=new THREE.Vector3().fromBufferAttribute(pos,index).sub(center),r=radius*(1+.045*Math.sin(j*2.8+t*15));p.multiplyScalar(r).add(center);pos.setXYZ(index,p.x,p.y,p.z);}}
   geo.computeVertexNormals();return mesh(geo,m.bark,[0,0,0],parent);
  }
  function tree({position=[0,0,0],height=12,radius=.48,canopyCount=1700,parent=context.root,hero=false}){
   const g=group(hero?'old-guardian-tree':'woodland-tree',position,parent),h=height;g.rotation.y=random()*Math.PI*2;
-  bough(g,[[0,0,0],[.1,h*.22,.12],[-.12,h*.48,0],[.4,h*.72,-.1],[.8,h,.15]],radius,radius*.14);
+  bough(g,[[0,0,0],[.1,h*.22,.12],[-.12,h*.48,0],[.4,h*.72,-.1],[.8,h,.15]],radius,radius*.14,...(hero?[]:[20,10]));
   const clouds=[];
-  for(let i=0;i<7;i++){const a=i*2.4,level=.48+(i%4)*.105,len=h*(hero?.41:.30),end=[Math.cos(a)*len,h*(level+.17),Math.sin(a)*len];bough(g,[[0,h*level,0],[end[0]*.36,h*(level+.08),end[2]*.36],end],radius*.30,.022);clouds.push([...end,len*.62]);}
+  for(let i=0;i<7;i++){const a=i*2.4,level=.48+(i%4)*.105,len=h*(hero?.41:.30),end=[Math.cos(a)*len,h*(level+.17),Math.sin(a)*len];bough(g,[[0,h*level,0],[end[0]*.36,h*(level+.08),end[2]*.36],end],radius*.30,.022,...(hero?[]:[10,7]));clouds.push([...end,len*.62]);}
   clouds.push([.5,h*.95,0,h*.23]);leaves(g,clouds,canopyCount,hero?2.3:2.1);
-  for(let i=0;i<(hero?9:5);i++){const a=i*2.39,length=radius*(hero?3.7:2.4);bough(g,[[0,radius*.48,0],[Math.cos(a)*length*.5,.16,Math.sin(a)*length*.5],[Math.cos(a)*length,-.03,Math.sin(a)*length]],radius*.32,.035);}
+  for(let i=0;i<(hero?9:5);i++){const a=i*2.39,length=radius*(hero?3.7:2.4);bough(g,[[0,radius*.48,0],[Math.cos(a)*length*.5,.16,Math.sin(a)*length*.5],[Math.cos(a)*length,-.03,Math.sin(a)*length]],radius*.32,.035,...(hero?[]:[8,7]));}
   return context.register(g,'tree');
  }
  function roof({position=[0,0,0],halfWidth=4,rise=2.3,length=7.5,sides=[-1,1],parent=context.root}){

@@ -21,10 +21,10 @@ export const architectureNotes={
 export const architectureBoardContent={
  eyebrow:'HOW WE BUILD',titleLines:['Architecture &','Design System'],
  sections:[
-  {heading:'CLEAR STRUCTURE',lines:['Give every part a purpose.','Keep boundaries easy to follow.']},
-  {heading:'ONE VISUAL LANGUAGE',lines:['Reuse patterns with intention.','Make every state feel consistent.']},
+  {heading:'CLEAR STRUCTURE',lines:['Every part has a purpose.']},
+  {heading:'ONE VISUAL LANGUAGE',lines:['Patterns reused with intention.']},
   {heading:'ROOM TO EVOLVE',lines:['Start simple. Build with care.']},
- ],footer:'READ OUR APPROACH',
+ ],
 };
 export const projectFolioPages=[
  {eyebrow:'01 / STRUCTURE',titleLines:['Architecture'],sections:[{heading:'MAKE IT UNDERSTANDABLE',lines:['Clear responsibilities','Explicit boundaries','Simple contracts']}],footer:'BUILD WITH INTENTION'},

@@ -56,13 +56,14 @@ components.dispose(); // Caller-supplied palette materials remain owned by the c
 | --- | --- | --- |
 | `chair` | `assetUrl`, `height`, `position`, `yaw`, `parent`, `name` | Grounded chair group; instances share a cached asset |
 | `modelAsset` | `url`, `height`, `position`, `rotation`, `parent`, `name` | Normalized, independently placed glTF instance |
-| `nameplate` | `text`, `width`, `height`, `position`, `rotation`, `clearance`, `depth`, colours, font, backing material, `detailId` | One solid, depth-tested plaque with text mapped onto its front face |
+| `nameplate` | `text`, `width`, `height`, `position`, `rotation`, `clearance`, `depth`, colours, font, backing material, `detailId` | One solid, lit engraved plaque; its canvas keeps the plaque proportions and text is drawn once fonts load |
+| `swatchFan` | `position`, `rotationY`, `colors` (required), `spread`, `length`, `width`, `detailId`, `parent` | Upright fan of paint-chip slats on a brass pivot; place it on a measured surface |
 | `cabinet` | `position`, `parent`, `width`, `height`, `depth` | `{root, shelves, crown}` with shelf and crown-top mounting data |
 | `wallShelf` | `position`, `parent`, `width`, `depth`, `levels`, `thickness` | `{root, shelves}` with one mount per level |
 | `shelfBoard` | `position`, `parent`, `width`, `depth`, `thickness`, `material` | One solid board and its measured `{topY, centerY, frontZ, backZ}` |
-| `phone` | `product: {name, icon}`, `width`, `height`, `position`, `parent`, `draft` | Complete phone or hollow prototype group |
+| `phone` | `product: {name, icon, accent, caption}`, `width`, `height`, `position`, `parent`, `draft` | Complete phone or hollow prototype group |
 | `phone` display options | Optional `display: {title, subtitle, background, foreground}`, `caseMaterial` | Text mapped directly to the screen; generated screen resources owned by the kit, supplied case material owned by the caller |
-| `laptop` | `product: {name, icon}`, `position`, `parent`, `draft` | Hinged laptop or hollow prototype group; use group scale for variants |
+| `laptop` | `product: {name, icon, accent, caption}`, `position`, `parent`, `draft` | Hinged laptop or hollow prototype group; use group scale for variants |
 | `book` | `position`, `size`, `color`, `parent`, `lying` | Bound book group |
 | `jug`, `plant`, `stool`, `lamp` | `position`, `scale`, `parent` | Furnishing group |
 | `ivy` | `position`, `length`, `parent` | Seeded trailing foliage group |
@@ -71,7 +72,7 @@ components.dispose(); // Caller-supplied palette materials remain owned by the c
 | `wall` | `position` (base centre), `width`, `height`, `depth`, `openings: [{x, y, width, height}]`, `rotationY`, `material`, `parent` | One solid wall with rectangular apertures; opening centres use wall-local coordinates |
 | `portalWall` | `position`, `width`, `height`, `depth`, `openingWidth`, `openingX`, `springHeight`, `windows`, `material`, `parent` | One wall with an arched opening to its base and optional separate rectangular windows |
 | `hingedDoor` | `position`, `width`, `springHeight`, `material`, `openAngle`, `parent` | `{root, pivot, setOpen(fraction)}`; persistent inward-opening arched door leaf |
-| `certificate` | `position`, `rotationY`, `title` (lines), `eyebrow`, `lines`, `name`, `subtitle`, `seal`, `detailId`, `parent` | Framed, clickable parchment statement; all text and identity supplied by caller |
+| `certificate` | `position`, `rotationY`, `title` (lines), `eyebrow`, `lines`, `name`, `subtitle`, `seal` text or `sealImage` URL, `detailId`, `parent` | Framed, clickable parchment statement; all text and identity supplied by caller |
 | `lantern` | `position`, `scale`, `parent` | Modeled brass/iron lantern and local light |
 | `roof` | `position` (ridge centre), `halfWidth`, `rise`, `length`, `sides` (default `[-1,1]`), `parent` | Pitched surfaces with individual shingles, moss, fascias and ridge; pass one side for an attached sloping roof |
 | `flagstone` | `position` (base), `width`, `depth`, `height`, `material`, `parent` | Beveled stone whose final bounds match the requested dimensions |
@@ -98,9 +99,9 @@ components.dispose(); // Caller-supplied palette materials remain owned by the c
 | `workstation` | `position`, `rotationY`, `parent` | Dual-screen desk, keyboard, mouse and PC; screen content represents learning exercises. |
 | `gamingChair` | `position`, `rotationY`, `parent` | Five-caster chair with upholstered seat/back and armrests |
 | `chimney` | `points` (connected world/local XYZ route), `width`, `smokeCount`, `parent` | `{root, outlet, update(time)}`; continuous masonry flue, cap and sparse depth-tested smoke; pass time 0 for reduced motion |
-| `fireplace` | `position`, `width`, `parent` | `{root, update(time)}`; stone surround, logs, procedural flame plane and warm light; pass time 0 for reduced motion |
-| `documentBoard` | `position`, `rotationY`, `width`, `height`, `content`, `detailId`, `parent` | Framed printed document with caller-supplied title lines, sections, colour samples and footer |
-| `projectFolio` | `position`, `width`, `depth`, `pages` (two document-content objects), `detailId`, `parent` | Open tabletop folio; ground it with `placeOnSurface` |
+| `fireplace` | `position`, `width`, `parent` | `{root, update(time)}`; stone surround, coals, crossed logs, layered flames, sparks and flickering light; pass time 0 for reduced motion |
+| `documentBoard` | `position`, `rotationY`, `width`, `height`, `content`, `detailId`, `parent` | Framed, lit board (`theme`: `slate` default, or `parchment`) with caller-supplied title lines, sections, colour samples and footer. With no sections it renders one centred statement plus footer. Lettering scales with the board |
+| `projectFolio` | `position`, `width`, `depth`, `pages` (two document-content objects), `detailId`, `parent` | Open tabletop folio with lit parchment pages; ground it with `placeOnSurface` |
 | `raceCar` | `position`, `rotationY`, `color`, `accent`, `scale`, `parent` | Open-wheel display miniature with tyres, suspension, cockpit halo and wings |
 | `displayRifle` | `position`, `kind` (`rifle` / `sniper`), `bodyColor`, `accentColor`, `secondaryColor`, `scale`, `parent` | Nonfunctional decorative skin silhouette with mounting brackets; no mechanical internals |
 | `gamepad`, `terminalFigure` | `position`, `scale`, `parent` | Small gaming/programming collectibles; ground them on a measured surface |
@@ -170,3 +171,11 @@ Door placement must update every structural layer: inner room wall, exterior she
 These factories contain no room identifiers or portfolio text. Cupboard/table mount heights are local to their root; loaded miniatures must be normalized and seated on the actual shelf top. Curved stairs support descending curves; their plan must keep the horizontal curvature radius greater than the deck half-width, otherwise the inner edge folds. Surface material is caller-supplied and remains caller-owned.
 
 modelAsset uses SkeletonUtils.clone for bone ownership when a glTF contains rigged meshes. batchComponent skips SkinnedMesh rather than stripping skin weights. verify-figures.mjs exercises actual imported figures and fails if a clone references bones outside its own instance.
+
+Product devices render a launch screen from `icon`, `name`, `caption` and `accent`. It is not a screenshot. `documentBoard` accepts `canvasWidth` (default 1200); a smaller value makes the same text larger on the board.
+
+`wallCovering` accepts `pattern:'stone'`: coursed masonry from floor to ceiling, without the dado rail or battens. `paperColor` is the stone and `patternColor` the mortar.
+
+`stream` also returns `setReflecting(boolean)` and `excludeFromReflection(objects)`. The last reflection stays visible while refreshing is off. `box` uses one bevel segment below 4 mm and three above.
+
+`whenFontsReady(context, draw)` in `canvas-text.js` runs drawing after the brand fonts load and adds it to `ready`; `canvasSize(width, height)` keeps surface proportions.

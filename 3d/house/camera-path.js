@@ -1,4 +1,4 @@
-import {interiorStairPose,interiorStairCurve} from './interior-route.js';
+import {interiorStairPose} from './interior-route.js';
 import {exteriorStairPose,exteriorStairCurve} from './exterior-route.js';
 import * as THREE from 'three';
 import {plan} from './layout.js';

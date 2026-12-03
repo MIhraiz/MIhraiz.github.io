@@ -4,7 +4,6 @@ import counterStrike from '../assets/posters/counter-strike.jpg';
 import naruto from '../assets/posters/naruto.jpg';
 import f1 from '../assets/posters/f1.jpg';
 import github from '../assets/posters/github.jpg';
-import git from '../assets/posters/git-branch.png';
 import duke from '../assets/posters/duke.png';
 // Downloaded publisher/project artwork; source URLs and credits in assets/posters/SOURCES.md.
 export const posters={
@@ -14,6 +13,5 @@ export const posters={
  naruto:{imageUrl:naruto,title:'Naruto Shippuden - Ultimate Ninja Storm 4'},
  f1:{imageUrl:f1,title:'F1 24'},
  github:{imageUrl:github,title:'GitHub Codercat',background:'#ffffff'},
- git:{imageUrl:git,title:'Git - branches and history'},
  duke:{imageUrl:duke,title:'Java Duke and Star7'},
 };

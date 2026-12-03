@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {whenFontsReady} from './canvas-text.js';
 
 const archShape=(width,spring)=>{const r=width/2,s=new THREE.Shape();s.moveTo(-r,0);s.lineTo(r,0);s.lineTo(r,spring);s.absarc(0,spring,r,0,Math.PI,false);s.lineTo(-r,0);return s;};
 
@@ -33,21 +34,28 @@ export function createEntrance(context){
   mesh(new THREE.ConeGeometry(.185,.14,4),m.iron,[0,.265,0],g).rotation.y=Math.PI/4;
   const light=new THREE.PointLight('#ffce83',6,4,2);light.position.set(0,0,.15);g.add(light);return context.register(g,'lantern');
  }
- function certificate({position=[0,0,0],rotationY=0,parent=context.root,title=['A personal','statement.'],eyebrow='A PERSONAL STATEMENT',lines=[],name='',subtitle='',seal='•',detailId=''}){
+ function certificate({position=[0,0,0],rotationY=0,parent=context.root,title=['A personal','statement.'],eyebrow='A PERSONAL STATEMENT',lines=[],name='',subtitle='',seal='•',sealImage='',detailId=''}){
   const g=group('welcome-certificate',position,parent);g.rotation.y=rotationY;
   const canvas=document.createElement('canvas');canvas.width=1200;canvas.height=1600;const c=canvas.getContext('2d');
   const gradient=c.createRadialGradient(540,650,70,600,800,1000);gradient.addColorStop(0,'#f1dfb5');gradient.addColorStop(1,'#b99b65');c.fillStyle=gradient;c.fillRect(0,0,1200,1600);
   for(let i=0;i<11000;i++){c.fillStyle=i%2?'#633b2010':'#fff3cd26';c.fillRect(context.random()*1200,context.random()*1600,1+context.random()*2,1+context.random()*2);}
   c.strokeStyle='#79572f';c.lineWidth=3;c.strokeRect(73,78,1054,1444);c.lineWidth=1;c.strokeRect(91,96,1018,1408);
-  // Engraved botanical branches flank the statement, below the title.
-  for(const side of [-1,1]){c.save();c.translate(600,1110);c.scale(side,1);c.strokeStyle='#746341';c.fillStyle='#746341';c.lineWidth=3;c.beginPath();c.moveTo(0,0);c.bezierCurveTo(130,-20,320,-90,310,-300);c.stroke();for(let i=0;i<9;i++){const t=i/9,x=30+280*t,y=-12-260*t*t;c.save();c.translate(x,y);c.rotate(-t*.9);c.beginPath();c.ellipse(-8,-20,7,25,.5,0,Math.PI*2);c.fill();c.beginPath();c.ellipse(25,-4,22,7,-.2,0,Math.PI*2);c.fill();c.restore();}c.restore();}
-  c.textAlign='center';c.fillStyle='#594428';c.font='22px Georgia';c.fillText(eyebrow,600,228);c.fillRect(420,278,360,2);
-  c.fillStyle='#3a3527';c.font='italic 88px Georgia';title.forEach((line,i)=>c.fillText(line,600,495+i*112));
-  c.font='30px Georgia';c.fillStyle='#685136';lines.forEach((line,i)=>c.fillText(line,600,771+i*55));
-  c.font='italic 46px Georgia';c.fillText(name,600,1246);c.font='22px Georgia';c.fillText(subtitle,600,1300);
-  c.fillStyle='#742e20';c.beginPath();c.arc(600,1413,49,0,Math.PI*2);c.fill();c.strokeStyle='#bb8351';c.lineWidth=2;c.beginPath();c.arc(600,1413,38,0,Math.PI*2);c.stroke();c.fillStyle='#d0a86d';c.font='italic 35px Georgia';c.fillText(seal,600,1426);
   const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=16;context.ownedTextures.add(texture);
-  const face=new THREE.MeshBasicMaterial({map:texture,toneMapped:false});context.ownedMaterials.add(face);
+  // Engraved botanical branches flank the signature.
+  for(const side of [-1,1]){c.save();c.translate(600,1150);c.scale(side,1);c.strokeStyle='#746341';c.fillStyle='#746341';c.lineWidth=3;c.beginPath();c.moveTo(60,0);c.bezierCurveTo(190,-12,400,-30,420,-120);c.stroke();for(let i=0;i<8;i++){const t=i/8,x=90+310*t,y=-4-62*t*t;c.save();c.translate(x,y);c.rotate(-t*.5);c.beginPath();c.ellipse(-4,-20,8,25,.5,0,Math.PI*2);c.fill();c.restore();}c.restore();}
+  const sealY=1398,sealRadius=78,portrait=sealImage?new Promise((resolve,reject)=>new THREE.ImageLoader(context.manager).load(sealImage,resolve,undefined,reject)):null;
+  // Large type: the sign is small on the door and read from two metres away.
+  whenFontsReady(context,async()=>{const image=await portrait;
+   c.textAlign='center';c.fillStyle='#594428';c.font='500 36px "DM Sans", sans-serif';c.fillText(eyebrow,600,236);c.fillRect(420,286,360,3);
+   c.fillStyle='#3a3527';c.font='italic 140px Fraunces, Georgia, serif';title.forEach((line,i)=>c.fillText(line,600,500+i*160));
+   c.font='58px Fraunces, Georgia, serif';c.fillStyle='#4f3d27';lines.forEach((line,i)=>c.fillText(line,600,850+i*84,980));
+   c.font='italic 72px Fraunces, Georgia, serif';c.fillText(name,600,1238);c.font='500 32px "DM Sans", sans-serif';c.fillText(subtitle,600,1292,960);
+   c.fillStyle='#742e20';c.beginPath();c.arc(600,sealY,sealRadius,0,Math.PI*2);c.fill();c.strokeStyle='#bb8351';c.lineWidth=4;c.beginPath();c.arc(600,sealY,sealRadius-10,0,Math.PI*2);c.stroke();
+   if(image){const r=sealRadius-13,side=Math.min(image.width,image.height);c.save();c.beginPath();c.arc(600,sealY,r,0,Math.PI*2);c.clip();c.drawImage(image,(image.width-side)/2,(image.height-side)/2,side,side,600-r,sealY-r,r*2,r*2);c.restore();}
+   else{c.fillStyle='#d0a86d';c.font='italic 50px Fraunces, Georgia, serif';c.fillText(seal,600,sealY+17);}
+   texture.needsUpdate=true;
+  });
+  const face=new THREE.MeshStandardMaterial({map:texture,roughness:.9,emissive:'#ffffff',emissiveMap:texture,emissiveIntensity:.34});context.ownedMaterials.add(face);
   box([1.10,1.48,.038],face,[0,0,0],g,.002).userData.detail=detailId;
   const outer=new THREE.Shape();outer.moveTo(-.62,-.81);outer.lineTo(.62,-.81);outer.lineTo(.62,.81);outer.lineTo(-.62,.81);outer.closePath();const inner=new THREE.Path();inner.moveTo(-.554,-.744);inner.lineTo(-.554,.744);inner.lineTo(.554,.744);inner.lineTo(.554,-.744);inner.closePath();outer.holes.push(inner);
   const frame=mesh(new THREE.ExtrudeGeometry(outer,{depth:.065,bevelEnabled:true,bevelSize:.012,bevelThickness:.01,bevelSegments:3}),m.brass,[0,0,-.035],g);frame.userData.detail=detailId;

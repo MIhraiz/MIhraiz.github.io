@@ -13,7 +13,11 @@ export function createGeometry({root,ownedGeometry}){
   }
   const object=new THREE.Mesh(geometry,material);object.position.set(...position);object.castShadow=true;object.receiveShadow=true;parent?.add(object);return object;
  }
- const box=(size,material,position,parent=root,radius=.008)=>mesh(new RoundedBoxGeometry(...size,3,Math.min(radius,Math.min(...size)*.22)),material,position,parent);
+ const box=(size,material,position,parent=root,radius=.008)=>{
+  const bevel=Math.min(radius,Math.min(...size)*.22);
+  // Sub-4mm bevels need one segment; larger visible edges keep three.
+  return mesh(new RoundedBoxGeometry(...size,bevel<.004?1:3,bevel),material,position,parent);
+ };
  const cylinder=(top,bottom,height,material,position,parent=root)=>mesh(new THREE.CylinderGeometry(top,bottom,height,32),material,position,parent);
  const tube=(points,radius,material,parent=root)=>mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p))),32,radius,8,false),material,[0,0,0],parent);
  function rod(a,b,radius,material,parent=root){const delta=new THREE.Vector3(...b).sub(new THREE.Vector3(...a)),object=cylinder(radius,radius,delta.length(),material,a,parent);object.position.addScaledVector(delta,.5);object.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),delta.normalize());return object;}
