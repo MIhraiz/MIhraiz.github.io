@@ -36,12 +36,14 @@ export function buildCollection(scene,manager,{rightDoor=plan.upperDoor,ceilingB
  let bookTop=display.crown.topY;for(let j=0;j<3;j++){const item=book([.02,0,-.16],[.055,.44,.24],['#5a3b25','#695134','#4b3528'][j],cabinet,true);bookTop=kit.placeOnSurface(item,{surfaceY:bookTop}).max.y;}
 
  const rack=kit.wallShelf({position:[-.52,1.73,-.34],parent:room}),prototypes=rack.root;
- for(let i=0;i<2;i++){const x=i?.22:-.19,mount=rack.shelves[1],device=phone(null,[x,0,.025],.17,.32,prototypes,true);kit.placeOnSurface(device,{surfaceY:mount.topY});kit.nameplate({text:i?'Onfinity':'Omailo',width:.31,height:.085,position:[x,mount.centerY,mount.frontZ],parent:prototypes,detailId:'prototypes'});}
- const prototypeLaptop=laptop(null,[0,0,.01],prototypes,true);prototypeLaptop.scale.setScalar(.79);kit.placeOnSurface(prototypeLaptop,{surfaceY:rack.shelves[0].topY});kit.nameplate({text:'E-Commerce',width:.62,height:.085,position:[0,rack.shelves[0].centerY,rack.shelves[0].frontZ],parent:prototypes,detailId:'prototypes'});clickable(prototypes,'prototypes');
- plant([-.16,rack.shelves[2].topY+.002,0],.55,prototypes);const protoIvy=ivy([-.48,1.57,.09],.66,prototypes);protoIvy.scale.x=.65;book([.25,rack.shelves[2].topY+.035,-.03],[.055,.31,.18],'#56422b',prototypes,true);
+ // Brass outlines mark unreleased work: three KMP apps, two web drafts, and the KSwatch library as colour chips.
+ for(const [x,text] of [[-.31,'Omailo'],[0,'Onfinity'],[.31,'Flaremap']]){const mount=rack.shelves[1],device=phone(null,[x,0,.025],.15,.30,prototypes,true);kit.placeOnSurface(device,{surfaceY:mount.topY});kit.nameplate({text,width:.28,height:.08,position:[x,mount.centerY,mount.frontZ],parent:prototypes,detailId:'prototypes'});}
+ for(const [x,text] of [[-.205,'E-Commerce'],[.205,'Pathfinder']]){const mount=rack.shelves[0],device=laptop(null,[x,0,.01],prototypes,true);device.scale.setScalar(.48);kit.placeOnSurface(device,{surfaceY:mount.topY});kit.nameplate({text,width:.40,height:.08,position:[x,mount.centerY,mount.frontZ],parent:prototypes,detailId:'prototypes'});}
+ const top=rack.shelves[2];kit.placeOnSurface(kit.swatchFan({position:[.10,0,0],colors:['#c2402e','#e48a2a','#e8c547','#5f9b54','#3d7fb0','#6a4f9a'],parent:prototypes}),{surfaceY:top.topY});kit.nameplate({text:'KSwatch',width:.30,height:.08,position:[.10,top.centerY,top.frontZ],parent:prototypes,detailId:'prototypes'});clickable(prototypes,'prototypes');
+ plant([-.22,top.topY+.002,0],.24,prototypes);const protoIvy=ivy([-.48,1.57,.09],.66,prototypes);protoIvy.scale.x=.65;book([.37,top.topY+.035,-.03],[.055,.31,.18],'#56422b',prototypes,true);
  {
-  kit.nameplate({text:'Out in the world',width:1.95,height:.16,position:[0,3.07,-.331],parent:cabinet,detailId:'yard'});
-  kit.nameplate({text:'Taking shape',width:1.03,height:.12,position:[-.52,3.52,-.324],parent:room,detailId:'prototypes'});
+  kit.nameplate({text:'Out in the world',width:1.35,height:.16,position:[0,3.07,-.331],parent:cabinet,detailId:'yard'});
+  kit.nameplate({text:'Taking shape',width:.92,height:.13,position:[-.52,3.52,-.324],parent:room,detailId:'prototypes'});
   kit.cupboard({position:[-.52,FLOOR_Y,.01],width:.95,height:1.12,depth:.38,parent:room});
   for(const [name,x,yaw] of [['window-reading-chair',-1.45,-.40],['right-reading-chair',1.03,.40]])kit.chair({assetUrl:chairAsset,height:1.12,position:[x,FLOOR_Y,5.12],yaw:Math.PI+yaw,name,parent:room});
   const table=kit.roundTable({position:[-.20,FLOOR_Y,4.87],radius:.46,height:.58,parent:room});const bowl=kit.fruitBowl({position:[0,0,0],scale:.9,parent:table.root});kit.placeOnSurface(bowl,{surfaceY:table.surface.topY});

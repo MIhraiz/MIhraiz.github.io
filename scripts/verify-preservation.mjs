@@ -4,7 +4,7 @@ const record=JSON.parse(await readFile('docs/preservation.json','utf8'));
 let classic=await readFile('2d/index.html','utf8');
 assert.ok(classic.includes('https://mihraiz.github.io/profile/banner.png'),'2D social metadata must use the retained banner');
 classic=classic.replaceAll('https://mihraiz.github.io/profile/banner.png','https://mihraiz.github.io/banner.png').replace('property="og:url" content="https://mihraiz.github.io/2d/"','property="og:url" content="https://mihraiz.github.io/"').replace('src="../profile/photo.jpg"','src="photo.jpg"').replace('href="../profile/Mohammad%20Ihraiz%20CV.pdf"','href="Mohammad%20Ihraiz%20CV.pdf"').replace('<body data-experience="2d">','<body>').replace('<a class="name" href="../" data-experience-switch aria-label="Choose portfolio experience">Mohammad Ihraiz <span aria-hidden="true">&#8599;</span></a>','<span class="name">Mohammad Ihraiz</span>');
-assert.equal(digest(classic.replaceAll('\r\n','\n')),record.original2DTextSha256,'2D content and behavior must remain unchanged except relocated asset URLs and the chooser link');
+assert.equal(digest(classic.replaceAll('\r\n','\n')),record.original2DTextSha256,'2D content and behavior must remain unchanged except relocated asset URLs, the chooser link and changes listed in docs/preservation.json');
 if(process.argv.includes('--check-original')){
  const original=JSON.parse(await readFile('docs/original-manifest.json','utf8')),originalRoot=process.env.ORIGINAL_PORTFOLIO||original.original;
  for(const [name,hash] of Object.entries(original.files))assert.equal(digest(await readFile(path.join(originalRoot,name))),hash,'Preserved original changed: '+name);

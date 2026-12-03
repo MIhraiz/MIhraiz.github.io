@@ -1,3 +1,4 @@
+import {cellarFinish} from './interior-finishes.js';
 import {buildStairLandingLife} from './stair-landing-life.js';
 import * as THREE from 'three';
 import {createSceneComponents} from '../../scene-components/index.js';
@@ -57,8 +58,8 @@ export function buildInteriorStairwell(scene,manager,materials){
  box([sideWidth,sideHeight,side.wallThickness],m.plaster,[(sideLeft+side.right)/2,B+sideHeight/2,side.front-side.wallThickness/2],enclosure,0);
  const returnDepth=side.front-side.wallThickness-side.back;
  box([side.wallThickness,sideHeight,returnDepth],m.plaster,[side.left-side.wallThickness/2,B+sideHeight/2,side.back+returnDepth/2],enclosure,0);
- kit.wallCovering({position:[(sideLeft+side.right)/2,B,side.front+.003],width:sideWidth+.022,height:sideHeight,parent:enclosure});
- kit.wallCovering({position:[sideLeft-.003,B,(side.back+side.front)/2],rotationY:-Math.PI/2,width:side.front-side.back+.022,height:sideHeight,parent:enclosure});
+ kit.wallCovering({...cellarFinish,position:[(sideLeft+side.right)/2,B,side.front+.003],width:sideWidth+.022,height:sideHeight,parent:enclosure});
+ kit.wallCovering({...cellarFinish,position:[sideLeft-.003,B,(side.back+side.front)/2],rotationY:-Math.PI/2,width:side.front-side.back+.022,height:sideHeight,parent:enclosure});
  for(let x=1.4;x<4.45;x+=.65)rod([x,F,-3.33],[x,F+.95,-3.33],.025,m.iron,cellar);rod([1.35,F+.95,-3.33],[4.49,F+.95,-3.33],.032,m.darkWood,cellar);
  buildStairLandingLife(kit,cellar,m,F,B);
  for(const [x,y,z] of [[-3,5.9,1.6],[-3,2.6,1.6],[.2,2.70,-2.6]]){const l=new THREE.PointLight('#ffe0ac',8,7,2);l.position.set(x,y,z);root.add(l);}

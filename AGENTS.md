@@ -15,7 +15,7 @@ Read `docs/ROOM_BUILDING_GUIDE.md`, `3d/README.md` and `scene-components/README.
 - Keep the main ground door at X0/Z8.58, the outdoor stair starting to its right, and the upper entrance on the right side.
 - Journey: upstairs welcome/products/prototypes; separate open west descent to ground mobile/shared systems/full-stack; independent east switchback to basement gaming/hearth. Do not merge other topics without asking.
 - Preserve 400vh per logical route unit and derive normalization from endProgress (currently3.08).
-- Maintain the small exterior smoke plume and connected chimney. Generalist door-sign redesign remains deferred.
+- Maintain the small exterior smoke plume and connected chimney. The generalist door sign was reduced on 2026-11-24 at the user's request to fix all findings; its final design awaits review.
 - Exact wording/status: Whole Product, Built Solo; FlashStore; M&B published; E-Commerce prototype. Architecture & Design System contains generic principles.
 - Artwork is local, attributed and fills its frames without generated white borders. Keep imported model buffers embedded.
 - Keep structural backing below decorative finish surfaces. Test floor ownership, support, doorway/headroom clearance, wall finishes and actual inspection angles; passing probes do not imply visual approval.

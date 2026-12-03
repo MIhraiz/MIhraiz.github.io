@@ -8,7 +8,17 @@ export function createStream(context,{centerAt,zStart=0,zEnd=25,width=1.7,waterY
  const size=128,data=new Uint8Array(size*size*4);for(let y=0;y<size;y++)for(let x=0;x<size;x++){const nx=.30*Math.sin(x*.29+y*.17)+.14*Math.cos(y*.47),ny=.27*Math.cos(y*.31-x*.18),v=new THREE.Vector3(nx,ny,1).normalize(),i=(y*size+x)*4;data[i]=Math.round((v.x*.5+.5)*255);data[i+1]=Math.round((v.y*.5+.5)*255);data[i+2]=Math.round((v.z*.5+.5)*255);data[i+3]=255;}
  const normals=new THREE.DataTexture(data,size,size);normals.wrapS=normals.wrapT=THREE.RepeatWrapping;normals.needsUpdate=true;context.ownedTextures.add(normals);
  const water=new Water(geo,{textureWidth:512,textureHeight:512,waterNormals:normals,sunDirection:new THREE.Vector3(-9,14,15).normalize(),sunColor:0xffe7ba,waterColor:0x315f56,distortionScale:.65,alpha:1,fog:true});water.rotation.x=-Math.PI/2;water.name='reflective-running-water';water.userData.dynamic=true;
- const renderReflection=water.onBeforeRender;water.onBeforeRender=function(renderer,scene,...args){if(scene.overrideMaterial)return;renderReflection.call(this,renderer,scene,...args);};
+ const renderReflection=water.onBeforeRender;// The mirror redraws the world, so refresh it only outdoors, when the eye moved,
+ // at most every second frame, and without objects that cannot be seen in it.
+ let reflecting=true,frame=0,drawn=false,hidden=[];const lastEye=new THREE.Matrix4(),lastProjection=new THREE.Matrix4();
+ water.onBeforeRender=function(renderer,scene,camera,...args){
+  if(scene.overrideMaterial)return;frame++;
+  const moved=!lastEye.equals(camera.matrixWorld)||!lastProjection.equals(camera.projectionMatrix);
+  if(drawn&&(!reflecting||!moved||frame%2))return;
+  lastEye.copy(camera.matrixWorld);lastProjection.copy(camera.projectionMatrix);drawn=true;
+  const concealed=hidden.filter(o=>o.visible);concealed.forEach(o=>{o.visible=false;});
+  try{renderReflection.call(this,renderer,scene,camera,...args);}finally{concealed.forEach(o=>{o.visible=true;});}
+ };
  root.add(water);context.ownedMaterials.add(water.material);context.register(root,'stream');root.userData.channel={width,zStart,zEnd,waterY};
- return {root,water,setTime(seconds){water.material.uniforms.time.value=seconds*.4;}};
+ return {root,water,setReflecting(value){reflecting=value;},excludeFromReflection(objects){hidden=objects;},setTime(seconds){water.material.uniforms.time.value=seconds*.4;}};
 }

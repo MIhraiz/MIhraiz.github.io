@@ -13,9 +13,13 @@ export function createTreeHome(context){
   const point=(a,y,inner=false)=>{const r=radiusAt(a,y)-(inner?thickness:0);return [Math.sin(a)*r,y,Math.cos(a)*r];};
   const valid=(a,y)=>!omit(a,y)&&!openings.some(o=>Math.abs(a-o.angle)<o.halfAngle&&y>o.bottom&&y<o.top);
   function quad(a,b,c,d,tex){for(const p of [a,b,d,b,c,d])positions.push(...p);uvs.push(...tex[0],...tex[1],...tex[3],...tex[1],...tex[2],...tex[3]);}
+  // Texture follows real arc length, so bark is not smeared where the radius
+  // changes quickly. A whole number of repeats keeps the seam closed.
+  const arc=[0],refY=height*.3;for(let i=1;i<aa.length;i++){const p=point(aa[i-1],refY),q=point(aa[i],refY);arc.push(arc[i-1]+Math.hypot(q[0]-p[0],q[2]-p[2]));}
+  const turns=Math.max(1,Math.round(arc.at(-1)/4*3))/3,around=arc.map(v=>v/arc.at(-1)*turns);
   const filled=Array.from({length:yy.length-1},(_,j)=>Array.from({length:aa.length-1},(_,i)=>valid((aa[i]+aa[i+1])/2,(yy[j]+yy[j+1])/2)));
   for(let j=0;j<yy.length-1;j++)for(let i=0;i<aa.length-1;i++){
-   if(!filled[j][i])continue;const a0=aa[i],a1=aa[i+1],y0=yy[j],y1=yy[j+1],a=point(a0,y0),b=point(a1,y0),c=point(a1,y1),d=point(a0,y1),ai=point(a0,y0,true),bi=point(a1,y0,true),ci=point(a1,y1,true),di=point(a0,y1,true),uv=[[a0/Math.PI*2,y0/4],[a1/Math.PI*2,y0/4],[a1/Math.PI*2,y1/4],[a0/Math.PI*2,y1/4]];
+   if(!filled[j][i])continue;const a0=aa[i],a1=aa[i+1],y0=yy[j],y1=yy[j+1],a=point(a0,y0),b=point(a1,y0),c=point(a1,y1),d=point(a0,y1),ai=point(a0,y0,true),bi=point(a1,y0,true),ci=point(a1,y1,true),di=point(a0,y1,true),uv=[[around[i],y0/4],[around[i+1],y0/4],[around[i+1],y1/4],[around[i],y1/4]];
    quad(a,b,c,d,uv);quad(bi,ai,di,ci,uv);
    if(i===0||!filled[j][i-1])quad(ai,a,d,di,uv);if(i===aa.length-2||!filled[j][i+1])quad(b,bi,ci,c,uv);
    if(j===0||!filled[j-1][i])quad(ai,bi,b,a,uv);if(j===yy.length-2||!filled[j+1][i])quad(d,c,ci,di,uv);

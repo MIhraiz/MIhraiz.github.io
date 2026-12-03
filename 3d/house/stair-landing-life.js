@@ -8,7 +8,13 @@ export function buildStairLandingLife(kit,parent,m,F,B){
  let top=library.surface.topY;for(let i=0;i<3;i++){const book=kit.book({position:[-.35,0,.02],size:[.055,.34,.22],lying:true,color:['#697252','#937347','#6e513e'][i],parent:library.root});top=kit.placeOnSurface(book,{surfaceY:top}).max.y;}
  kit.lamp({position:[.72,library.surface.topY,-.04],scale:.58,parent:library.root});kit.plant({position:[-.78,library.surface.topY,0],scale:.43,parent:library.root});
  const seat=kit.stool({position:[-1.50,F,-3.73],scale:.78,parent:root});seat.name='landing-library-stool';
- kit.artPrint({...posters.git,position:[-.92,F+1.94,finishFaces.north+.0258],width:.95,height:.95*394/616,parent:root});
+ // Hand-drawn branch history on slate, large enough to read from the landing.
+ const lane=(c,{x,y,width,height})=>{const u=width/760,main=y+height*.80,feat=y+height*.40,xs=[.04,.22,.44,.66,.86].map(f=>x+f*width),dot=(px,py,color,r=20*u)=>{c.fillStyle='#28332b';c.strokeStyle=color;c.lineWidth=9*u;c.beginPath();c.arc(px,py,r,0,Math.PI*2);c.fill();c.stroke();};
+  c.lineCap='round';c.lineWidth=10*u;c.strokeStyle='#e3d8bf';c.beginPath();c.moveTo(xs[0],main);c.lineTo(x+width*.98,main);c.stroke();
+  c.strokeStyle='#d6b46f';c.beginPath();c.moveTo(xs[1],main);c.bezierCurveTo(xs[1]+80*u,main,xs[1]+40*u,feat,xs[1]+130*u,feat);c.lineTo(xs[3]-130*u,feat);c.bezierCurveTo(xs[3]-40*u,feat,xs[3]-80*u,main,xs[3],main);c.stroke();
+  for(const px of [xs[0],xs[1],xs[3],xs[4]])dot(px,main,'#e3d8bf');for(const px of [xs[2]-60*u,xs[2]+60*u])dot(px,feat,'#d6b46f');dot(xs[3],main,'#d6b46f',27*u);
+  c.font=`600 ${Math.round(44*u)}px "DM Sans", sans-serif`;c.fillStyle='#e3d8bf';c.fillText('main',xs[0],main+78*u);c.fillStyle='#d6b46f';c.fillText('feature',xs[2]+100*u,feat+14*u);c.fillText('merge',xs[3]-60*u,main+78*u);};
+ kit.documentBoard({position:[-.92,F+1.98,finishFaces.north+.0258],width:1.15,height:.74,canvasWidth:1100,content:{eyebrow:'HOW I SHIP',titleLines:['Branch. Review. Merge.'],sections:[],illustration:lane},parent:root});
  const ledge=kit.cupboard({position:[2.77,F,-4.46],width:2.55,height:.84,depth:.45,parent:root});ledge.root.name='cellar-upper-ledge-sideboard';
  for(let i=0;i<5;i++){const book=kit.book({position:[-.8+i*.16,0,0],size:[.10,.27+(i%2)*.04,.18],color:i%2?'#697252':'#a57b50',parent:ledge.root});kit.placeOnSurface(book,{surfaceY:ledge.surface.topY});}
  kit.jug({position:[.48,ledge.surface.topY,0],scale:.46,parent:ledge.root});kit.plant({position:[.99,ledge.surface.topY,0],scale:.46,parent:ledge.root});

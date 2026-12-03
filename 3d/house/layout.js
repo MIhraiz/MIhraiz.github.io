@@ -1,5 +1,5 @@
 import {interiorStairPose} from './interior-route.js';
-import {exteriorStairCurve,exteriorStairPose} from './exterior-route.js';
+import {exteriorStairPose} from './exterior-route.js';
 // Metres. Collection geometry keeps its approved local coordinates.
 // Reference images guide the finish; this plan governs connected architecture.
 export const plan={
@@ -11,7 +11,8 @@ export const plan={
  upperDoor:{floorY:4.0355,x:4.14,z:3.8,width:1.40,springHeight:2.05,rotationY:Math.PI/2},
  basement:{floorY:-3.1645,left:-3.55,right:4.14,back:-.77,front:6.10,ceilingY:-.24,
   stair:{left:.05,right:4.54,back:-3.40,front:-.85,startX:1.35,endX:3.65,firstZ:-2.73,secondZ:-1.43,landingX:4.05,enclosureBack:-4.85,width:1.06,steps:10,flightDrop:1.60},sideEnclosure:{left:1.20,right:4.54,front:-3.35,back:-4.77,wallThickness:.10,deckThickness:.18},doorX:.65},
- stops:{welcome:.46,collection:.65,products:.832,prototypes:1,mobile:1.65,systems:1.98,fullstack:2.14,gaming:2.85,hearth:3.08},
+ gamingAxisX:2.73,
+stops:{welcome:.46,collection:.65,products:.832,prototypes:1,mobile:1.65,systems:1.98,fullstack:2.14,gaming:2.85,hearth:3.08},
  interiorStair:{from:1.11,to:1.51,width:1.15,steps:28,left:-4.90,openingRight:-2.65,back:-1.85,front:5.30},
  upperDescent:{from:1.11,to:1.51},cellarDescent:{from:2.38,to:2.71},
  stepWidth:2.1,
@@ -29,7 +30,7 @@ export const journey=[
  {p:1,pos:[-.50,5.90,2.20],look:[-.52,6.38,-.30]},
  {p:1.015,pos:[-.50,5.90,2.20],look:[-.52,6.38,-.30]},
  {p:1.055,pos:[-1.70,5.70,.45],look:[-2.10,5.60,-1.15]},
- {p:1.085,pos:[-1.65,5.6355,-1.15],look:[-3.20,4.75,-1.15]},
+ {p:1.085,pos:[-1.65,5.6355,-1.15],look:[-3.20,5.15,-1.15]},
  ...Array.from({length:29},(_,i)=>{const t=i/28,pose=interiorStairPose(t);return {p:1.11+t*.40,pos:pose.position.toArray(),look:pose.look.toArray()};}),
  {p:1.65,pos:[-2.35,1.6355,3.40],look:[-2.35,1.05,5.45]},
  {p:1.78,pos:[-.80,1.6355,3.50],look:[3.62,1.35,4.08]},
@@ -38,14 +39,14 @@ export const journey=[
  {p:2.22,pos:[.70,1.6355,.15],look:[.65,1.60,-1.2]},
  {p:2.28,pos:[.65,1.6355,-.40],look:[.35,1.5,-2.60]},
  {p:2.33,pos:[.35,1.6355,-2.73],look:[2.6,.8,-2.73]},
- {p:2.38,pos:[1.35,1.6355,-2.73],look:[3.65,-1.2,-2.73]},
- {p:2.48,pos:[3.65,.0355,-2.73],look:[4.10,-1.25,-1.7]},
- {p:2.52,pos:[4.05,.0355,-2.08],look:[3.30,-1.4,-1.43]},
- {p:2.56,pos:[3.65,.0355,-1.43],look:[1.35,-2.7,-1.43]},
+ {p:2.38,pos:[1.35,1.6355,-2.73],look:[3.65,.75,-2.73]},
+ {p:2.48,pos:[3.65,.0355,-2.73],look:[4.10,-.36,-1.7]},
+ {p:2.52,pos:[4.05,.0355,-2.08],look:[3.30,-.36,-1.43]},
+ {p:2.56,pos:[3.65,.0355,-1.43],look:[1.35,-.88,-1.43]},
  {p:2.66,pos:[1.35,-1.5645,-1.43],look:[.65,-1.5,-.3]},
  {p:2.71,pos:[.65,-1.5645,-.80],look:[1.3,-1.5,1.5]},
- {p:2.77,pos:[.75,-1.5645,1.75],look:[2.25,-1.8,-.1]},
- {p:2.85,pos:[2.45,-1.5645,1.95],look:[2.25,-2.0,-.1]},
+ {p:2.77,pos:[.75,-1.5645,1.75],look:[2.73,-1.75,-.1]},
+ {p:2.85,pos:[2.73,-1.5645,2.35],look:[2.73,-1.80,-.1]},
  {p:2.93,pos:[1.30,-1.5645,3.00],look:[-1.5,-1.9,-.2]},
  {p:3.08,pos:[-1.70,-1.5645,3.25],look:[-1.70,-2.05,-.25]},
 ];

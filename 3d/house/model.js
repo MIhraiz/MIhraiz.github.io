@@ -155,9 +155,28 @@ export function buildHouse(scene,manager){
  scene.updateMatrixWorld(true);const eyeSamples=stairPoints.map(p=>p.clone().add(new THREE.Vector3(0,1.60,0))),instance=new THREE.Matrix4(),worldPoint=new THREE.Vector3();let pruned=0;
  scene.traverse(o=>{if(!o.isInstancedMesh)return;let outdoor=false;for(let a=o;a;a=a.parent)if(a.name==='surrounding-woodland'||a.userData.component==='tree')outdoor=true;let changed=false;for(let i=0;i<o.count;i++){o.getMatrixAt(i,instance);worldPoint.setFromMatrixPosition(instance).applyMatrix4(o.matrixWorld);if((outdoor&&worldPoint.y>G&&worldPoint.y<8.1&&worldPoint.x> -5.15&&worldPoint.x<4.5&&worldPoint.z> -5.1&&worldPoint.z<6.5)||eyeSamples.some(p=>p.distanceToSquared(worldPoint)<4)||(worldPoint.x>chimney.outlet.x-1.2&&worldPoint.x<chimney.outlet.x+2&&worldPoint.y>chimney.outlet.y-.25&&worldPoint.y<chimney.outlet.y+3.5&&Math.abs(worldPoint.z-chimney.outlet.z)<1.5)){instance.makeScale(0,0,0);o.setMatrixAt(i,instance);changed=true;pruned++;}}if(changed)o.instanceMatrix.needsUpdate=true;});ascent.root.userData.prunedLeaves=pruned;
  const motion=createArrivalPose(journey),doorwayEyes=Array.from({length:113},(_,i)=>motion(.1+i*.005).position),vines=[];scene.traverse(o=>{if(o.userData.component==='ivy'&&doorwayEyes.some(p=>new THREE.Box3().setFromObject(o).expandByScalar(.25).containsPoint(p)))vines.push(o);});const bayBounds=new THREE.Box3(new THREE.Vector3(-4.95,.04,-1.9),new THREE.Vector3(-2.65,7.85,5.45));for(const o of kit.components)if(o.userData.component==='ivy'&&bayBounds.intersectsBox(new THREE.Box3().setFromObject(o)))vines.push(o);vines.forEach(o=>o.removeFromParent());ascent.root.userData.prunedVines=vines.length;
+ // Floors that cannot be seen from the current part of the route are not drawn.
+ // Structural shells, stairs and wall finishes stay, so no opening reveals a gap.
+ const named=name=>scene.getObjectByName(name),regions=[
+  {from:-Infinity,to:2.24,objects:[collectionRoot]},
+  {from:-Infinity,to:2.64,objects:[named('mobile-workshop'),named('ground-workshop')]},
+  {from:2.18,to:Infinity,objects:[named('gaming-room'),named('hearth-room'),named('basement-collections'),named('basement-lounge-envelope')]},
+  {from:-Infinity,to:2.64,objects:[forest]},
+ ];
+ const indoors=[collectionRoot,named('mobile-workshop'),named('ground-and-basement-rooms'),named('separate-interior-stairs'),named('house-wall-finishes'),...forest.children.filter(o=>o.userData.component==='ground-cover')];
+ // Toggle drawable meshes only. Hiding a group would also remove its lamps, and a
+ // changed light count recompiles every shader (measured as a six-second freeze).
+ const drawables=roots=>{const list=[];for(const r of roots)r.traverse(o=>{if((o.isMesh||o.isPoints||o.isSprite)&&o.visible)list.push(o);});return list;};
+ let prepared=false;
+ function cull(progress,showAll=false){
+  if(!prepared){prepared=true;for(const r of regions){r.meshes=drawables(r.objects);r.shown=true;}stream.excludeFromReflection(drawables(indoors));}
+  for(const r of regions){const shown=showAll||(progress>=r.from&&progress<=r.to);if(shown!==r.shown){r.shown=shown;for(const o of r.meshes)o.visible=shown;}}
+  stream.setReflecting(showAll||progress<.52);
+ }
  return {room:root,materials:m,objects:new Map([...collection.objects,...mobile.objects,...upper.objects,['about',certificate]]),components:[...collection.components,...mobile.components,...upper.components,...stairs.components,...ascent.components,...finishes.components,...kit.components],door:door.root,upperDoor:ascent.door,chimney:chimney.root,plan,route:journey,pose:createArrivalPose(journey),treeHome:hollow.root,stream:stream.root,
   get ready(){return Promise.all([collection.ready,mobile.ready,upper.ready,stairs.ready,ascent.ready,finishes.ready,kit.ready]);},
   optimize(){collection.optimize();mobile.optimize();upper.optimize();stairs.optimize();ascent.optimize();finishes.optimize();kit.optimize();},
+  cull,
   update(progress,time=0){stream.setTime(time);upper.update(time);chimney.update(time);return ascent.update(progress);},
   dispose(){collection.dispose();mobile.dispose();upper.dispose();stairs.dispose();ascent.dispose();finishes.dispose();kit.dispose();},
  };

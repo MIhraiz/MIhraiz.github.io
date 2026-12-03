@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-export class ExteriorStairCurve extends THREE.CubicBezierCurve3{
+class ExteriorStairCurve extends THREE.CubicBezierCurve3{
  constructor(){super(new THREE.Vector3(3.7,.0355,10.4),new THREE.Vector3(7.4,1.368833,9.2),new THREE.Vector3(6.2,2.702167,6.2),new THREE.Vector3(5.9,4.0355,3.8));this.arcLengthDivisions=500;}
 }
 export const exteriorStairCurve=new ExteriorStairCurve();

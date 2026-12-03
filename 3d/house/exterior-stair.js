@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import profilePhoto from '../assets/profile-photo.jpg';
 import {createSceneComponents} from '../../scene-components/index.js';
 import {exteriorStairCurve} from './exterior-route.js';
 import {plan} from './layout.js';
@@ -18,7 +19,9 @@ export function buildExteriorStair(scene,manager,materials){
  const D=plan.upperDoor,door=kit.hingedDoor({position:[D.x+.015,U+.012,D.z],width:D.width-.04,springHeight:D.springHeight,material:m.exteriorWood});door.root.rotation.y=D.rotationY;door.root.name='upper-side-entrance-door';
  const arch=kit.arch({position:[D.x+.16,U,D.z],radius:D.width/2+.055,springHeight:D.springHeight});arch.rotation.y=D.rotationY;
  kit.lantern({position:[D.x+.23,U+2.0,D.z-1.02],scale:.78}).rotation.y=D.rotationY;
- const certificate=kit.certificate({position:[(D.width-.04)/2,1.44,.115],parent:door.pivot,title:['A generalist,','on purpose.'],eyebrow:'A NOTE ON HOW I WORK',lines:['Go deep where it counts.','Stay curious everywhere else.'],name:'Mohammad Ihraiz',subtitle:'MOBILE / BACKEND / FULL-STACK',seal:'mi.',detailId:'about'});certificate.scale.setScalar(.82);
+ // Gives the last steps of the climb a lit subject on the trunk.
+ kit.lantern({position:[4.47,U+1.75,.95],scale:.70}).rotation.y=D.rotationY;
+ const certificate=kit.certificate({position:[(D.width-.04)/2,1.56,.115],parent:door.pivot,title:['A generalist,','on purpose.'],eyebrow:'A NOTE ON HOW I WORK',lines:['Go deep where it counts.','Stay curious everywhere else.'],name:'Mohammad Ihraiz',subtitle:'MOBILE / BACKEND / FULL-STACK',sealImage:profilePhoto,detailId:'about'});certificate.scale.setScalar(.56);
  for(const t of [.15,.55,.88]){const p=exteriorStairCurve.getPoint(t),d=exteriorStairCurve.getTangent(t),n=new THREE.Vector3(d.z,0,-d.x).normalize();p.addScaledVector(n,.79);rod([p.x,p.y,p.z],[p.x,p.y+1.7,p.z],.024,m.iron,root);kit.lantern({position:[p.x,p.y+1.33,p.z],scale:.50});}
  return {root,door:door.root,certificate,components:kit.components,update(p){const f=THREE.MathUtils.smoothstep(p,.47,.52),changed=Math.abs(door.root.userData.openFraction-f)>.00001;door.setOpen(f);return changed;},get ready(){return kit.ready;},optimize:()=>kit.optimize(),dispose:()=>kit.dispose()};
 }

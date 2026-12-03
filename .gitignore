@@ -2,6 +2,7 @@
 .playwright-mcp
 node_modules/
 dist/
+.vite/
 .superdesign/
 test-results/
 
