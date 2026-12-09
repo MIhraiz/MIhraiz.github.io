@@ -27,6 +27,7 @@ To view without any server, run `npm run build:file` and open `dist-file/index.h
 | --- | --- |
 | `index.html`, `home/` | Lightweight chooser and actual experience previews; no Three.js loading |
 | `shared/identity.css` | Shared avatar styling for the chooser and 3D UI |
+| `shared/device.js`, `3d/entry.js` | Phone detection; phones get the 2D portfolio and a desktop-only note instead of the 3D house |
 | `2d/index.html` | Original content, illustration, styles and interactions |
 | `3d/main.js`, `3d/*.css` | House renderer, scrolling, navigation and detail dialogs |
 | `3d/house/` | Shared floor plan, camera route, rooms, exterior and furnishings |

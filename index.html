@@ -23,4 +23,10 @@
 </a>
 </nav></main>
 <footer class="page-footer"><p>Same person. Same work. Your way in.</p><a href="./profile/Mohammad%20Ihraiz%20CV.pdf" target="_blank" rel="noopener">Just here for the CV? <span aria-hidden="true">↗</span></a></footer>
-</div></body></html>
+</div>
+<script type="module">
+import {isPhone} from './shared/device.js';
+// Phones get the 2D portfolio; the 3D card becomes a note instead of a link.
+if(isPhone()){const card=document.querySelector('.experience-card.immersive');card.removeAttribute('href');card.classList.add('desktop-only');card.querySelector('.hint').textContent='DESKTOP ONLY';card.querySelector('.action').textContent='A 3D version is available on desktop';card.querySelector('.arrow').hidden=true;}
+</script>
+</body></html>

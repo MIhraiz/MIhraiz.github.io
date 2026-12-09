@@ -28,6 +28,9 @@ const inlinePage={
    (_,q,path)=>`new URL(${JSON.stringify(embeddedGltf(resolve('public/models',path)))})`);
   return next===code?undefined:{code:next,map:null};
  },
+ // The house is imported dynamically (phones skip it). Once inlined there is nothing to
+ // preload, but Vite leaves its preload placeholder behind; give it no dependencies.
+ renderChunk(code){return code.includes('__VITE_PRELOAD__')?{code:code.replaceAll('__VITE_PRELOAD__','void 0'),map:null}:null;},
  generateBundle(_,bundle){
   for(const page of Object.values(bundle).filter(item=>item.fileName.endsWith('.html'))){
    let html=page.source;
