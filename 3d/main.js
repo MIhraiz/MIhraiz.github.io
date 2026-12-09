@@ -62,13 +62,15 @@ try{world=createWorld();}catch(error){console.error(error);$('#loading').hidden=
 function createWorld(){
  const scene=new THREE.Scene();scene.background=new THREE.Color('#758776');scene.fog=new THREE.FogExp2('#8d9a8b',.008);
  const baseFov=51,camera=new THREE.PerspectiveCamera(baseFov,innerWidth/innerHeight,.075,260),renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
- function preferredPixelRatio(){const desired=innerWidth>=900?2:Math.min(devicePixelRatio,2);return Math.max(1,Math.min(desired,Math.sqrt(8294400/(innerWidth*innerHeight))));}
- renderer.setPixelRatio(preferredPixelRatio());renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.16;
- renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;$('#scene').append(renderer.domElement);
+ // Phones and tablets: lower resolution, cheaper shadows and no AO pass keep scrolling smooth.
+ const handheld=matchMedia('(pointer: coarse)').matches;
+ function preferredPixelRatio(){const desired=handheld?Math.min(devicePixelRatio,1.25):innerWidth>=900?2:Math.min(devicePixelRatio,2);return Math.max(1,Math.min(desired,Math.sqrt(8294400/(innerWidth*innerHeight))));}
+ renderer.setPixelRatio(preferredPixelRatio());renderer.setSize(innerWidth,innerHeight,false);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.16;
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=handheld?THREE.PCFShadowMap:THREE.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;$('#scene').append(renderer.domElement);
  const pmrem=new THREE.PMREMGenerator(renderer);scene.environment=pmrem.fromScene(new RoomEnvironment(),.02).texture;scene.environmentIntensity=.27;
  scene.add(new THREE.HemisphereLight('#e4d6b7','#3f3926',.52));
  const sun=new THREE.DirectionalLight('#ffdeac',3.6);sun.position.set(-8,5,1.8);sun.target.position.set(1.2,0,1.2);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-7,right:7,top:6,bottom:-6,near:.5,far:28});sun.shadow.normalBias=.014;sun.shadow.bias=-.00005;scene.add(sun,sun.target);
- {sun.position.set(-9,14,15);sun.target.position.set(0,1,6);sun.intensity=4.0;sun.shadow.mapSize.set(4096,4096);Object.assign(sun.shadow.camera,{left:-14,right:14,top:14,bottom:-14,near:1,far:45});}
+ {sun.position.set(-9,14,15);sun.target.position.set(0,1,6);sun.intensity=4.0;sun.shadow.mapSize.set(handheld?2048:4096,handheld?2048:4096);Object.assign(sun.shadow.camera,{left:-14,right:14,top:14,bottom:-14,near:1,far:45});}
  RectAreaLightUniformsLib.init();
  for(const [x,y,z,w,intensity] of [[1.96,3.20,-.13,3.05,4.8],[1.96,2.16,-.12,3.05,3.5],[-.52,2.87,-.17,.73,3.8]]){
   const l=new THREE.RectAreaLight('#fff0d6',intensity*.72,w,.08);l.position.set(x,y,z);l.lookAt(x,y-.70,z-.35);scene.add(l);
@@ -92,9 +94,13 @@ function createWorld(){
  let progress=0,target=0,last=performance.now(),navigating=null,inspecting=false,returnPose=null;
  const ray=new THREE.Raycaster(),pointer=new THREE.Vector2();let down=null,lastHover=0;
  const pose=p=>model.pose(p);
- function resize(){const aspect=innerWidth/innerHeight;camera.aspect=aspect;camera.fov=aspect<.85?70:THREE.MathUtils.radToDeg(2*Math.atan(Math.tan(THREE.MathUtils.degToRad(baseFov/2))*Math.min(1,(1672/941)/aspect)));camera.updateProjectionMatrix();if(diagnosticMode==='production')renderer.setPixelRatio(preferredPixelRatio());renderer.setSize(innerWidth,innerHeight);const pixels=renderer.getDrawingBufferSize(new THREE.Vector2());composer.setSize(pixels.x,pixels.y);}
- function maxScroll(){return Math.max(1,document.documentElement.scrollHeight-innerHeight);}
- addEventListener('resize',resize);resize();addEventListener('scroll',()=>{if(!inspecting)target=THREE.MathUtils.clamp(scrollY/maxScroll()*endProgress,0,endProgress);},{passive:true});
+ // Size to the large viewport so a mobile address bar showing or hiding neither
+ // reallocates the canvas nor shifts scroll progress.
+ const viewportProbe=document.createElement('div');viewportProbe.style.cssText='position:fixed;top:0;width:0;height:100vh;height:100lvh;visibility:hidden;pointer-events:none';document.body.append(viewportProbe);
+ const stableHeight=()=>Math.round(viewportProbe.getBoundingClientRect().height)||innerHeight;let sized='';
+ function resize(force){const width=innerWidth,height=stableHeight();if(!force&&sized===width+'x'+height)return;sized=width+'x'+height;const aspect=width/height;camera.aspect=aspect;camera.fov=aspect<.85?70:THREE.MathUtils.radToDeg(2*Math.atan(Math.tan(THREE.MathUtils.degToRad(baseFov/2))*Math.min(1,(1672/941)/aspect)));camera.updateProjectionMatrix();if(diagnosticMode==='production')renderer.setPixelRatio(preferredPixelRatio());renderer.setSize(width,height,false);const pixels=renderer.getDrawingBufferSize(new THREE.Vector2());composer.setSize(pixels.x,pixels.y);}
+ function maxScroll(){return Math.max(1,document.documentElement.scrollHeight-stableHeight());}
+ addEventListener('resize',()=>resize());resize();addEventListener('scroll',()=>{if(!inspecting)target=THREE.MathUtils.clamp(scrollY/maxScroll()*endProgress,0,endProgress);},{passive:true});
  addEventListener('wheel',()=>{navigating=null;},{passive:true});addEventListener('touchstart',()=>{navigating=null;},{passive:true});
  function setInspect(value){
   inspecting=value;controls.enabled=value;document.body.classList.toggle('inspecting',value);$('#inspect').setAttribute('aria-pressed',String(value));$('#inspect').textContent=value?'Return to tour':'Look around';$('#hint').textContent=value?'DRAG TO ORBIT · PINCH TO MOVE CLOSER':'SCROLL TO EXPLORE';
@@ -110,7 +116,7 @@ function createWorld(){
  }
  function go(p,duration=900){if(inspecting)setInspect(false);navigating={from:progress,to:p,start:performance.now(),duration};}
  document.querySelectorAll('button[data-stop]').forEach(button=>button.addEventListener('click',()=>go(stops[+button.dataset.stop].p)));$('#reset').addEventListener('click',()=>go(0));$('#inspect').addEventListener('click',()=>{setInspect(!inspecting);});
- function hit(e){pointer.set(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2);ray.setFromCamera(pointer,camera);return ray.intersectObjects(scene.children,true).find(h=>h.object.isMesh)?.object.userData.detail;}
+ function hit(e){const r=renderer.domElement.getBoundingClientRect();pointer.set((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2);ray.setFromCamera(pointer,camera);return ray.intersectObjects(scene.children,true).find(h=>h.object.isMesh)?.object.userData.detail;}
  renderer.domElement.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];});renderer.domElement.addEventListener('pointerup',e=>{if(down&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<6){const id=hit(e);if(id)showDetails(id);}down=null;});renderer.domElement.addEventListener('pointermove',e=>{if(performance.now()-lastHover<100||down)return;lastHover=performance.now();renderer.domElement.style.cursor=hit(e)?'pointer':inspecting?'grab':'default';});
  function frame(now){requestAnimationFrame(frame);const elapsed=now-last,dt=Math.min(elapsed/1000,.05);last=now;if(!ready||document.hidden)return;const modal=$('#details').open;if(modal&&navigating)navigating.start+=elapsed;
   if(!modal){if(inspecting){controls.update();}else{
@@ -130,13 +136,13 @@ function createWorld(){
   const index=stops.reduce((best,stop,i)=>Math.abs(progress-stop.p)<Math.abs(progress-stops[best].p)?i:best,0);
   if(index!==stopIndex){stopIndex=index;document.body.dataset.stop=String(index);const s=stops[index];$('#title').innerHTML=s.title;$('#kicker').textContent=s.kicker;$('#description').textContent=s.description;$('#details-open').innerHTML=s.action+' <span>↗</span>';document.querySelectorAll('button[data-stop]').forEach(b=>b.setAttribute('aria-current',+b.dataset.stop===index?'step':'false'));if(innerWidth<700){const active=document.querySelector(`button[data-stop="${index}"]`),nav=active.parentElement;nav.scrollLeft=active.offsetLeft-nav.offsetLeft-nav.clientWidth/2+active.offsetWidth/2;}}
   const travelling=stops.every(s=>Math.abs(progress-s.p)>.035);document.body.classList.toggle('travelling',!inspecting&&travelling);$('#progress').style.width=(progress/endProgress*100)+'%';document.body.dataset.progress=progress.toFixed(5);document.body.dataset.camera=camera.position.toArray().map(n=>n.toFixed(4)).join(',');
-  if(innerWidth>=900&&diagnosticMode!=='native')composer.render();else renderer.render(scene,camera);
+  if(!handheld&&innerWidth>=900&&diagnosticMode!=='native')composer.render();else renderer.render(scene,camera);
  }
  requestAnimationFrame(frame);target=THREE.MathUtils.clamp(scrollY/maxScroll()*endProgress,0,endProgress);
  renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();$('#fallback').hidden=false;});
  const api={scene,camera,pose,endProgress,objects:model.objects,components:model.components,materials:model.materials,errors,go,door:model.door,sideDoor:model.sideDoor,upperDoor:model.upperDoor,plan:model.plan,chimney:model.chimney,reset:()=>go(0)};
  if(new URLSearchParams(location.search).has('audit')){
-  api.renderMode=(mode)=>{if(!['production','original','native','no-ao'].includes(mode))throw new Error('Unknown diagnostic render mode');diagnosticMode=mode;occlusion=!['native','no-ao'].includes(mode);for(const target of [composer.renderTarget1,composer.renderTarget2]){target.samples=mode==='production'?Math.min(4,renderer.capabilities.maxSamples):0;target.dispose();}renderer.setPixelRatio(mode==='production'?preferredPixelRatio():Math.min(devicePixelRatio,1.5));resize();};
+  api.renderMode=(mode)=>{if(!['production','original','native','no-ao'].includes(mode))throw new Error('Unknown diagnostic render mode');diagnosticMode=mode;occlusion=!['native','no-ao'].includes(mode);for(const target of [composer.renderTarget1,composer.renderTarget2]){target.samples=mode==='production'?Math.min(4,renderer.capabilities.maxSamples):0;target.dispose();}renderer.setPixelRatio(mode==='production'?preferredPixelRatio():Math.min(devicePixelRatio,1.5));resize(true);};
   api.renderInfo=()=>({mode:diagnosticMode,pixelRatio:renderer.getPixelRatio(),canvas:[renderer.domElement.width,renderer.domElement.height],composer:[composer.readBuffer.width,composer.readBuffer.height],ao:[ao.width,ao.height],samples:composer.renderTarget1.samples,contextAntialias:renderer.getContext().getContextAttributes().antialias});
   api.setOcclusionEnabled=value=>{occlusion=Boolean(value);};
   api.showEverything=value=>{showEverything=Boolean(value);};
