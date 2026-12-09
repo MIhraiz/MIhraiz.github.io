@@ -1,6 +1,6 @@
 {
   "checkpoint": "464702e",
-  "original2DTextSha256": "2822f57f21c375df843b8a0a678fe9c58b276c1e2a9903ee7310580e7981f32b",
+  "original2DTextSha256": "124667237ca931b86cf9d1fc8313c3dd7b7ceb6ac0b1fe35e32ff42f40ec0a1e",
   "originalRepository": "C:\\Users\\Mohammad Ihraiz\\Desktop\\Projects\\portfoltio",
   "originalManifest": "original-manifest.json",
   "approved2DChanges": [
@@ -8,6 +8,11 @@
       "date": "2026-11-26",
       "change": "Added KSwatch, Flaremap and Pathfinder to the in-progress list at the user's request",
       "previousSha256": "f1ca42b8c1069243272c1c2200f7b54ad89bcd5be8e348055de15277ae12499e"
+    },
+    {
+      "date": "2026-12-09",
+      "change": "Moved KSwatch from the in-progress list to a shipped open-source product card at the user's request",
+      "previousSha256": "2822f57f21c375df843b8a0a678fe9c58b276c1e2a9903ee7310580e7981f32b"
     }
   ]
 }
