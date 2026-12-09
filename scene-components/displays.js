@@ -1,16 +1,24 @@
 import * as THREE from 'three';
 import {createShelfBoard} from './shelf-board.js';
 
-export function createDisplayCabinet(context,{position=[0,0,0],parent=context.root,width=3.46,height=3.535,depth=.82}){
+// Default boards: a deep base, one display shelf and the crown-bearing top.
+export const DEFAULT_CABINET_LEVELS=Object.freeze([{name:'lower',y:1.24,depth:.82},{name:'upper',y:2.22,depth:.62},{name:'top',y:3.30,depth:.68}]);
+const BOARD=.14;
+
+export function createDisplayCabinet(context,{position=[0,0,0],parent=context.root,width=3.46,height=3.535,depth=.82,levels=DEFAULT_CABINET_LEVELS}){
  if([width,height,depth].some(n=>!Number.isFinite(n)||n<=0))throw new Error('Cabinets require positive dimensions.');
+ const ordered=[...levels].sort((a,b)=>a.y-b.y);
+ if(ordered.some(l=>!l.name||!Number.isFinite(l.y)||!(l.depth>0))||new Set(ordered.map(l=>l.name)).size!==ordered.length)throw new Error('Cabinet levels need unique names, heights and positive depths.');
+ if(ordered.at(-1)?.name!=='top'||ordered[0].y<1.24)throw new Error('Cabinet levels must end with the crown-bearing "top" board and start at or above the base (1.24).');
+ for(let i=1;i<ordered.length;i++)if(ordered[i].y-ordered[i-1].y<=BOARD)throw new Error('Cabinet levels must leave space between boards.');
  const {group,box,mesh,cylinder}=context.geometry,m=context.materials,w=3.46,joinery=m.beam||m.oak;
  const root=group('display-cabinet',position,parent);root.scale.set(width/w,height/3.535,depth/.82);
  box([w,.16,.76],m.crown,[0,.08,-.18],root,.010);box([w-.28,1.01,.54],m.darkWood,[0,.665,-.24],root,.014);
  for(let i=0;i<7;i++)box([.466,2.30,.065],m.back,[-1.401+i*.467,2.23,-.37],root,.003);
  for(const x of [-w/2+.07,w/2-.07]){box([.14,3.215,.68],joinery,[x,1.7675,-.19],root,.006);}
  const shelves={};
- for(const [name,y,shelfDepth] of [['lower',1.24,.82],['upper',2.22,.62],['top',3.30,.68]]){
-  const shelf=createShelfBoard(context,{width:w+.10,depth:shelfDepth,thickness:.14,position:[0,y,-.11],parent:root,material:m.rail});
+ for(const {name,y,depth:shelfDepth} of ordered){
+  const shelf=createShelfBoard(context,{width:w+.10,depth:shelfDepth,thickness:BOARD,position:[0,y,-.11],parent:root,material:m.rail});
   shelves[name]=shelf.surface;
  }
  let capBottom=shelves.top.topY;

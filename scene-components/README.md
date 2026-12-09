@@ -58,7 +58,7 @@ components.dispose(); // Caller-supplied palette materials remain owned by the c
 | `modelAsset` | `url`, `height`, `position`, `rotation`, `parent`, `name` | Normalized, independently placed glTF instance |
 | `nameplate` | `text`, `width`, `height`, `position`, `rotation`, `clearance`, `depth`, colours, font, backing material, `detailId` | One solid, lit engraved plaque; its canvas keeps the plaque proportions and text is drawn once fonts load |
 | `swatchFan` | `position`, `rotationY`, `colors` (required), `spread`, `length`, `width`, `detailId`, `parent` | Upright fan of paint-chip slats on a brass pivot; place it on a measured surface |
-| `cabinet` | `position`, `parent`, `width`, `height`, `depth` | `{root, shelves, crown}` with shelf and crown-top mounting data |
+| `cabinet` | `position`, `parent`, `width`, `height`, `depth`, `levels` | `{root, shelves, crown}` with shelf and crown-top mounting data. `levels` is an optional list of `{name, y, depth}` boards in unscaled cabinet units; the default (`DEFAULT_CABINET_LEVELS`) is `lower` 1.24, `upper` 2.22 and `top` 3.30. The highest must be named `top` (the crown sits on it), the lowest must be at or above the 1.24 base, and boards (.14 thick) must leave a gap. `shelves` is keyed by these names. The clear width between uprights is 3.18 |
 | `wallShelf` | `position`, `parent`, `width`, `depth`, `levels`, `thickness` | `{root, shelves}` with one mount per level |
 | `shelfBoard` | `position`, `parent`, `width`, `depth`, `thickness`, `material` | One solid board and its measured `{topY, centerY, frontZ, backZ}` |
 | `phone` | `product: {name, icon, accent, caption}`, `width`, `height`, `position`, `parent`, `draft` | Complete phone or hollow prototype group |

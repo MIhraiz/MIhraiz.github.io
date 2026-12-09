@@ -3,6 +3,16 @@ import {products} from '../content/products.js';
 import {createSceneComponents} from '../../scene-components/index.js';
 import {plan} from '../house/layout.js';
 const FLOOR_Y=plan.floorY;
+// "Out in the world" cabinet: libraries on the base board, laptops/terminals on a
+// middle board, phones/tablets on the upper board below the title plaque.
+const CABINET_LEVELS=[{name:'lower',y:1.24,depth:.82},{name:'middle',y:1.72,depth:.62},{name:'upper',y:2.31,depth:.62},{name:'top',y:3.30,depth:.68}];
+const CABINET_ROWS=[
+ {types:['phone','tablet'],shelf:'upper',capacity:6,plaqueWidth:.46},
+ {types:['laptop','terminal'],shelf:'middle',capacity:4,plaqueWidth:.62},
+ {types:['library'],shelf:'lower',capacity:5,plaqueWidth:.46},
+];
+// Clear width between the cabinet uprights, and device scale per type.
+const CABINET_INNER_WIDTH=3.18,DEVICE_SCALE={phone:.75,tablet:.75,laptop:.75,terminal:.75,library:1};
 
 export function buildCollection(scene,manager,{rightDoor=plan.upperDoor,ceilingBounds=plan.upper.ceilingBounds}={}){
  const m=makeMaterials(manager),objects=new Map();
@@ -28,19 +38,43 @@ export function buildCollection(scene,manager,{rightDoor=plan.upperDoor,ceilingB
  box([cap.right-cap.left,.14,cap.front-cap.back],m.darkWood,[(cap.left+cap.right)/2,3.86,(cap.back+cap.front)/2],room,ceilingBounds?0:.008).name='continuous-collection-ceiling';
  for(const z of [.9,3.0,5.25])box([ceilingBounds?cap.right-cap.left-.22:7.6,.18,.19],m.beam,[ceilingBounds?(cap.left+cap.right)/2:.3,3.74,z],room,.014);
  for(let i=0;i<24;i++){const z=-3.8+i*.419;for(let j=0;j<5;j++){const x=-3.35+j*1.62+(i%2)*.12;let width=1.614,depth=.415,px=x,pz=z;{const back=z+depth/2<-.55,left=Math.max(x-width/2,-2.65),right=Math.min(x+width/2,back?-1.06:4.04),near=Math.max(z-depth/2,-.55),far=Math.min(z+depth/2,5.90);width=right-left;depth=far-near;if(width<=.006||depth<=.006)continue;px=(left+right)/2;pz=(near+far)/2;}box([width,.065,depth],m.oak,[px,.003,pz],room,.003);}}
- const display=kit.cabinet({position:[1.96,FLOOR_Y,-.15],parent:room}),cabinet=display.root;
- products.slice(0,3).forEach((p,i)=>{const x=[-1.02,-.37,.38][i],height=[.38,.43,.56][i],width=[.20,.23,.38][i],mount=display.shelves.upper,device=phone(p,[x,0,-.06],width,height,cabinet);kit.placeOnSurface(device,{surfaceY:mount.topY});clickable(device,'product:'+p.id);kit.nameplate({text:p.name,width:.46,height:.105,position:[x,mount.centerY,mount.frontZ],parent:cabinet,detailId:'product:'+p.id});});
- ['flashstore','mandb','baraka'].map(id=>products.find(p=>p.id===id)).forEach((p,i)=>{const x=[-1.03,0,1.03][i],mount=display.shelves.lower,device=laptop(p,[x,0,-.014],cabinet);kit.placeOnSurface(device,{surfaceY:mount.topY});clickable(device,'product:'+p.id);kit.nameplate({text:p.id==='flashstore'?'FlashStore':p.name,width:.62,height:.105,position:[x,mount.centerY,mount.frontZ],parent:cabinet,detailId:'product:'+p.id});});
- kit.placeOnSurface(lamp([1.27,0,-.07],cabinet,.75),{surfaceY:display.shelves.upper.topY});
+ const display=kit.cabinet({position:[1.96,FLOOR_Y,-.15],levels:CABINET_LEVELS,parent:room}),cabinet=display.root;
+ // Shipped products fill the cabinet from products.js: each type maps to one row,
+ // slots sit at a fixed pitch derived from the row's capacity, and a row that is
+ // not full is centred. Rows report their occupied extent so decoration can avoid it.
+ const builders={
+  phone:p=>phone(p,[0,0,-.06],...(p.size||[.20,.38]),cabinet),
+  tablet:p=>phone(p,[0,0,-.06],...(p.size||[.38,.56]),cabinet),
+  laptop:p=>laptop(p,[0,0,-.014],cabinet),
+  terminal:p=>laptop(p,[0,0,-.014],cabinet),
+  library:p=>kit.swatchFan({position:[0,0,-.02],colors:p.colors,parent:cabinet}),
+ };
+ const occupied={};
+ for(const row of CABINET_ROWS){
+  const items=products.filter(p=>row.types.includes(p.type)),mount=display.shelves[row.shelf],pitch=CABINET_INNER_WIDTH/row.capacity;
+  if(items.length>row.capacity)throw new Error(`Cabinet row "${row.shelf}" holds ${row.capacity} products, got ${items.length}.`);
+  let right=-Infinity;
+  items.forEach((p,i)=>{
+   const x=(i-(items.length-1)/2)*pitch,device=builders[p.type](p);device.position.x=x;device.scale.setScalar(DEVICE_SCALE[p.type]);
+   const bounds=kit.placeOnSurface(device,{surfaceY:mount.topY});clickable(device,'product:'+p.id);
+   kit.nameplate({text:p.name,width:row.plaqueWidth,height:.105,position:[x,mount.centerY,mount.frontZ],parent:cabinet,detailId:'product:'+p.id});
+   right=Math.max(right,bounds.max.x,x+row.plaqueWidth/2);
+  });
+  occupied[row.shelf]=right;
+ }
+ for(const p of products)if(!CABINET_ROWS.some(row=>row.types.includes(p.type)))throw new Error(`No cabinet row for product type "${p.type}" (${p.id}).`);
+ // The warm lamp keeps the right end of the phone row while that end is free.
+ const LAMP={x:1.27,scale:.75,radius:.26};
+ if(occupied.upper+.05<=LAMP.x-LAMP.radius*LAMP.scale)kit.placeOnSurface(lamp([LAMP.x,0,-.07],cabinet,LAMP.scale),{surfaceY:display.shelves.upper.topY});
  kit.placeOnSurface(plant([1.19,0,-.16],.20,cabinet),{surfaceY:display.crown.topY});const hangingIvy=ivy([1.67,3.45,.03],1.15,cabinet);hangingIvy.scale.x=.74;kit.placeOnSurface(jug([.55,0,-.17],.28,cabinet),{surfaceY:display.crown.topY});
  let bookTop=display.crown.topY;for(let j=0;j<3;j++){const item=book([.02,0,-.16],[.055,.44,.24],['#5a3b25','#695134','#4b3528'][j],cabinet,true);bookTop=kit.placeOnSurface(item,{surfaceY:bookTop}).max.y;}
 
  const rack=kit.wallShelf({position:[-.52,1.73,-.34],parent:room}),prototypes=rack.root;
- // Brass outlines mark unreleased work: three KMP apps, two web drafts, and the KSwatch library as colour chips.
+ // Brass outlines mark unreleased work: three KMP apps and two web drafts. The top shelf keeps a plant and a book.
  for(const [x,text] of [[-.31,'Omailo'],[0,'Onfinity'],[.31,'Flaremap']]){const mount=rack.shelves[1],device=phone(null,[x,0,.025],.15,.30,prototypes,true);kit.placeOnSurface(device,{surfaceY:mount.topY});kit.nameplate({text,width:.28,height:.08,position:[x,mount.centerY,mount.frontZ],parent:prototypes,detailId:'prototypes'});}
  for(const [x,text] of [[-.205,'E-Commerce'],[.205,'Pathfinder']]){const mount=rack.shelves[0],device=laptop(null,[x,0,.01],prototypes,true);device.scale.setScalar(.48);kit.placeOnSurface(device,{surfaceY:mount.topY});kit.nameplate({text,width:.40,height:.08,position:[x,mount.centerY,mount.frontZ],parent:prototypes,detailId:'prototypes'});}
- const top=rack.shelves[2];kit.placeOnSurface(kit.swatchFan({position:[.10,0,0],colors:['#c2402e','#e48a2a','#e8c547','#5f9b54','#3d7fb0','#6a4f9a'],parent:prototypes}),{surfaceY:top.topY});kit.nameplate({text:'KSwatch',width:.30,height:.08,position:[.10,top.centerY,top.frontZ],parent:prototypes,detailId:'prototypes'});clickable(prototypes,'prototypes');
- plant([-.22,top.topY+.002,0],.24,prototypes);const protoIvy=ivy([-.48,1.57,.09],.66,prototypes);protoIvy.scale.x=.65;book([.37,top.topY+.035,-.03],[.055,.31,.18],'#56422b',prototypes,true);
+ const top=rack.shelves[2];clickable(prototypes,'prototypes');
+ plant([-.14,top.topY+.002,0],.28,prototypes);const protoIvy=ivy([-.48,1.57,.09],.66,prototypes);protoIvy.scale.x=.65;kit.placeOnSurface(book([.24,0,-.03],[.055,.31,.18],'#56422b',prototypes),{surfaceY:top.topY});
  {
   kit.nameplate({text:'Out in the world',width:1.35,height:.16,position:[0,3.07,-.331],parent:cabinet,detailId:'yard'});
   kit.nameplate({text:'Taking shape',width:.92,height:.13,position:[-.52,3.52,-.324],parent:room,detailId:'prototypes'});
