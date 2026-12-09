@@ -86,7 +86,10 @@ function createWorld(){
  // the actual scene pass and keep every pass on the same integer pixel grid.
  composer.setPixelRatio(1);for(const target of [composer.renderTarget1,composer.renderTarget2])target.samples=Math.min(4,renderer.capabilities.maxSamples);
  composer.addPass(new RenderPass(scene,camera));const ao=new GTAOPass(scene,camera,innerWidth,innerHeight);ao.blendIntensity=.45;ao.updateGtaoMaterial({radius:.32,thickness:.65,distanceExponent:1.2});composer.addPass(ao);composer.addPass(new OutputPass());let diagnosticMode='production',occlusion=true,showEverything=false;
- const controls=new OrbitControls(camera,renderer.domElement);controls.enabled=false;controls.enableDamping=true;controls.dampingFactor=.10;controls.enablePan=false;controls.minDistance=1.9;controls.maxDistance=5.8;controls.minAzimuthAngle=-.42;controls.maxAzimuthAngle=.30;controls.minPolarAngle=1.35;controls.maxPolarAngle=1.72;
+ const controls=new OrbitControls(camera,renderer.domElement);controls.enabled=false;
+ // OrbitControls sets touch-action:none on the canvas, which blocks swipe scrolling on phones.
+ // Let the stylesheet decide: pan-y while touring, none while looking around.
+ renderer.domElement.style.touchAction='';controls.enableDamping=true;controls.dampingFactor=.10;controls.enablePan=false;controls.minDistance=1.9;controls.maxDistance=5.8;controls.minAzimuthAngle=-.42;controls.maxAzimuthAngle=.30;controls.minPolarAngle=1.35;controls.maxPolarAngle=1.72;
  // Respond from either end on the first scroll; only a brief exhibit hold.
  const route=model.route;
  const endProgress=route.at(-1).p;
