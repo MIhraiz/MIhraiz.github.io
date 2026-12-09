@@ -17,6 +17,10 @@ Open http://127.0.0.1:5175/. `npm run build` creates the production site; `npm r
 
 To view without any server, run `npm run build:file` and open `dist-file/index.html` directly in a browser. Each page inlines its scripts, styles, textures and models (the 3D page is about 19 MB), so it works from `file://`.
 
+## Deploy
+
+`.github/workflows/deploy-pages.yml` builds the site and publishes `dist/` to GitHub Pages on every push to `master`. You can also start it by hand from the repository's Actions tab. In the repository settings, under Pages, Source must be set to "GitHub Actions".
+
 ## Source map
 
 | Location | Purpose |
